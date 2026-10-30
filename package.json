@@ -50,6 +50,11 @@
     },
     "./lib": "./lib/index.js",
     "./es": "./es/index.js",
+    "./es/*": {
+      "types": "./es/*/index.d.ts",
+      "import": "./es/*/index.js",
+      "require": "./lib/*/index.js"
+    },
     "./dist": "./dist/vue3.js",
     "./dist/*": "./dist/*",
     "./theme": {
@@ -85,13 +90,15 @@
     "changeset:status": "changeset status",
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish",
+    "release": "changeset publish",
+    "release:push": "node scripts/push-release.mjs",
     "test": "vitest",
     "test:unit": "vitest run tests/unit",
     "test:components": "vitest run tests/components",
     "test:coverage": "vitest run --coverage",
     "prepublishOnly": "pnpm run build",
     "docs:dev": "vitepress dev docs --port 5178",
-    "docs:build": "node scripts/build-docs.mjs && vitepress build docs",
+    "docs:build": "node scripts/build-docs.mjs && node --max-old-space-size=8192 ./node_modules/vitepress/bin/vitepress.js build docs",
     "docs:preview": "vitepress preview docs",
     "api:check": "node scripts/gen-api-tables.mjs --check",
     "api:fix": "node scripts/gen-api-tables.mjs --fix",

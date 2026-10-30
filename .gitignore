@@ -3,10 +3,10 @@ node_modules/
 .pnpm-store/
 
 # Build output
-dist/
-dist-**/
-es/
-lib/
+/dist/
+/dist-**/
+/es/
+/lib/
 # 根目录构建产物（build-styles 产出的 theme/index.css）
 /theme/
 # 私有 registry 打包产物（scripts/pack-private.mjs）
@@ -66,3 +66,8 @@ git_staging_info.md
 
 # 个人原始记录（curated 摘要见 MEMORY.md，已入库；如需共享日记请删除本行）
 memory/
+
+# dev playground build output
+dev/dist/
+# theme 旧构建产物
+docs/.vitepress/theme/dist/

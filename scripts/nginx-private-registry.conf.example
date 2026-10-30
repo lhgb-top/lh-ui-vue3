@@ -2,10 +2,10 @@
 #
 # 与文档站 /lhui/plus/ 同一套 Nginx，独立 location。把
 # scripts/pack-private.mjs 产出的 private-registry/ 内容上传到
-# /home/webuser/nginx/lhgb/ 即可。
+# /home/webuser/nginx/registry/ 即可。
 #
 # 目录布局：
-#   /home/webuser/nginx/lhgb/
+#   /home/webuser/nginx/registry/
 #   ├── @lhgb/vue3              # 元数据 JSON（无扩展名）
 #   └── @lhgb/vue3/
 #       └── lhgb-vue3-<version>.tgz
@@ -14,18 +14,29 @@
 #   @lhgb:registry=https://www.lhgb.top/lhgb
 # 之后三种包管理器统一：
 #   pnpm add @lhgb/vue3 / npm install @lhgb/vue3 / yarn add @lhgb/vue3
+#
+# 写法与线上真身（lh-feng-mo-workspace/docs/nginx-proxy.conf 的 /lhgb/ 两段
+# location）保持一致。【坑】^~ 前缀 location 命中后会跳过同级的正则 location，
+# 所以 .tgz 不能嵌套在 location ^~ /lhgb/ 里，必须在顶层单独用正则 location。
+# 粘贴进 server 块时两段一起粘，切勿只粘前缀段。
 
-location /lhgb/ {
-  alias /home/webuser/nginx/lhgb/;
+# ---------- 元数据（无扩展名，强制 JSON） ----------
+location ^~ /lhgb/ {
+  alias /home/webuser/nginx/registry/;
   default_type application/json; # 元数据文件无扩展名，强制按 JSON 返回
   autoindex off;
-
-  # tarball 直链下载
-  location ~ \.tgz$ {
-    default_type application/octet-stream;
-  }
+  expires 5m;
 
   # 未来需要鉴权时启用（客户端 .npmrc 写 //www.lhgb.top/lhgb/:_auth=<base64>）
   # auth_basic "private registry";
   # auth_basic_user_file /etc/nginx/.htpasswd;
+  # limit_except GET HEAD { deny all; }
+}
+
+# ---------- tarball 直链下载（必须在顶层，不能嵌套进上面的 ^~ 段） ----------
+location ~ ^/lhgb/(.+\.tgz)$ {
+  alias /home/webuser/nginx/registry/$1;
+  default_type application/octet-stream;
+  expires 1y;
+  add_header Cache-Control "public, immutable" always;
 }

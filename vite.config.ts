@@ -19,6 +19,7 @@ export default defineConfig({
   root: 'dev',
   server: {
     host: '0.0.0.0',
+    port: 5173, // 家族端口表：沙箱组 5173-5176（vue3 / vue2 / react / uniapp-h5）
   },
   css: {
     preprocessorOptions: {
