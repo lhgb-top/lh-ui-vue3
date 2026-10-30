@@ -1,4 +1,4 @@
-# Pattern Background System
+# Pattern Background
 
 lh-ui-plus provides unique traditional Chinese pattern backgrounds that can be applied to components.
 

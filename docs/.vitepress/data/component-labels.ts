@@ -1,0 +1,200 @@
+/**
+ * 首页组件总览与文档侧边栏共享的唯一组件标签数据源（7 组 × 58 项）。
+ *
+ * - `docs/.vitepress/config.ts` 的 `componentGroups` 直接复用本文件的 `COMPONENT_GROUPS`
+ * - `docs/.vitepress/data/components.ts` 的首页总览也由本文件派生
+ *
+ * 两处以前各维护一份中英副本，九语言化后改为单一数据源，避免漂移。
+ * `slug` 决定所有语言下的 URL（不译）；`name` 是 chip 上展示的组件 PascalCase 名；
+ * `labels` 是九语言的展示名，键与 config.ts 的 LOCALES.lang 一致。
+ *
+ * 与 config.ts 的指南分组（guideGroups）不同：指南标签只在侧边栏使用，不进首页，
+ * 故仍留在 config.ts 内。
+ */
+
+/** 九语言键（与 config.ts 的 LOCALES.lang 完全一致） */
+export type Lang = 'zh-CN' | 'en-US' | 'zh-TW' | 'ja-JP' | 'ko-KR' | 'es' | 'ar' | 'fr-FR' | 'ru'
+
+export interface LhComponentEntry {
+  /** 组件 PascalCase 名（chip 主标签，不译） */
+  name: string
+  /** 文档 slug，链接为 `/components/${slug}`（不译） */
+  slug: string
+  /** 九语言展示名 */
+  labels: Record<Lang, string>
+}
+
+export interface LhComponentGroup {
+  /** 九语言分组名 */
+  labels: Record<Lang, string>
+  items: LhComponentEntry[]
+}
+
+export const COMPONENT_GROUPS: LhComponentGroup[] = [
+  {
+    labels: {
+      'zh-CN': '基础组件',
+      'en-US': 'Basic',
+      'zh-TW': '基礎元件',
+      'ja-JP': '基本コンポーネント',
+      'ko-KR': '기본 컴포넌트',
+      es: 'Componentes básicos',
+      ar: 'المكوّنات الأساسية',
+      'fr-FR': 'Composants de base',
+      ru: 'Базовые компоненты',
+    },
+    items: [
+      { name: 'Button', slug: 'button', labels: { 'zh-CN': 'Button 按钮', 'en-US': 'Button', 'zh-TW': 'Button 按鈕', 'ja-JP': 'Button ボタン', 'ko-KR': 'Button 버튼', es: 'Botón', ar: 'زر Button', 'fr-FR': 'Bouton', ru: 'Кнопка' } },
+      { name: 'Icon', slug: 'icon', labels: { 'zh-CN': 'Icon 图标', 'en-US': 'Icon', 'zh-TW': 'Icon 圖示', 'ja-JP': 'Icon アイコン', 'ko-KR': 'Icon 아이콘', es: 'Icono', ar: 'أيقونة Icon', 'fr-FR': 'Icône', ru: 'Значок' } },
+    ],
+  },
+  {
+    labels: {
+      'zh-CN': '表单组件',
+      'en-US': 'Form',
+      'zh-TW': '表單元件',
+      'ja-JP': 'フォームコンポーネント',
+      'ko-KR': '폼 컴포넌트',
+      es: 'Componentes de formulario',
+      ar: 'مكوّنات النموذج',
+      'fr-FR': 'Composants de formulaire',
+      ru: 'Компоненты форм',
+    },
+    items: [
+      { name: 'Input', slug: 'input', labels: { 'zh-CN': 'Input 输入框', 'en-US': 'Input', 'zh-TW': 'Input 輸入框', 'ja-JP': 'Input 入力フィールド', 'ko-KR': 'Input 입력 상자', es: 'Campo de entrada', ar: 'حقل إدخال Input', 'fr-FR': 'Champ de saisie', ru: 'Поле ввода' } },
+      { name: 'InputNumber', slug: 'input-number', labels: { 'zh-CN': 'InputNumber 计数器', 'en-US': 'InputNumber', 'zh-TW': 'InputNumber 計數器', 'ja-JP': 'InputNumber 数値入力', 'ko-KR': 'InputNumber 숫자 입력', es: 'InputNumber (contador)', ar: 'InputNumber (عدّاد)', 'fr-FR': 'InputNumber (compteur)', ru: 'InputNumber (счётчик)' } },
+      { name: 'Select', slug: 'select', labels: { 'zh-CN': 'Select 选择器', 'en-US': 'Select', 'zh-TW': 'Select 選擇器', 'ja-JP': 'Select セレクト', 'ko-KR': 'Select 셀렉트', es: 'Selector', ar: 'منتقي Select', 'fr-FR': 'Sélecteur', ru: 'Выпадающий список' } },
+      { name: 'Checkbox', slug: 'checkbox', labels: { 'zh-CN': 'Checkbox 复选框', 'en-US': 'Checkbox', 'zh-TW': 'Checkbox 核取方塊', 'ja-JP': 'Checkbox チェックボックス', 'ko-KR': 'Checkbox 체크박스', es: 'Casilla de verificación', ar: 'مربع اختيار Checkbox', 'fr-FR': 'Case à cocher', ru: 'Флажок' } },
+      { name: 'Radio', slug: 'radio', labels: { 'zh-CN': 'Radio 单选框', 'en-US': 'Radio', 'zh-TW': 'Radio 單選鈕', 'ja-JP': 'Radio ラジオボタン', 'ko-KR': 'Radio 라디오 버튼', es: 'Botón de radio', ar: 'زر اختيار Radio', 'fr-FR': 'Bouton radio', ru: 'Радиокнопка' } },
+      { name: 'Switch', slug: 'switch', labels: { 'zh-CN': 'Switch 开关', 'en-US': 'Switch', 'zh-TW': 'Switch 開關', 'ja-JP': 'Switch スイッチ', 'ko-KR': 'Switch 스위치', es: 'Interruptor', ar: 'مفتاح Switch', 'fr-FR': 'Interrupteur', ru: 'Переключатель' } },
+      { name: 'Slider', slug: 'slider', labels: { 'zh-CN': 'Slider 滑块', 'en-US': 'Slider', 'zh-TW': 'Slider 滑桿', 'ja-JP': 'Slider スライダー', 'ko-KR': 'Slider 슬라이더', es: 'Deslizador', ar: 'شريط تمرير Slider', 'fr-FR': 'Curseur', ru: 'Ползунок' } },
+      { name: 'DatePicker', slug: 'date-picker', labels: { 'zh-CN': 'DatePicker 日期选择器', 'en-US': 'DatePicker', 'zh-TW': 'DatePicker 日期選擇器', 'ja-JP': 'DatePicker 日付ピッカー', 'ko-KR': 'DatePicker 날짜 선택기', es: 'Selector de fecha', ar: 'منتقي التاريخ DatePicker', 'fr-FR': 'Sélecteur de date', ru: 'Выбор даты' } },
+      { name: 'TimePicker', slug: 'time-picker', labels: { 'zh-CN': 'TimePicker 时间选择器', 'en-US': 'TimePicker', 'zh-TW': 'TimePicker 時間選擇器', 'ja-JP': 'TimePicker 時刻ピッカー', 'ko-KR': 'TimePicker 시간 선택기', es: 'Selector de hora', ar: 'منتقي الوقت TimePicker', 'fr-FR': "Sélecteur d'heure", ru: 'Выбор времени' } },
+      { name: 'Cascader', slug: 'cascader', labels: { 'zh-CN': 'Cascader 级联选择器', 'en-US': 'Cascader', 'zh-TW': 'Cascader 級聯選擇器', 'ja-JP': 'Cascader カスケードセレクト', 'ko-KR': 'Cascader 계단식 선택기', es: 'Selector en cascada', ar: 'اختيار متسلسل Cascader', 'fr-FR': 'Sélecteur en cascade', ru: 'Каскадный выбор' } },
+      { name: 'Form', slug: 'form', labels: { 'zh-CN': 'Form 表单', 'en-US': 'Form', 'zh-TW': 'Form 表單', 'ja-JP': 'Form フォーム', 'ko-KR': 'Form 폼', es: 'Formulario', ar: 'نموذج Form', 'fr-FR': 'Formulaire', ru: 'Форма' } },
+    ],
+  },
+  {
+    labels: {
+      'zh-CN': '数据展示',
+      'en-US': 'Data Display',
+      'zh-TW': '資料展示',
+      'ja-JP': 'データ表示',
+      'ko-KR': '데이터 표시',
+      es: 'Visualización de datos',
+      ar: 'عرض البيانات',
+      'fr-FR': 'Affichage des données',
+      ru: 'Отображение данных',
+    },
+    items: [
+      { name: 'Tag', slug: 'tag', labels: { 'zh-CN': 'Tag 标签', 'en-US': 'Tag', 'zh-TW': 'Tag 標籤', 'ja-JP': 'Tag タグ', 'ko-KR': 'Tag 태그', es: 'Etiqueta', ar: 'وسم Tag', 'fr-FR': 'Étiquette', ru: 'Тег' } },
+      { name: 'Badge', slug: 'badge', labels: { 'zh-CN': 'Badge 徽标', 'en-US': 'Badge', 'zh-TW': 'Badge 徽標', 'ja-JP': 'Badge バッジ', 'ko-KR': 'Badge 배지', es: 'Insignia', ar: 'شارة Badge', 'fr-FR': 'Badge', ru: 'Бейдж' } },
+      { name: 'Avatar', slug: 'avatar', labels: { 'zh-CN': 'Avatar 头像', 'en-US': 'Avatar', 'zh-TW': 'Avatar 頭像', 'ja-JP': 'Avatar アバター', 'ko-KR': 'Avatar 아바타', es: 'Avatar', ar: 'Avatar (صورة رمزية)', 'fr-FR': 'Avatar', ru: 'Аватар' } },
+      { name: 'Progress', slug: 'progress', labels: { 'zh-CN': 'Progress 进度条', 'en-US': 'Progress', 'zh-TW': 'Progress 進度條', 'ja-JP': 'Progress プログレスバー', 'ko-KR': 'Progress 진행률 표시줄', es: 'Barra de progreso', ar: 'شريط التقدم Progress', 'fr-FR': 'Barre de progression', ru: 'Индикатор выполнения' } },
+      { name: 'Statistic', slug: 'statistic', labels: { 'zh-CN': 'Statistic 统计数值', 'en-US': 'Statistic', 'zh-TW': 'Statistic 統計數值', 'ja-JP': 'Statistic 統計数値', 'ko-KR': 'Statistic 통계 수치', es: 'Estadística', ar: 'إحصائية Statistic', 'fr-FR': 'Statistique', ru: 'Статистика' } },
+      { name: 'Descriptions', slug: 'descriptions', labels: { 'zh-CN': 'Descriptions 描述列表', 'en-US': 'Descriptions', 'zh-TW': 'Descriptions 描述列表', 'ja-JP': 'Descriptions 記述リスト', 'ko-KR': 'Descriptions 설명 목록', es: 'Descripciones', ar: 'قائمة الوصف Descriptions', 'fr-FR': 'Descriptions', ru: 'Описания' } },
+    ],
+  },
+  {
+    labels: {
+      'zh-CN': '反馈组件',
+      'en-US': 'Feedback',
+      'zh-TW': '反饋元件',
+      'ja-JP': 'フィードバックコンポーネント',
+      'ko-KR': '피드백 컴포넌트',
+      es: 'Componentes de retroalimentación',
+      ar: 'مكوّنات التغذية الراجعة',
+      'fr-FR': 'Composants de retour',
+      ru: 'Компоненты обратной связи',
+    },
+    items: [
+      { name: 'Dialog', slug: 'dialog', labels: { 'zh-CN': 'Dialog 对话框', 'en-US': 'Dialog', 'zh-TW': 'Dialog 對話框', 'ja-JP': 'Dialog ダイアログ', 'ko-KR': 'Dialog 대화상자', es: 'Diálogo', ar: 'مربع حوار Dialog', 'fr-FR': 'Boîte de dialogue', ru: 'Диалог' } },
+      { name: 'Tooltip', slug: 'tooltip', labels: { 'zh-CN': 'Tooltip 提示', 'en-US': 'Tooltip', 'zh-TW': 'Tooltip 提示', 'ja-JP': 'Tooltip ツールチップ', 'ko-KR': 'Tooltip 툴팁', es: 'Tooltip (información sobre herramientas)', ar: 'Tooltip (تلميح)', 'fr-FR': 'Tooltip (infobulle)', ru: 'Tooltip (подсказка)' } },
+      { name: 'Popover', slug: 'popover', labels: { 'zh-CN': 'Popover 弹出框', 'en-US': 'Popover', 'zh-TW': 'Popover 彈出框', 'ja-JP': 'Popover ポップオーバー', 'ko-KR': 'Popover 팝오버', es: 'Popover (cuadro emergente)', ar: 'Popover (مربع منبثق)', 'fr-FR': 'Popover (fenêtre contextuelle)', ru: 'Popover (всплывающее окно)' } },
+      { name: 'Popconfirm', slug: 'popconfirm', labels: { 'zh-CN': 'Popconfirm 气泡确认', 'en-US': 'Popconfirm', 'zh-TW': 'Popconfirm 氣泡確認', 'ja-JP': 'Popconfirm 確認バルーン', 'ko-KR': 'Popconfirm 확인 풍선', es: 'Popconfirm (confirmación emergente)', ar: 'Popconfirm (تأكيد منبثق)', 'fr-FR': 'Popconfirm (confirmation contextuelle)', ru: 'Popconfirm (всплывающее подтверждение)' } },
+      { name: 'Drawer', slug: 'drawer', labels: { 'zh-CN': 'Drawer 抽屉', 'en-US': 'Drawer', 'zh-TW': 'Drawer 抽屜', 'ja-JP': 'Drawer ドロワー', 'ko-KR': 'Drawer 서랍', es: 'Cajón', ar: 'درج Drawer', 'fr-FR': 'Tiroir', ru: 'Выдвижная панель' } },
+      { name: 'Dropdown', slug: 'dropdown', labels: { 'zh-CN': 'Dropdown 下拉菜单', 'en-US': 'Dropdown', 'zh-TW': 'Dropdown 下拉選單', 'ja-JP': 'Dropdown ドロップダウン', 'ko-KR': 'Dropdown 드롭다운', es: 'Menú desplegable', ar: 'قائمة منسدلة Dropdown', 'fr-FR': 'Menu déroulant', ru: 'Выпадающее меню' } },
+      { name: 'Alert', slug: 'alert', labels: { 'zh-CN': 'Alert 警告提示', 'en-US': 'Alert', 'zh-TW': 'Alert 警告提示', 'ja-JP': 'Alert アラート', 'ko-KR': 'Alert 경고', es: 'Alerta', ar: 'تنبيه Alert', 'fr-FR': 'Alerte', ru: 'Предупреждение' } },
+      { name: 'Empty', slug: 'empty', labels: { 'zh-CN': 'Empty 空状态', 'en-US': 'Empty', 'zh-TW': 'Empty 空狀態', 'ja-JP': 'Empty 空の状態', 'ko-KR': 'Empty 빈 상태', es: 'Vacío', ar: 'فارغ Empty', 'fr-FR': 'Vide', ru: 'Пусто' } },
+      { name: 'Skeleton', slug: 'skeleton', labels: { 'zh-CN': 'Skeleton 骨架屏', 'en-US': 'Skeleton', 'zh-TW': 'Skeleton 骨架屏', 'ja-JP': 'Skeleton スケルトン', 'ko-KR': 'Skeleton 스켈레톤', es: 'Esqueleto', ar: 'هيكل Skeleton', 'fr-FR': 'Squelette', ru: 'Скелетон' } },
+      { name: 'Message', slug: 'message', labels: { 'zh-CN': 'Message 全局轻提示', 'en-US': 'Message', 'zh-TW': 'Message 全域輕提示', 'ja-JP': 'Message グローバルメッセージ', 'ko-KR': 'Message 전역 메시지', es: 'Message (notificación breve)', ar: 'Message (رسالة عامة)', 'fr-FR': 'Message (notification globale)', ru: 'Message (глобальное сообщение)' } },
+      { name: 'Notification', slug: 'notification', labels: { 'zh-CN': 'Notification 通知', 'en-US': 'Notification', 'zh-TW': 'Notification 通知', 'ja-JP': 'Notification 通知', 'ko-KR': 'Notification 알림', es: 'Notificación', ar: 'إشعار Notification', 'fr-FR': 'Notification', ru: 'Уведомление' } },
+      { name: 'Loading', slug: 'loading', labels: { 'zh-CN': 'Loading 加载', 'en-US': 'Loading', 'zh-TW': 'Loading 載入', 'ja-JP': 'Loading ローディング', 'ko-KR': 'Loading 로딩', es: 'Cargando', ar: 'تحميل Loading', 'fr-FR': 'Chargement', ru: 'Загрузка' } },
+      { name: 'Spinner', slug: 'spinner', labels: { 'zh-CN': 'Spinner 旋转图形', 'en-US': 'Spinner', 'zh-TW': 'Spinner 旋轉圖形', 'ja-JP': 'Spinner スピナー', 'ko-KR': 'Spinner 회전 그래픽', es: 'Spinner (indicador giratorio)', ar: 'Spinner (مؤشر دوّار)', 'fr-FR': 'Spinner (indicateur de chargement)', ru: 'Spinner (вращающийся индикатор)' } },
+      { name: 'Timeline', slug: 'timeline', labels: { 'zh-CN': 'Timeline 时间线', 'en-US': 'Timeline', 'zh-TW': 'Timeline 時間軸', 'ja-JP': 'Timeline タイムライン', 'ko-KR': 'Timeline 타임라인', es: 'Línea de tiempo', ar: 'الخط الزمني Timeline', 'fr-FR': 'Chronologie', ru: 'Лента времени' } },
+      { name: 'Collapse', slug: 'collapse', labels: { 'zh-CN': 'Collapse 折叠面板', 'en-US': 'Collapse', 'zh-TW': 'Collapse 折疊面板', 'ja-JP': 'Collapse 折りたたみパネル', 'ko-KR': 'Collapse 접기 패널', es: 'Panel plegable', ar: 'لوحة قابلة للطي Collapse', 'fr-FR': 'Panneau repliable', ru: 'Сворачиваемая панель' } },
+      { name: 'Rate', slug: 'rate', labels: { 'zh-CN': 'Rate 评分', 'en-US': 'Rate', 'zh-TW': 'Rate 評分', 'ja-JP': 'Rate 評価', 'ko-KR': 'Rate 평점', es: 'Valoración', ar: 'تقييم Rate', 'fr-FR': 'Évaluation', ru: 'Оценка' } },
+      { name: 'Segmented', slug: 'segmented', labels: { 'zh-CN': 'Segmented 分段选择器', 'en-US': 'Segmented', 'zh-TW': 'Segmented 分段選擇器', 'ja-JP': 'Segmented セグメント選択', 'ko-KR': 'Segmented 세그먼트 선택기', es: 'Selector segmentado', ar: 'مفتاح مقسم Segmented', 'fr-FR': 'Sélecteur segmenté', ru: 'Сегментированный переключатель' } },
+      { name: 'Calendar', slug: 'calendar', labels: { 'zh-CN': 'Calendar 日历面板', 'en-US': 'Calendar', 'zh-TW': 'Calendar 日曆面板', 'ja-JP': 'Calendar カレンダー', 'ko-KR': 'Calendar 캘린더', es: 'Calendario', ar: 'تقويم Calendar', 'fr-FR': 'Calendrier', ru: 'Календарь' } },
+      { name: 'Affix', slug: 'affix', labels: { 'zh-CN': 'Affix 固钉', 'en-US': 'Affix', 'zh-TW': 'Affix 固釘', 'ja-JP': 'Affix 固定', 'ko-KR': 'Affix 고정', es: 'Anclaje', ar: 'تثبيت Affix', 'fr-FR': 'Ancrage', ru: 'Закрепление' } },
+      { name: 'BackTop', slug: 'backtop', labels: { 'zh-CN': 'BackTop 返回顶部', 'en-US': 'BackTop', 'zh-TW': 'BackTop 返回頂部', 'ja-JP': 'BackTop 上に戻る', 'ko-KR': 'BackTop 맨 위로', es: 'Volver arriba', ar: 'العودة للأعلى BackTop', 'fr-FR': 'Retour en haut', ru: 'Наверх BackTop' } },
+      { name: 'Image', slug: 'image', labels: { 'zh-CN': 'Image 图片', 'en-US': 'Image', 'zh-TW': 'Image 圖片', 'ja-JP': 'Image 画像', 'ko-KR': 'Image 이미지', es: 'Imagen', ar: 'صورة Image', 'fr-FR': 'Image', ru: 'Изображение' } },
+      { name: 'Menu', slug: 'menu', labels: { 'zh-CN': 'Menu 导航菜单', 'en-US': 'Menu', 'zh-TW': 'Menu 導覽選單', 'ja-JP': 'Menu ナビゲーションメニュー', 'ko-KR': 'Menu 내비게이션 메뉴', es: 'Menú de navegación', ar: 'قائمة التنقل Menu', 'fr-FR': 'Menu de navigation', ru: 'Меню навигации' } },
+      { name: 'Table', slug: 'table', labels: { 'zh-CN': 'Table 表格', 'en-US': 'Table', 'zh-TW': 'Table 表格', 'ja-JP': 'Table テーブル', 'ko-KR': 'Table 테이블', es: 'Tabla', ar: 'جدول Table', 'fr-FR': 'Tableau', ru: 'Таблица' } },
+      { name: 'Layout', slug: 'layout', labels: { 'zh-CN': 'Layout 布局容器', 'en-US': 'Layout', 'zh-TW': 'Layout 版面容器', 'ja-JP': 'Layout レイアウトコンテナ', 'ko-KR': 'Layout 레이아웃 컨테이너', es: 'Contenedor de diseño', ar: 'حاوي التخطيط Layout', 'fr-FR': 'Conteneur de mise en page', ru: 'Контейнер макета' } },
+      { name: 'Grid', slug: 'grid', labels: { 'zh-CN': 'Grid 栅格', 'en-US': 'Grid', 'zh-TW': 'Grid 欄格', 'ja-JP': 'Grid グリッド', 'ko-KR': 'Grid 그리드', es: 'Rejilla', ar: 'شبكة Grid', 'fr-FR': 'Grille', ru: 'Сетка' } },
+      { name: 'Tree', slug: 'tree', labels: { 'zh-CN': 'Tree 树形控件', 'en-US': 'Tree', 'zh-TW': 'Tree 樹狀元件', 'ja-JP': 'Tree ツリー', 'ko-KR': 'Tree 트리', es: 'Árbol', ar: 'شجرة Tree', 'fr-FR': 'Arborescence', ru: 'Дерево' } },
+      { name: 'TreeSelect', slug: 'tree-select', labels: { 'zh-CN': 'TreeSelect 树选择', 'en-US': 'TreeSelect', 'zh-TW': 'TreeSelect 樹選擇', 'ja-JP': 'TreeSelect ツリーセレクト', 'ko-KR': 'TreeSelect 트리 선택기', es: 'Selector en árbol', ar: 'اختيار شجري TreeSelect', 'fr-FR': 'Sélecteur arborescent', ru: 'Дерево-выбор' } },
+      { name: 'Transfer', slug: 'transfer', labels: { 'zh-CN': 'Transfer 穿梭框', 'en-US': 'Transfer', 'zh-TW': 'Transfer 穿梭框', 'ja-JP': 'Transfer トランスファー', 'ko-KR': 'Transfer 트랜스퍼', es: 'Transferencia', ar: 'نقل Transfer', 'fr-FR': 'Transfert', ru: 'Перенос' } },
+      { name: 'Upload', slug: 'upload', labels: { 'zh-CN': 'Upload 上传', 'en-US': 'Upload', 'zh-TW': 'Upload 上傳', 'ja-JP': 'Upload アップロード', 'ko-KR': 'Upload 업로드', es: 'Carga de archivos', ar: 'رفع الملفات Upload', 'fr-FR': 'Téléversement', ru: 'Загрузка файлов' } },
+      { name: 'Anchor', slug: 'anchor', labels: { 'zh-CN': 'Anchor 锚点', 'en-US': 'Anchor', 'zh-TW': 'Anchor 錨點', 'ja-JP': 'Anchor アンカー', 'ko-KR': 'Anchor 앵커', es: 'Ancla', ar: 'مرساة Anchor', 'fr-FR': 'Ancre', ru: 'Якорь' } },
+      { name: 'VirtualList', slug: 'virtual-list', labels: { 'zh-CN': 'VirtualList 虚拟列表', 'en-US': 'VirtualList', 'zh-TW': 'VirtualList 虛擬列表', 'ja-JP': 'VirtualList 仮想リスト', 'ko-KR': 'VirtualList 가상 목록', es: 'Lista virtual', ar: 'قائمة افتراضية VirtualList', 'fr-FR': 'Liste virtuelle', ru: 'Виртуальный список' } },
+    ],
+  },
+  {
+    labels: {
+      'zh-CN': '布局组件',
+      'en-US': 'Layout',
+      'zh-TW': '版面元件',
+      'ja-JP': 'レイアウトコンポーネント',
+      'ko-KR': '레이아웃 컴포넌트',
+      es: 'Componentes de diseño',
+      ar: 'مكوّنات التخطيط',
+      'fr-FR': 'Composants de mise en page',
+      ru: 'Компоненты макета',
+    },
+    items: [
+      { name: 'Divider', slug: 'divider', labels: { 'zh-CN': 'Divider 分割线', 'en-US': 'Divider', 'zh-TW': 'Divider 分隔線', 'ja-JP': 'Divider 区切り線', 'ko-KR': 'Divider 구분선', es: 'Divisor', ar: 'فاصل Divider', 'fr-FR': 'Séparateur', ru: 'Разделитель' } },
+      { name: 'Space', slug: 'space', labels: { 'zh-CN': 'Space 间距', 'en-US': 'Space', 'zh-TW': 'Space 間距', 'ja-JP': 'Space 間隔', 'ko-KR': 'Space 간격', es: 'Espaciado', ar: 'تباعد Space', 'fr-FR': 'Espacement', ru: 'Интервал' } },
+      { name: 'Card', slug: 'card', labels: { 'zh-CN': 'Card 卡片', 'en-US': 'Card', 'zh-TW': 'Card 卡片', 'ja-JP': 'Card カード', 'ko-KR': 'Card 카드', es: 'Tarjeta', ar: 'بطاقة Card', 'fr-FR': 'Carte', ru: 'Карточка' } },
+    ],
+  },
+  {
+    labels: {
+      'zh-CN': '导航组件',
+      'en-US': 'Navigation',
+      'zh-TW': '導覽元件',
+      'ja-JP': 'ナビゲーションコンポーネント',
+      'ko-KR': '내비게이션 컴포넌트',
+      es: 'Componentes de navegación',
+      ar: 'مكوّنات التنقل',
+      'fr-FR': 'Composants de navigation',
+      ru: 'Компоненты навигации',
+    },
+    items: [
+      { name: 'Breadcrumb', slug: 'breadcrumb', labels: { 'zh-CN': 'Breadcrumb 面包屑', 'en-US': 'Breadcrumb', 'zh-TW': 'Breadcrumb 麵包屑', 'ja-JP': 'Breadcrumb パンくずリスト', 'ko-KR': 'Breadcrumb 빵조각 내비게이션', es: 'Ruta de navegación (breadcrumb)', ar: 'مسار التنقل Breadcrumb', 'fr-FR': "Fil d'Ariane", ru: 'Хлебные крошки' } },
+      { name: 'Pagination', slug: 'pagination', labels: { 'zh-CN': 'Pagination 分页', 'en-US': 'Pagination', 'zh-TW': 'Pagination 分頁', 'ja-JP': 'Pagination ページネーション', 'ko-KR': 'Pagination 페이지 매김', es: 'Paginación', ar: 'ترقيم الصفحات Pagination', 'fr-FR': 'Pagination', ru: 'Постраничная навигация' } },
+      { name: 'Tabs', slug: 'tabs', labels: { 'zh-CN': 'Tabs 标签页', 'en-US': 'Tabs', 'zh-TW': 'Tabs 分頁', 'ja-JP': 'Tabs タブ', 'ko-KR': 'Tabs 탭', es: 'Pestañas', ar: 'علامات التبويب Tabs', 'fr-FR': 'Onglets', ru: 'Вкладки' } },
+      { name: 'Steps', slug: 'steps', labels: { 'zh-CN': 'Steps 步骤条', 'en-US': 'Steps', 'zh-TW': 'Steps 步驟條', 'ja-JP': 'Steps ステップ', 'ko-KR': 'Steps 단계 표시', es: 'Pasos', ar: 'خطوات Steps', 'fr-FR': 'Étapes', ru: 'Шаги' } },
+    ],
+  },
+  {
+    labels: {
+      'zh-CN': '配置组件',
+      'en-US': 'Configuration',
+      'zh-TW': '設定元件',
+      'ja-JP': '設定コンポーネント',
+      'ko-KR': '설정 컴포넌트',
+      es: 'Componentes de configuración',
+      ar: 'مكوّنات الإعداد',
+      'fr-FR': 'Composants de configuration',
+      ru: 'Компоненты настройки',
+    },
+    items: [
+      { name: 'ConfigProvider', slug: 'config-provider', labels: { 'zh-CN': 'ConfigProvider 配置', 'en-US': 'ConfigProvider', 'zh-TW': 'ConfigProvider 設定', 'ja-JP': 'ConfigProvider 設定', 'ko-KR': 'ConfigProvider 설정', es: 'ConfigProvider (configuración)', ar: 'ConfigProvider (إعداد)', 'fr-FR': 'ConfigProvider (configuration)', ru: 'ConfigProvider (настройка)' } },
+    ],
+  },
+]
+
+/** 组件总数（横幅计数由此派生，勿手写） */
+export const COMPONENT_COUNT = COMPONENT_GROUPS.reduce((sum, group) => sum + group.items.length, 0)

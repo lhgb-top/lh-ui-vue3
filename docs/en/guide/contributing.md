@@ -1,4 +1,4 @@
-# Contributing Guide
+# Contributing
 
 Welcome to contribute to lh-ui-plus! This document provides detailed contribution workflow.
 
@@ -91,26 +91,26 @@ pnpm docs:build
 
 | Env var | Description | Default | Example |
 |---------|-------------|---------|---------|
-| `DOCS_BASE` | Site base path; leading and trailing slashes required | `/` | `/lhui/plus/` |
+| `DOCS_BASE` | Site base path; leading and trailing slashes required | `/` | `/lhui/vue3/` |
 | `DOCS_HOSTNAME` | Canonical site origin, used for sitemap and SEO meta | `https://www.lhgb.top` | `https://your-site.com` |
 
 Both variables apply to asset paths, the sitemap, `og:url` and other SEO tags, as well as the `robots.txt` regenerated at the end of the build.
 
-> Why an .env file instead of an inline variable: Vite loads env *after* evaluating the user config, so `docs/.vitepress/config.ts` must call `loadEnv` explicitly to read these values at build time. Also, Windows Git Bash mangles an inline `DOCS_BASE=/lhui/plus/` via MSYS path conversion into a local absolute path. An inline var (`DOCS_BASE=/xxx/ pnpm docs:build`) still works as a temporary override, but editing `.env.production` is more reliable for real deployments.
+> Why an .env file instead of an inline variable: Vite loads env *after* evaluating the user config, so `docs/.vitepress/config.ts` must call `loadEnv` explicitly to read these values at build time. Also, Windows Git Bash mangles an inline `DOCS_BASE=/lhui/vue3/` via MSYS path conversion into a local absolute path. An inline var (`DOCS_BASE=/xxx/ pnpm docs:build`) still works as a temporary override, but editing `.env.production` is more reliable for real deployments.
 
 ### Unified Deployment Prefix
 
-The FengMo portal (www.lhgb.top) lists all LH-UI component libraries on its hub page (`/ui`) using the unified convention **`/lhui/{lib-name}/`** for docs deployment paths — not bound to framework names. This library (Vue 3) deploys to **`/lhui/plus/`** (already set in `docs/.env.production`); the production build command is:
+The FengMo portal (www.lhgb.top) lists all LH-UI component libraries on its hub page (`/ui`) using the unified convention **`/lhui/{lib-name}/`** for docs deployment paths — not bound to framework names. This library (Vue 3) deploys to **`/lhui/vue3/`** (already set in `docs/.env.production`); the production build command is:
 
 ```bash
 pnpm docs:build
 ```
 
-Upload the build output to `/home/webuser/nginx/lh-ui/plus/` on the server. The authoritative reference copy of the Nginx location snippets lives in the family docs at [`docs/部署/nginx-lhui.conf.md`](../../../../docs/部署/nginx-lhui.conf.md) (the live copy is the frontend workspace's `docs/nginx-proxy.conf`). All eight family sites are deployed under this convention:
+Upload the build output to `/home/webuser/nginx/lh-ui/vue3/` on the server. The authoritative reference copy of the Nginx location snippets lives in the family docs at [`docs/部署/nginx-lhui.conf.md`](../../../../docs/部署/nginx-lhui.conf.md) (the live copy is the server's `/etc/nginx/conf.d/nginx.conf`). All eight family sites are deployed under this convention:
 
 | Repo | Base | Alias directory | cleanUrls |
 | --- | --- | --- | --- |
-| lh-ui-plus (this repo) | `/lhui/plus/` | `/home/webuser/nginx/lh-ui/plus/` | No |
+| lh-ui-plus (this repo) | `/lhui/vue3/` | `/home/webuser/nginx/lh-ui/vue3/` | No |
 | lh-ui-vue2 | `/lhui/vue2/` | `/home/webuser/nginx/lh-ui/vue2/` | No (VuePress 1.x) |
 | lh-ui-react | `/lhui/react/` | `/home/webuser/nginx/lh-ui/react/` | No |
 | lh-ui-uniapp | `/lhui/uniapp/` | `/home/webuser/nginx/lh-ui/uniapp/` | Yes |

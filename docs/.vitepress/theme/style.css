@@ -504,3 +504,44 @@ body {
   text-align: center;
   font-size: var(--lh-font-size-small, 13px);
 }
+
+/* 多屏文档阅读：长表格与代码在内容区内滚动，不撑开整页。 */
+.vp-doc table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc pre,
+.vp-doc div[class*='language-'] {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc img,
+.vp-doc video,
+.vp-doc iframe {
+  max-width: 100%;
+}
+
+.vp-doc img,
+.vp-doc video {
+  height: auto;
+}
+
+.demo-block__content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .vp-doc h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .vp-doc h2 {
+    font-size: 1.35rem;
+  }
+}

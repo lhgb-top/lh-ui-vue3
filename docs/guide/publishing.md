@@ -118,7 +118,8 @@ cd verify-pkg && pnpm add @lh-ui/vue3
 | 验证项 | 写法 |
 | ------ | ---- |
 | 完整引入（ESM） | `import LhUiPlus from '@lh-ui/vue3'` + `import '@lh-ui/vue3/dist/index.css'` |
-| 按需引入组件 | `import { LhButton } from '@lh-ui/vue3'` |
+| 按需引入组件（可 tree-shaking） | `import LhButton from '@lh-ui/vue3/es/button'` |
+| 按需引入组件（根路径具名，不可 tree-shaking） | `import { LhButton } from '@lh-ui/vue3'` |
 | 按需引入样式（需 sass） | `import '@lh-ui/vue3/style/button'` |
 | 按需引入样式（免 sass） | `import '@lh-ui/vue3/style-css/button'` |
 | 主题工具 | `import { getThemeVars } from '@lh-ui/vue3/theme'` |
@@ -139,10 +140,10 @@ npm pack
 
 ### 2. 上传到服务器
 
-沿用现有 nginx 站点的目录约定（文档站部署在 `/home/webuser/nginx/lh-ui/plus/`），在其下新建 `packages/` 目录，按版本分目录存放：
+沿用现有 nginx 站点的目录约定（文档站部署在 `/home/webuser/nginx/lh-ui/vue3/`），在其下新建 `packages/` 目录，按版本分目录存放：
 
 ```
-/home/webuser/nginx/lh-ui/plus/
+/home/webuser/nginx/lh-ui/vue3/
 ├── index.html              # 文档站
 └── packages/
     ├── 1.0.0/
@@ -156,17 +157,17 @@ npm pack
 对应 URL：
 
 ```
-https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 ```
 
 `packages/` 是静态文件目录，复用现有站点的 nginx 配置即可，不需要新增 location：
 
 ```nginx
-# 已有的文档站 location 已覆盖 /lhui/plus/ 前缀，
+# 已有的文档站 location 已覆盖 /lhui/vue3/ 前缀，
 # packages/ 作为其子目录自动可访问，只需确保
 # .tgz 的 Content-Type 能被下载（nginx 默认 octet-stream 即可）
-location /lhui/plus/ {
-    alias /home/webuser/nginx/lh-ui/plus/;
+location /lhui/vue3/ {
+    alias /home/webuser/nginx/lh-ui/vue3/;
     autoindex off;
 }
 ```
@@ -177,13 +178,13 @@ location /lhui/plus/ {
 
 ```bash
 # pnpm
-pnpm add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+pnpm add https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 
 # npm
-npm install https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+npm install https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 
 # yarn
-yarn add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+yarn add https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 ```
 
 或直接写进 `package.json`：
@@ -191,7 +192,7 @@ yarn add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 ```json
 {
   "dependencies": {
-    "@lh-ui/vue3": "https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz"
+    "@lh-ui/vue3": "https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz"
   }
 }
 ```
@@ -230,26 +231,30 @@ private-registry/
 
 ### 2. 部署到服务器
 
-把 `private-registry/` 的内容上传到服务器目录，并套用 `scripts/nginx-private-registry.conf.example` 的 location（与文档站 `/lhui/plus/` 同一套 Nginx，独立 location）：
+把 `private-registry/` 的内容上传到服务器目录，并套用 `scripts/nginx-private-registry.conf.example` 的 location（与文档站 `/lhui/vue3/` 同一套 Nginx，独立 location）：
 
 ```
-/home/webuser/nginx/lhgb/
+/home/webuser/nginx/registry/
 ├── @lhgb/vue3
 └── tarballs/@lhgb/vue3/
     └── lhgb-vue3-1.0.0.tgz
 ```
 
-Nginx 配置的关键是 `default_type application/json`——元数据文件没有扩展名，不强制声明类型客户端会按纯文本解析失败：
+Nginx 配置的关键是 `default_type application/json`——元数据文件没有扩展名，不强制声明类型客户端会按纯文本解析失败。完整配置见 `scripts/nginx-private-registry.conf.example`（`.tgz` 必须单独放在顶层正则 location，不能嵌套进 `^~ /lhgb/`，否则前缀匹配会跳过正则）：
 
 ```nginx
-location /lhgb/ {
-  alias /home/webuser/nginx/lhgb/;
+location ^~ /lhgb/ {
+  alias /home/webuser/nginx/registry/;
   default_type application/json;
   autoindex off;
+  expires 5m;
+}
 
-  location ~ \.tgz$ {
-    default_type application/octet-stream;
-  }
+location ~ ^/lhgb/(.+\.tgz)$ {
+  alias /home/webuser/nginx/registry/$1;
+  default_type application/octet-stream;
+  expires 1y;
+  add_header Cache-Control "public, immutable" always;
 }
 ```
 

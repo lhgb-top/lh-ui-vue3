@@ -20,8 +20,13 @@ app.use(LhUiPlus)
 ### 如何按需导入？
 
 ```ts
-import { LhButton, LhInput } from '@lh-ui/vue3'
+import LhButton from '@lh-ui/vue3/es/button'
+import LhInput from '@lh-ui/vue3/es/input'
+import '@lh-ui/vue3/style-css/button'
+import '@lh-ui/vue3/style-css/input'
 ```
+
+> `es/index.js` 是单文件内联 barrel，从包根具名导入（`import { LhButton } from '@lh-ui/vue3'`）无法 tree-shaking；按组件目录导入（`@lh-ui/vue3/es/<组件>`）才会真正只打包用到的组件。详见安装文档「按需引入」。
 
 ## 主题定制
 

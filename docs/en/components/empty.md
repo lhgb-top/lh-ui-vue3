@@ -164,6 +164,6 @@ export interface LhEmptyProps {
 import { withBase } from 'vitepress'
 
 // Demo assets must go through withBase so they resolve under a sub-path
-// deployment (e.g. /lhui/plus/). 演示图片走 withBase 才能带正确前缀。
+// deployment (e.g. /lhui/vue3/). 演示图片走 withBase 才能带正确前缀。
 const logoSrc = withBase('/logo.svg')
 </script>

@@ -1,4 +1,4 @@
-# Component Library Comparison
+# Comparison
 
 Comparison of lh-ui-plus with mainstream Vue UI libraries.
 

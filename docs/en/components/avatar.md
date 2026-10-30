@@ -301,7 +301,7 @@ export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
 import { withBase } from 'vitepress'
 
 // The error-demo URL goes through withBase so the failing request stays inside
-// this site's base under a sub-path deployment (e.g. /lhui/plus/): it hits a
+// this site's base under a sub-path deployment (e.g. /lhui/vue3/): it hits a
 // clean 404 that triggers the error event, instead of some other site's
 // fallback page at the host root. 失败演示地址走 withBase，保证子路径部署下
 // 请求落在站内（干净 404 触发 error），而不是命中主机根的其他站点兜底页。

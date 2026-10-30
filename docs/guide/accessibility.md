@@ -1,4 +1,4 @@
-# 无障碍访问 (Accessibility)
+# 无障碍访问
 
 lh-ui-plus 致力于为全球用户提供无障碍的 UI 体验。
 

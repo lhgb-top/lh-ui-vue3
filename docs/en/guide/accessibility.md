@@ -1,4 +1,4 @@
-# Accessibility (A11y)
+# Accessibility
 
 lh-ui-plus is committed to providing an accessible UI experience for users worldwide.
 

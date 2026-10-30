@@ -35,7 +35,36 @@ app.mount('#app')
 
 ### 按需引入
 
-从包根路径具名导入组件，并单独引入对应组件的样式（样式子路径为 `@lh-ui/vue3/style/<组件名>`）：
+> 注意：`es/index.js` 是单文件内联 barrel（全部组件打包在同一文件里），**从包根具名导入无法 tree-shaking**——即便只解构一个组件，bundler 也会带入整包。要真正按需打包，请用下面的「按组件目录导入」。
+
+#### 按组件目录导入（推荐，可 tree-shaking）
+
+`./es/*` 子路径指向每个组件自包含的 `es/<组件>/index.js`（默认导出带 `.install()`，自带类型声明）：
+
+```ts
+import LhButton from '@lh-ui/vue3/es/button'
+import LhDialog from '@lh-ui/vue3/es/dialog'
+// 一个目录内有多个导出时（如 dropdown 含 LhDropdownItem）：
+import LhDropdown, { LhDropdownItem } from '@lh-ui/vue3/es/dropdown'
+// 命令式服务（含 .success/.warning 等方法，无需 app.use）：
+import LhMessage from '@lh-ui/vue3/es/message'
+
+import '@lh-ui/vue3/style-css/button'
+```
+
+全局注册（入口文件）：
+
+```ts
+import LhButton from '@lh-ui/vue3/es/button'
+import '@lh-ui/vue3/style-css/button' // 样式仍单独引入
+
+const app = createApp(App)
+app.use(LhButton)
+```
+
+#### 从包根具名导入（不可 tree-shaking）
+
+简单的全量注册替代写法——具名导入组件并单独引入对应组件样式：
 
 ```vue
 <script setup lang="ts">
@@ -92,13 +121,13 @@ app.mount('#app')
 
 ```bash
 # pnpm
-pnpm add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+pnpm add https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 
 # npm
-npm install https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+npm install https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 
 # yarn
-yarn add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+yarn add https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 ```
 
 或写入 `package.json`：
@@ -106,7 +135,7 @@ yarn add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 ```json
 {
   "dependencies": {
-    "@lh-ui/vue3": "https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz"
+    "@lh-ui/vue3": "https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz"
   }
 }
 ```

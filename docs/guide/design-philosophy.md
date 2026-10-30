@@ -55,7 +55,7 @@ packages/composables/  Vue 专属 composables
 ## 国际化
 
 内置 ConfigProvider 配置体系，支持多语言统一管理。
-当前内置完整语言包：zh-CN、en-US；ja-JP、ko-KR、de-DE、fr-FR 已注册为结构占位（未翻译部分暂以英文兜底），可按[国际化](/guide/i18n)扩展补全。
+当前运行时内置十种完整语言包：zh-CN（真源）、zh-TW、en-US、ja-JP、ko-KR、es、ar（RTL）、fr-FR、ru，以及 de-DE（运行时扩展包，文档站无德语内容）。术语用词按家族 `docs/i18n/glossary.md` 统一。详见[国际化](/guide/i18n)。
 
 ## 无障碍访问
 

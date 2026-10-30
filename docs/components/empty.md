@@ -169,7 +169,7 @@ export interface LhEmptyProps {
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 
-// 演示图片走 withBase：站点部署到子路径（如 /lhui/plus/）时资源地址才带正确前缀。
+// 演示图片走 withBase：站点部署到子路径（如 /lhui/vue3/）时资源地址才带正确前缀。
 // Demo assets must go through withBase so they resolve under a sub-path deployment.
 const logoSrc = withBase('/logo.svg')
 </script>

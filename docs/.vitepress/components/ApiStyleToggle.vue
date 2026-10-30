@@ -8,8 +8,19 @@ type ApiStyle = 'composition' | 'options'
 const apiStyle = ref<ApiStyle>('composition')
 const { page } = useData()
 
-const isEnglish = computed(() => page.value?.relativePath?.startsWith('en/') ?? false)
-const label = computed(() => (isEnglish.value ? 'API style: ' : 'API 风格：'))
+// 「API 风格：」九语言文案；ar 用全角冒号方向的阿拉伯冒号
+const LABELS: Record<string, string> = {
+  'zh-CN': 'API 风格：',
+  'en-US': 'API style: ',
+  'zh-TW': 'API 風格：',
+  'ja-JP': 'API スタイル：',
+  'ko-KR': 'API 스타일: ',
+  es: 'Estilo de API: ',
+  ar: 'نمط واجهة البرمجة: ',
+  'fr-FR': 'Style d’API : ',
+  ru: 'Стиль API: ',
+}
+const label = computed(() => LABELS[page.value?.lang ?? 'zh-CN'] ?? LABELS['zh-CN'])
 
 function detectApiStyle(block: Element): 'composition' | 'options' | null {
   const text = block.textContent || ''

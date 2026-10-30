@@ -1,0 +1,235 @@
+# Скелетон
+
+Показывает placeholder-изображения, пока контент ещё не загрузился. Блоки-заглушки скрыты от скринридеров через `aria-hidden`, а контейнер уведомляет об изменении состояния загрузки через `aria-busy` и `aria-live`; анимация переливания уважает `prefers-reduced-motion`.
+
+## Базовое использование
+
+<DemoBlock title="Базовое использование">
+  <LhSkeleton :rows="3" :loading="skeletonLoading" style="max-width: 420px">
+    <p>Контент загружен: все птицы взлетели высоко в небо, лишь одинокое облако медленно уплывает прочь.</p>
+  </LhSkeleton>
+  <LhButton size="small" style="margin-top: 12px" @click="skeletonLoading = !skeletonLoading">
+    {{ skeletonLoading ? 'Показать контент' : 'Показать скелетон' }}
+  </LhButton>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const skeletonLoading = ref(true)
+</script>
+
+<template>
+  <!-- Базовое использование -->
+  <LhSkeleton :rows="3" :loading="skeletonLoading">
+    <p>Контент загружен: все птицы взлетели высоко в небо, лишь одинокое облако медленно уплывает прочь.</p>
+  </LhSkeleton>
+  <!-- Переключение состояния загрузки -->
+  <LhButton size="small" @click="skeletonLoading = !skeletonLoading">
+    {{ skeletonLoading ? 'Показать контент' : 'Показать скелетон' }}
+  </LhButton>
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { skeletonLoading: true }
+  },
+}
+</script>
+
+<template>
+  <!-- Базовое использование -->
+  <LhSkeleton :rows="3" :loading="skeletonLoading">
+    <p>Контент загружен: все птицы взлетели высоко в небо, лишь одинокое облако медленно уплывает прочь.</p>
+  </LhSkeleton>
+  <!-- Переключение состояния загрузки -->
+  <LhButton size="small" @click="skeletonLoading = !skeletonLoading">
+    {{ skeletonLoading ? 'Показать контент' : 'Показать скелетон' }}
+  </LhButton>
+</template>
+```
+
+## Комбинация с аватаром
+
+<DemoBlock title="Комбинация с аватаром">
+  <LhSkeleton avatar :rows="2" style="max-width: 420px" />
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+</script>
+
+<template>
+  <LhSkeleton avatar :rows="2" />
+</template>
+```
+
+```vue options
+<script>
+export default {}
+</script>
+
+<template>
+  <LhSkeleton avatar :rows="2" />
+</template>
+```
+
+## Отключение анимации
+
+<DemoBlock title="Статичный скелетон">
+  <LhSkeleton :rows="3" :animated="false" style="max-width: 420px" />
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+</script>
+
+<template>
+  <LhSkeleton :rows="3" :animated="false" />
+</template>
+```
+
+```vue options
+<script>
+export default {}
+</script>
+
+<template>
+  <LhSkeleton :rows="3" :animated="false" />
+</template>
+```
+
+## SkeletonItem — отдельный блок-заглушка
+
+<DemoBlock title="SkeletonItem">
+  <div style="display: flex; gap: 12px; align-items: center">
+    <LhSkeletonItem variant="circle" />
+    <LhSkeletonItem variant="rect" style="width: 120px; height: 60px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+</script>
+
+<template>
+  <LhSkeletonItem variant="circle" />
+  <LhSkeletonItem variant="rect" style="width: 120px; height: 60px" />
+</template>
+```
+
+```vue options
+<script>
+export default {}
+</script>
+
+<template>
+  <LhSkeletonItem variant="circle" />
+  <LhSkeletonItem variant="rect" style="width: 120px; height: 60px" />
+</template>
+```
+
+## Skeleton API
+
+### Props
+
+| Свойство | Описание | Тип | По умолчанию |
+| -------- | -------- | --- | ------------ |
+| loading | Состояние загрузки (при false рендерится слот default) | `boolean` | `true` |
+| rows | Количество строк текста | `number` | `3` |
+| avatar | Добавлять ли круглую заглушку аватара | `boolean` | `false` |
+| animated | Включить ли анимацию | `boolean` | `true` |
+| sx | Свойство sx для быстрой вёрстки | `LhSxProps` | — |
+
+### Слоты
+
+| Слот | Описание |
+| ---- | -------- |
+| default | Реальный контент, который рендерится, когда loading равно false |
+
+## SkeletonItem API
+
+### Props
+
+| Свойство | Описание | Тип | По умолчанию |
+| -------- | -------- | --- | ------------ |
+| variant | Форма блока-заглушки | `'text' \| 'rect' \| 'circle'` | `'text'` |
+| animated | Включить ли анимацию | `boolean` | `true` |
+| sx | Свойство sx для быстрой вёрстки | `LhSxProps` | — |
+
+### Переменные темы
+
+| Переменная | Описание | По умолчанию |
+| ---------- | -------- | ------------ |
+| `--lh-skeleton-bg` | Базовый цвет блока-заглушки | Цвет туши (text-regular), смешанный с прозрачностью 10% |
+| `--lh-skeleton-highlight` | Цвет блика переливания | Базовый цвет, осветлённый на 45% в сторону белого |
+| `--lh-skeleton-radius` | Базовый радиус скругления | `--lh-border-radius-small` |
+
+### Доступность
+
+- Блоки-заглушки помечены `aria-hidden="true"` и не попадают в скринридер
+- Контейнер помечен `aria-busy="true"` + `aria-live="polite"`, после загрузки контент автоматически объявляется
+- При `prefers-reduced-motion: reduce` анимация переливания отключается автоматически
+
+<!-- lh-types:begin (auto-generated by scripts/gen-type-docs.mjs, do not edit) -->
+
+## Определения типов
+
+Компонент экспортирует следующие структуры TypeScript (автоматически извлечено из исходников `packages/components/skeleton/src/types.ts` и `@lh-ui/share/core/*`; раскройте каждый пункт, чтобы увидеть полное определение; описания свойств — в таблице Props выше):
+
+<details id="type-LhSkeletonProps">
+<summary><code>LhSkeletonProps</code></summary>
+
+```ts
+export interface LhSkeletonProps {
+  /** Состояние загрузки (при false рендерится реальный контент слота default) */
+  loading?: boolean
+  /** Количество строк текста */
+  rows?: number
+  /** Добавлять ли круглую заглушку аватара */
+  avatar?: boolean
+  /** Включить ли анимацию */
+  animated?: boolean
+  /** Свойство sx для быстрой вёрстки */
+  sx?: LhSxProps
+}
+```
+
+</details>
+
+<details id="type-LhSkeletonItemProps">
+<summary><code>LhSkeletonItemProps</code></summary>
+
+```ts
+export interface LhSkeletonItemProps {
+  /** Форма блока-заглушки */
+  variant?: LhSkeletonVariant
+  /** Включить ли анимацию */
+  animated?: boolean
+  /** Свойство sx для быстрой вёрстки */
+  sx?: LhSxProps
+}
+```
+
+</details>
+
+<details id="type-LhSkeletonVariant">
+<summary><code>LhSkeletonVariant</code> <sub>(из @lh-ui/share/core/skeleton)</sub></summary>
+
+```ts
+/** Форма блока-заглушки скелетона */
+export type LhSkeletonVariant = 'text' | 'rect' | 'circle'
+```
+
+</details>
+
+<!-- lh-types:end -->
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const skeletonLoading = ref(true)
+</script>

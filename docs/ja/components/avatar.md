@@ -1,0 +1,311 @@
+# Avatar アバター
+
+`LhAvatar` はユーザーや事物のアバターを表示するために使用します。画像・アイコン・テキストの 3 つの形態をサポートし、画像の読み込み失敗時には自動的にフォールバックします。
+
+## 基本的な使い方
+
+<DemoBlock title="画像アバター">
+  <LhAvatar src="https://api.dicebear.com/9.x/notionists/svg?seed=mo" />
+  <LhAvatar
+    src="https://api.dicebear.com/9.x/notionists/svg?seed=f"
+    fit="cover"
+    alt="ユーザーアバター"
+  />
+</DemoBlock>
+
+`fit` が切り抜きモード（ネイティブの object-fit）を制御し、`alt` が代替テキストを提供します。
+
+```vue composition
+<script setup lang="ts">
+</script>
+
+<template>
+  <!-- 画像アバター -->
+  <LhAvatar src="https://api.dicebear.com/9.x/notionists/svg?seed=mo" />
+  <!-- fit による切り抜き + alt による代替テキスト -->
+  <LhAvatar
+    src="https://api.dicebear.com/9.x/notionists/svg?seed=f"
+    fit="cover"
+    alt="ユーザーアバター"
+  />
+</template>
+```
+
+```vue options
+<script>
+export default {}
+</script>
+
+<template>
+  <!-- 画像アバター -->
+  <LhAvatar src="https://api.dicebear.com/9.x/notionists/svg?seed=mo" />
+  <!-- fit による切り抜き + alt による代替テキスト -->
+  <LhAvatar
+    src="https://api.dicebear.com/9.x/notionists/svg?seed=f"
+    fit="cover"
+    alt="ユーザーアバター"
+  />
+</template>
+```
+
+## 形状とサイズ
+
+<DemoBlock title="丸と四角、4 つのサイズ">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <LhAvatar shape="square" size="small" text="小" />
+    <LhAvatar shape="square" size="medium" text="中" />
+    <LhAvatar shape="square" size="large" text="大" />
+    <LhAvatar size="large" text="丸" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+</script>
+
+<template>
+  <div style="display: flex; align-items: center; gap: 12px">
+    <LhAvatar
+      shape="square"
+      size="small"
+      text="小"
+    />
+    <LhAvatar
+      shape="square"
+      size="medium"
+      text="中"
+    />
+    <LhAvatar
+      shape="square"
+      size="large"
+      text="大"
+    />
+    <LhAvatar
+      size="large"
+      text="丸"
+    />
+  </div>
+</template>
+```
+
+```vue options
+<script>
+export default {}
+</script>
+
+<template>
+  <div style="display: flex; align-items: center; gap: 12px">
+    <LhAvatar
+      shape="square"
+      size="small"
+      text="小"
+    />
+    <LhAvatar
+      shape="square"
+      size="medium"
+      text="中"
+    />
+    <LhAvatar
+      shape="square"
+      size="large"
+      text="大"
+    />
+    <LhAvatar
+      size="large"
+      text="丸"
+    />
+  </div>
+</template>
+```
+
+## テキストとアイコンのフォールバック
+
+<DemoBlock title="画像がない場合は icon、text の順にフォールバック">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <LhAvatar text="水墨" />
+    <LhAvatar icon="user" />
+    <LhAvatar text="Alice Chen" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+</script>
+
+<template>
+  <div style="display: flex; align-items: center; gap: 12px">
+    <LhAvatar text="水墨" />
+    <LhAvatar icon="user" />
+    <LhAvatar text="Alice Chen" />
+  </div>
+</template>
+```
+
+```vue options
+<script>
+export default {}
+</script>
+
+<template>
+  <div style="display: flex; align-items: center; gap: 12px">
+    <LhAvatar text="水墨" />
+    <LhAvatar icon="user" />
+    <LhAvatar text="Alice Chen" />
+  </div>
+</template>
+```
+
+テキストアバターは自動的に先頭の文字を表示します（中国語は最初の 1 字、英語は最初の文字を大文字にして表示）。
+
+## 画像の読み込み失敗
+
+<DemoBlock title="失敗後に text へフォールバックし error イベントを発火">
+  <LhAvatar
+    :src="brokenAvatarSrc"
+    text="予"
+    @error="console.log('avatar load error')"
+  />
+</DemoBlock>
+
+```vue composition
+<template>
+  <LhAvatar
+    src="/broken-avatar.png"
+    text="予"
+    @error="onError"
+  />
+</template>
+
+<script setup lang="ts">
+function onError(e: Event) {
+  console.log('avatar load error', e)
+}
+</script>
+```
+
+```vue options
+<template>
+  <LhAvatar
+    src="/broken-avatar.png"
+    text="予"
+    @error="onError"
+  />
+</template>
+
+<script>
+export default {
+  methods: {
+    onError(e) {
+      console.log('avatar load error', e)
+    },
+  },
+}
+</script>
+```
+
+## API
+
+### Props
+
+| プロパティ | 説明 | 型 | デフォルト値 |
+| ----- | ---------------------------------------- | ---------------------------------------------------------- | ---------- |
+| src | 画像のアドレス。空の場合はアイコン／テキストにフォールバックします | `string` | — |
+| alt | 代替テキスト | `string` | — |
+| icon | アイコン名（内蔵の LhIcon アイコン。src がない場合に表示） | `LhIconName` | — |
+| text | テキスト内容（src と icon がない場合は先頭の文字を表示） | `string` | — |
+| shape | アバターの形状 | `"circle" \| "square"` | `'circle'` |
+| size | アバターのサイズ | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | `'medium'` |
+| fit | 画像の読み込みモード：fill / contain / cover | `"fill" \| "contain" \| "cover" \| "none" \| "scale-down"` | `'cover'` |
+| sx | sx クイックレイアウトプロパティ | `LhSxProps` | — |
+
+### Events
+
+| イベント名 | 説明 | コールバック |
+| ------ | ------------------ | ------------ |
+| error  | 画像の読み込み失敗時に発火します | `(e: Event)` |
+
+### アクセシビリティ
+
+- 画像モードでは `<img alt>` 自体が代替テキストを提供します。`alt` 未指定時は `text` に、さらに `avatar` にフォールバックします
+- アイコン／テキストモードではルート要素が `role="img"` を担います。`alt` が指定された場合はアクセシブルネームとして使用し、アイコン自体には `aria-hidden` を付けます
+
+<!-- lh-types:begin (auto-generated by scripts/gen-type-docs.mjs, do not edit) -->
+
+## 型定義
+
+このコンポーネントが外部にエクスポートする TypeScript の型構造を以下に示します（`packages/components/avatar/src/types.ts` および `@lh-ui/share/core/*` のソースから自動抽出。各エントリーをクリックすると完全な定義が表示されます。プロパティの説明は上の Props 表を参照してください）：
+
+<details id="type-LhAvatarProps">
+<summary><code>LhAvatarProps</code></summary>
+
+```ts
+export interface LhAvatarProps {
+  src?: string
+  alt?: string
+  icon?: LhIconName
+  text?: string
+  shape?: LhAvatarComponentShape
+  size?: LhAvatarSize
+  fit?: 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
+  sx?: LhSxProps
+}
+```
+
+</details>
+
+<details id="type-LhAvatarSize">
+<summary><code>LhAvatarSize</code></summary>
+
+```ts
+export type LhAvatarSize = LhComponentSize
+```
+
+</details>
+
+<details id="type-LhAvatarShape">
+<summary><code>LhAvatarShape</code></summary>
+
+```ts
+export type LhAvatarShape = LhAvatarComponentShape
+```
+
+</details>
+
+<details id="type-LhAvatarComponentShape">
+<summary><code>LhAvatarComponentShape</code> <sub>（@lh-ui/share/core/avatar より）</sub></summary>
+
+```ts
+export type LhAvatarShape = 'circle' | 'square'
+```
+
+</details>
+
+<details id="type-LhIconName">
+<summary><code>LhIconName</code> <sub>（@lh-ui/share/core/icon (svgs.ts) より）</sub></summary>
+
+```ts
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
+```
+
+</details>
+
+<details id="type-LhComponentSize">
+<summary><code>LhComponentSize</code> <sub>（@lh-ui/share/core/shared より）</sub></summary>
+
+```ts
+export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
+```
+
+</details>
+
+<!-- lh-types:end -->
+<script setup lang="ts">
+import { withBase } from 'vitepress'
+
+// 失敗デモの画像アドレスは withBase を通します。サブパス（例: /lhui/vue3/）にデプロイされた場合、
+// サイト内に存在しない /lhui/vue3/broken-avatar.png がリクエストされ（きれいな 404 で error イベントが発火）、
+// ホストのルートパスにある別サイトのフォールバックページにヒットしません。
+// The error-demo URL goes through withBase so the failing request stays inside
+// this site's base under a sub-path deployment.
+const brokenAvatarSrc = withBase('/broken-avatar.png')
+</script>

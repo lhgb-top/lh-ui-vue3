@@ -310,8 +310,8 @@ export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 
-// 失败演示的图片地址走 withBase：站点部署到子路径（如 /lhui/plus/）时请求
-// 站内不存在的 /lhui/plus/broken-avatar.png（干净 404 触发 error 事件），
+// 失败演示的图片地址走 withBase：站点部署到子路径（如 /lhui/vue3/）时请求
+// 站内不存在的 /lhui/vue3/broken-avatar.png（干净 404 触发 error 事件），
 // 而不是命中主机根路径上其他站点的兜底页。
 // The error-demo URL goes through withBase so the failing request stays inside
 // this site's base under a sub-path deployment.

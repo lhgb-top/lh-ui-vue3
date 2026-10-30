@@ -1,4 +1,4 @@
-# ConfigProvider 配置提供者
+# ConfigProvider 配置
 
 通过 provide/inject 为子组件提供全局配置，支持主题、尺寸、国际化统一管理。
 

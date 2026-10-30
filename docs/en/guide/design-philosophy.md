@@ -57,7 +57,7 @@ Full-stack TypeScript type safety:
 ## Internationalization
 
 Built-in ConfigProvider system for multi-language management.
-Complete built-in locales: zh-CN, en-US; ja-JP, ko-KR, de-DE, fr-FR are registered as structural placeholders (untranslated parts fall back to English) and can be filled in following the [i18n guide](/en/guide/i18n).
+Ten complete locale packs ship at runtime: zh-CN (source of truth), zh-TW, en-US, ja-JP, ko-KR, es, ar (RTL), fr-FR, ru, plus de-DE as a runtime extension (docs sites have no German content). Terminology follows the family `docs/i18n/glossary.md`. See the [i18n guide](/en/guide/i18n).
 
 ## Accessibility
 

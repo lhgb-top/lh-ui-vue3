@@ -7,7 +7,7 @@ import ApiStyleToggle from '../components/ApiStyleToggle.vue'
 import PresetThemeSwitcher from '../components/PresetThemeSwitcher.vue'
 import ThemeStudio from '../components/ThemeStudio.vue'
 import LhHome from '../components/LhHome.vue'
-import { lhlocale } from '~/locale'
+import { lhlocale, type LhLocaleType } from '~/locale'
 import {
   LhButton, LhInput, LhIcon, LhTooltip, LhDialog,
   LhForm, LhFormItem, LhSelect, LhCheckbox, LhCheckboxGroup,
@@ -90,21 +90,63 @@ import '@lh-ui/share/styles/theme/common/var.scss'
 import '@lh-ui/share/styles/theme/common/var-dark.scss'
 import './style.css'
 
+// VitePress 的 <html lang> 值 → @lh-ui/share 语言包注册键（两套命名此刻完全一致）。
+// 九语言显式登记，未知 lang 兜底中文，避免新增语言时组件文案悄悄停留在旧语言。
+const VP_LANG_TO_LOCALE: Record<string, string> = {
+  'zh-CN': 'zh-CN',
+  'zh-TW': 'zh-TW',
+  'en-US': 'en-US',
+  'ja-JP': 'ja-JP',
+  'ko-KR': 'ko-KR',
+  es: 'es',
+  ar: 'ar',
+  'fr-FR': 'fr-FR',
+  ru: 'ru',
+}
+
+// 语言切换不入历史栈：默认主题语言菜单是原生 <a href>，点击整页载入并 push 一条历史；
+// 同一页面试 N 种语言就堆 N 条，back 只能逐语言退。捕获阶段拦截语言菜单内的同源链接改用
+// location.replace——同样整页载入，但不留历史条目，back 直达切换前的页面（2026-10-15）
+function setupLocaleReplaceNavigation() {
+  if (typeof document === 'undefined') return
+  document.addEventListener(
+    'click',
+    (e) => {
+      const link = (e.target as HTMLElement | null)?.closest('a')
+      if (!link) return
+      if (!link.closest('.VPNavBarTranslations, .VPNavScreenTranslations')) return
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') return
+      let url: URL
+      try {
+        url = new URL(link.href, window.location.href)
+      } catch {
+        return
+      }
+      if (url.origin !== window.location.origin) return
+      e.preventDefault()
+      window.location.replace(url.href)
+    },
+    true,
+  )
+}
+
 const customTheme: Theme = {
   extends: DefaultTheme,
   Layout: () => {
     const { page, lang } = useData()
 
-    // 文案语言跟随 VitePress 的 lang（en 站点 lang 为 'en-US'）。
+    // 文案语言跟随 VitePress 的 lang（由各 locale 的 lang 决定，九语言）。
     // 语言包 share 已内置注册，setLocale 直接切换即可；watchEffect 在 SSG 期同步执行一次，
     // 保证每页渲染时文案与页面语言一致（之前组件文案始终是默认中文）
     watchEffect(() => {
-      lhlocale.setLocale(lang.value === 'en-US' ? 'en-US' : 'zh-CN')
+      lhlocale.setLocale((VP_LANG_TO_LOCALE[lang.value] ?? 'zh-CN') as LhLocaleType)
     })
 
+    // 组件文档路径形如 `components/button.md` / `en/components/button.md` / `ja/components/button.md`：
+    // 根段为中文真源，其余语言段为 locale 键，正则一并识别
     const isComponentDoc = computed(() => {
       const path = page.value?.relativePath || ''
-      return path.startsWith('components/') || path.startsWith('en/components/')
+      return /^(?:[a-zA-Z-]+\/)?components\//.test(path)
     })
 
     return h(DefaultTheme.Layout, null, {
@@ -117,6 +159,7 @@ const customTheme: Theme = {
     })
   },
   enhanceApp({ app }:EnhanceAppContext) {
+    setupLocaleReplaceNavigation()
     app.component('DemoBlock', DemoBlock)
     app.component('ThemeStudio', ThemeStudio)
     app.component('LhHome', LhHome)

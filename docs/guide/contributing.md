@@ -91,28 +91,28 @@ pnpm docs:build
 
 | 环境变量 | 说明 | 默认值 | 示例 |
 |----------|------|--------|------|
-| `DOCS_BASE` | 站点 base 路径，首尾必须带斜杠 | `/` | `/lhui/plus/` |
+| `DOCS_BASE` | 站点 base 路径，首尾必须带斜杠 | `/` | `/lhui/vue3/` |
 | `DOCS_HOSTNAME` | 站点规范域名，用于 sitemap 与 SEO meta | `https://www.lhgb.top` | `https://your-site.com` |
 
 这两个变量会同时作用于资源路径、sitemap、`og:url` 等 SEO 标签，以及构建末尾重新生成的 `robots.txt`。
 
-> 为什么放在 .env 而不是行内变量：Vite 内置的 env 加载发生在用户 config 求值**之后**，`docs/.vitepress/config.ts` 必须显式 `loadEnv` 才能在生产构建时读到这些值；此外 Windows Git Bash 的 MSYS 会把行内的 `DOCS_BASE=/lhui/plus/` 自动转成本地绝对路径。临时覆盖仍可用行内变量（`DOCS_BASE=/xxx/ pnpm docs:build`），但日常部署改 `.env.production` 更稳妥。
+> 为什么放在 .env 而不是行内变量：Vite 内置的 env 加载发生在用户 config 求值**之后**，`docs/.vitepress/config.ts` 必须显式 `loadEnv` 才能在生产构建时读到这些值；此外 Windows Git Bash 的 MSYS 会把行内的 `DOCS_BASE=/lhui/vue3/` 自动转成本地绝对路径。临时覆盖仍可用行内变量（`DOCS_BASE=/xxx/ pnpm docs:build`），但日常部署改 `.env.production` 更稳妥。
 
 ### 统一发布前缀约定
 
-风默门户（www.lhgb.top）的 LH-UI 组件库导航页（`/ui`）按 **`/lhui/{库名}/`** 统一约定各组件库文档站的部署路径，不与框架名绑定。本库（Vue 3 版）部署在 **`/lhui/plus/`**（已写入 `docs/.env.production`），生产构建命令：
+风默门户（www.lhgb.top）的 LH-UI 组件库导航页（`/ui`）按 **`/lhui/{库名}/`** 统一约定各组件库文档站的部署路径，不与框架名绑定。本库（Vue 3 版）部署在 **`/lhui/vue3/`**（已写入 `docs/.env.production`），生产构建命令：
 
 ```bash
 pnpm docs:build
 ```
 
-构建产物上传到服务器 `/home/webuser/nginx/lh-ui/plus/`（Nginx location 片段的权威参考副本见
-家族 [`docs/部署/nginx-lhui.conf.md`](../../../docs/部署/nginx-lhui.conf.md)，线上真身在前端工作区
-`docs/nginx-proxy.conf`）。家族八站已全部按此约定部署：
+构建产物上传到服务器 `/home/webuser/nginx/lh-ui/vue3/`（Nginx location 片段的权威参考副本见
+家族 [`docs/部署/nginx-lhui.conf.md`](../../../docs/部署/nginx-lhui.conf.md)，线上真身在服务器
+`/etc/nginx/conf.d/nginx.conf`）。家族八站已全部按此约定部署：
 
 | 仓库 | base | alias 目录 | cleanUrls |
 | --- | --- | --- | --- |
-| lh-ui-plus（本库） | `/lhui/plus/` | `/home/webuser/nginx/lh-ui/plus/` | 否 |
+| lh-ui-plus（本库） | `/lhui/vue3/` | `/home/webuser/nginx/lh-ui/vue3/` | 否 |
 | lh-ui-vue2 | `/lhui/vue2/` | `/home/webuser/nginx/lh-ui/vue2/` | 否（VuePress 1.x） |
 | lh-ui-react | `/lhui/react/` | `/home/webuser/nginx/lh-ui/react/` | 否 |
 | lh-ui-uniapp | `/lhui/uniapp/` | `/home/webuser/nginx/lh-ui/uniapp/` | 是 |

@@ -5,7 +5,21 @@ import { useLhPresetTheme } from '~/composables'
 import type { LhThemePresetName } from '@lh-ui/share/theme'
 
 const { page } = useData()
-const isEnglish = computed(() => page.value?.relativePath?.startsWith('en/') ?? false)
+// 预设名是意境词品牌名：中文站显中文真源，其余语言显英文对照名
+const isZh = computed(() => (page.value?.lang ?? 'zh-CN') === 'zh-CN')
+// 悬停提示九语言
+const SWITCHER_TITLE: Record<string, string> = {
+  'zh-CN': '主题预设',
+  'en-US': 'Theme preset',
+  'zh-TW': '主題預設',
+  'ja-JP': 'テーマプリセット',
+  'ko-KR': '테마 사전 설정',
+  es: 'Tema predefinido',
+  ar: 'السمة المعدة مسبقًا',
+  'fr-FR': 'Thème préréglé',
+  ru: 'Предустановленная тема',
+}
+const switcherTitle = computed(() => SWITCHER_TITLE[page.value?.lang ?? 'zh-CN'] ?? SWITCHER_TITLE['zh-CN'])
 
 const { preset, setPreset, presets } = useLhPresetTheme({ storageKey: 'lh-docs-preset' })
 
@@ -22,7 +36,7 @@ function choose(name: LhThemePresetName) {
 }
 
 function labelOf(p: { label: string; labelEn: string }) {
-  return isEnglish.value ? p.labelEn : p.label
+  return isZh.value ? p.label : p.labelEn
 }
 
 // 点按组件外部收起下拉
@@ -43,7 +57,7 @@ onMounted(() => {
   >
     <button
       class="preset-switcher__btn"
-      :title="isEnglish ? 'Theme preset' : '主题预设'"
+      :title="switcherTitle"
       :aria-expanded="open"
       @click="toggle"
     >

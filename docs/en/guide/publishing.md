@@ -139,10 +139,10 @@ The output file is named `lh-ui-vue3-<version>.tgz` — npm converts the `@lh-ui
 
 ### 2. Upload to the server
 
-Follow the existing nginx site directory convention (the docs site lives at `/home/webuser/nginx/lh-ui/plus/`), add a `packages/` directory beneath it, and store each version in its own folder:
+Follow the existing nginx site directory convention (the docs site lives at `/home/webuser/nginx/lh-ui/vue3/`), add a `packages/` directory beneath it, and store each version in its own folder:
 
 ```
-/home/webuser/nginx/lh-ui/plus/
+/home/webuser/nginx/lh-ui/vue3/
 ├── index.html              # docs site
 └── packages/
     ├── 1.0.0/
@@ -156,17 +156,17 @@ Follow the existing nginx site directory convention (the docs site lives at `/ho
 The resulting URL:
 
 ```
-https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 ```
 
 `packages/` is a static directory and is covered by the existing site nginx config — no new location is needed:
 
 ```nginx
-# The existing docs site location already covers the /lhui/plus/ prefix,
+# The existing docs site location already covers the /lhui/vue3/ prefix,
 # so packages/ is served automatically as a subdirectory. Just make sure
 # .tgz files are downloadable (nginx's default octet-stream content type works).
-location /lhui/plus/ {
-    alias /home/webuser/nginx/lh-ui/plus/;
+location /lhui/vue3/ {
+    alias /home/webuser/nginx/lh-ui/vue3/;
     autoindex off;
 }
 ```
@@ -177,13 +177,13 @@ Three equivalent forms — pick one:
 
 ```bash
 # pnpm
-pnpm add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+pnpm add https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 
 # npm
-npm install https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+npm install https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 
 # yarn
-yarn add https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
+yarn add https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz
 ```
 
 Or write it directly into `package.json`:
@@ -191,7 +191,7 @@ Or write it directly into `package.json`:
 ```json
 {
   "dependencies": {
-    "@lh-ui/vue3": "https://www.lhgb.top/lhui/plus/packages/1.0.0/lh-ui-vue3-1.0.0.tgz"
+    "@lh-ui/vue3": "https://www.lhgb.top/lhui/vue3/packages/1.0.0/lh-ui-vue3-1.0.0.tgz"
   }
 }
 ```
@@ -230,26 +230,30 @@ Useful flags:
 
 ### 2. Deploying to the server
 
-Upload the contents of `private-registry/` to the server directory and apply the location from `scripts/nginx-private-registry.conf.example` (same Nginx instance as the docs site at `/lhui/plus/`, but its own location):
+Upload the contents of `private-registry/` to the server directory and apply the location from `scripts/nginx-private-registry.conf.example` (same Nginx instance as the docs site at `/lhui/vue3/`, but its own location):
 
 ```
-/home/webuser/nginx/lhgb/
+/home/webuser/nginx/registry/
 ├── @lhgb/vue3
 └── tarballs/@lhgb/vue3/
     └── lhgb-vue3-1.0.0.tgz
 ```
 
-The critical Nginx line is `default_type application/json` — the metadata file has no extension, and without an explicit type the client parses it as plain text and fails:
+The critical Nginx line is `default_type application/json` — the metadata file has no extension, and without an explicit type the client parses it as plain text and fails. See `scripts/nginx-private-registry.conf.example` for the full config (the `.tgz` rule must live in its own top-level regex location — nesting it inside `location ^~ /lhgb/` never matches, because the `^~` prefix match skips regex locations):
 
 ```nginx
-location /lhgb/ {
-  alias /home/webuser/nginx/lhgb/;
+location ^~ /lhgb/ {
+  alias /home/webuser/nginx/registry/;
   default_type application/json;
   autoindex off;
+  expires 5m;
+}
 
-  location ~ \.tgz$ {
-    default_type application/octet-stream;
-  }
+location ~ ^/lhgb/(.+\.tgz)$ {
+  alias /home/webuser/nginx/registry/$1;
+  default_type application/octet-stream;
+  expires 1y;
+  add_header Cache-Control "public, immutable" always;
 }
 ```
 
