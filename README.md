@@ -112,7 +112,7 @@ app.mount('#app')
 - **LhVirtualList** - Virtual scrolling list
 - **LhMenu / LhMenuItem / LhSubMenu / LhMenuItemGroup** - Navigation menu
 
-完整组件文档见 [https://www.lhgb.top/lhui/plus/](https://www.lhgb.top/lhui/plus/)
+完整组件文档见 [https://www.lhgb.top/lhui/vue3/](https://www.lhgb.top/lhui/vue3/)
 
 ## Development
 
