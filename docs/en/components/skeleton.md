@@ -213,7 +213,7 @@ export interface LhSkeletonItemProps {
 <summary><code>LhSkeletonVariant</code> <sub>(from @lh-ui/share/core/skeleton)</sub></summary>
 
 ```ts
-export type LhSkeletonVariant = 'text' | 'rect' | 'circle'
+export type LhSkeletonVariant = 'text' | 'rect' | 'circle';
 ```
 
 </details>

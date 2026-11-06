@@ -1,17 +1,17 @@
 {
   "name": "@lh-ui/vue3",
   "type": "module",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A Vue 3 UI Component Library - Enterprise-grade open-source framework",
   "license": "Apache-2.0",
   "author": "lhgb <i@lhgb.top>",
   "homepage": "https://www.lhgb.top/lhui/vue3/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lhgb-top/lh-ui-plus.git"
+    "url": "https://github.com/lhgb-top/lh-ui-vue3.git"
   },
   "bugs": {
-    "url": "https://github.com/lhgb-top/lh-ui-plus/issues"
+    "url": "https://github.com/lhgb-top/lh-ui-vue3/issues"
   },
   "keywords": [
     "vue",
@@ -141,6 +141,6 @@
     "vue": "^3.5.43"
   },
   "dependencies": {
-    "@lh-ui/share": "^0.4.0"
+    "@lh-ui/share": "^0.5.0"
   }
 }

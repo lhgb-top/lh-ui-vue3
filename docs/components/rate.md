@@ -190,7 +190,7 @@ export interface LhRateProps {
 
 ```ts
 /** 默认星数 */
-export const LH_RATE_MAX_DEFAULT = 5
+export declare const LH_RATE_MAX_DEFAULT = 5;
 ```
 
 </details>

@@ -477,6 +477,66 @@ export default {
 </template>
 ```
 
+## Метка и плавающая метка
+
+`label` задаёт метку элемента управления, а `labelPosition` — её положение; доступно пять вариантов (по умолчанию `float`):
+
+- `float` (по умолчанию): плавающая метка. Метка отображается внутри поля как placeholder (взаимоисключающе с `placeholder`); при фокусе или при наличии значения она всплывает к выемке в левом верхнем углу поля и уменьшается. При наличии значения после потери фокуса она не опускается обратно; возврат происходит только когда значение пусто
+- `top` / `bottom`: метка статически располагается над / под элементом управления (без всплытия и уменьшения)
+- `left` / `right`: метка размещается в одну строку с элементом управления, слева / справа от него. `labelWidth` фиксирует ширину метки (действует только для этих двух положений; числа трактуются как px, строки используются как есть)
+
+<DemoBlock title="Положение метки">
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelFloat" label="Имя" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelTop" label="Имя" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelBottom" label="Имя" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelLeft" label="Имя" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="demoInputLabelRight" label="Имя" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- Плавающая метка (по умолчанию float): всплывает к выемке слева вверху при фокусе или наличии значения -->
+  <LhInput v-model="value" label="Имя" />
+  <!-- Метка сверху / снизу -->
+  <LhInput v-model="value" label="Имя" label-position="top" />
+  <LhInput v-model="value" label="Имя" label-position="bottom" />
+  <!-- Метка слева / справа от элемента; label-width фиксирует ширину, действует только для left / right -->
+  <LhInput v-model="value" label="Имя" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="Имя" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- Плавающая метка (по умолчанию float): всплывает к выемке слева вверху при фокусе или наличии значения -->
+  <LhInput v-model="value" label="Имя" />
+  <!-- Метка сверху / снизу -->
+  <LhInput v-model="value" label="Имя" label-position="top" />
+  <LhInput v-model="value" label="Имя" label-position="bottom" />
+  <!-- Метка слева / справа от элемента; label-width фиксирует ширину, действует только для left / right -->
+  <LhInput v-model="value" label="Имя" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="Имя" label-position="right" />
+</template>
+```
+
 ## Input API
 
 ### Props
@@ -505,7 +565,9 @@ export default {
 | tabindex | — | `string \| number` | — |
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
-| label | — | `string` | — |
+| label | Текст метки (плавающая метка, взаимоисключающе с placeholder) | `string` | — |
+| labelPosition | Положение метки: float (по умолчанию, плавающая метка——при фокусе или наличии значения всплывает к выемке в левом верхнем углу и уменьшается; при наличии значения не опускается после потери фокуса) / top / bottom (статически сверху / снизу) / left / right (в одну строку с элементом) | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
+| labelWidth | Фиксированная ширина метки, действует только для положений left / right (числа трактуются как px, строки используются как есть) | `string \| number` | — |
 | themeVars | Переменные темы на уровне компонента, переопределяют конфигурацию ConfigProvider | `{ [x: string]: string; }` | — |
 | bgPattern | Узор фона на уровне компонента, переопределяет конфигурацию ConfigProvider | `string` | — |
 | sx | Свойства быстрой разметки sx | `LhSxProps` | — |
@@ -640,6 +702,11 @@ const demoInputSuffix = ref('')
 const demoInputNative = ref('')
 const demoInputFocus = ref('')
 const demoInputAutosize = ref('')
+const demoInputLabelFloat = ref('')
+const demoInputLabelTop = ref('')
+const demoInputLabelBottom = ref('')
+const demoInputLabelLeft = ref('')
+const demoInputLabelRight = ref('')
 </script>
 
 <style scoped>

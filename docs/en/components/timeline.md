@@ -163,7 +163,7 @@ export interface LhTimelineProps {
 <summary><code>LhTimelineMode</code> <sub>(from @lh-ui/share/core/timeline)</sub></summary>
 
 ```ts
-export type LhTimelineMode = 'left' | 'alternate'
+export type LhTimelineMode = 'left' | 'alternate';
 ```
 
 </details>

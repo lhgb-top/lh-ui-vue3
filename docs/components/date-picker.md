@@ -277,7 +277,7 @@ export default {
 | 属性            | 说明             | 类型                                                   | 默认值      |
 | --------------- | ---------------- | ------------------------------------------------------ | ----------- |
 | modelValue | 绑定的日期 | `Date \| [Date, Date]` | `null` |
-| mode | 选择模式 | `"date" \| "month" \| "year" \| "datetime"` | `'date'` |
+| mode | 选择模式 | `"date" \| "month" \| "year" \| "datetime" \| "range"` | `'date'` |
 | size | 尺寸 | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | `'medium'` |
 | disabled | 是否禁用 | `boolean` | `false` |
 | clearable | 是否显示清除按钮 | `boolean` | `true` |
@@ -331,17 +331,10 @@ export interface LhDatePickerProps {
 ```ts
 /**
  * DatePicker 模式
+ *
+ * range 为日期段模式：面板内两次点击确定起止，绑定值为 `[Date, Date]`。
  */
-export type LhDatePickerMode = 'date' | 'month' | 'year' | 'datetime'
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>（来自 @lh-ui/share/core/shared）</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
+export type LhDatePickerMode = 'date' | 'month' | 'year' | 'datetime' | 'range';
 ```
 
 </details>

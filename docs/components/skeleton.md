@@ -222,7 +222,7 @@ export interface LhSkeletonItemProps {
 
 ```ts
 /** 骨架占位块形状 */
-export type LhSkeletonVariant = 'text' | 'rect' | 'circle'
+export type LhSkeletonVariant = 'text' | 'rect' | 'circle';
 ```
 
 </details>

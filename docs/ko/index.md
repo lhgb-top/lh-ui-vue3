@@ -2,6 +2,9 @@
 layout: home
 
 hero:
+  image:
+    src: /logo-banner.png
+    alt: lh-ui 品牌横幅
   name: lh-ui-plus
   text: 엔터프라이즈급 Vue 3 국풍 컴포넌트 라이브러리
   tagline: 국풍의 아름다움으로 코드의 토대를 세웁니다. 전통 수묵 담채 미학과 현대 공학 실천을 융합합니다.

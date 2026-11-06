@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="ts" name="LhInputNumber">
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { sxToStyle } from '@lh-ui/share/core/shared'
 import {
   clampValue,
@@ -75,8 +75,18 @@ const emit = defineEmits<{
 
 const formItem = inject(LH_FORM_ITEM_CONTEXT_KEY, null)
 
+// 内部值 + watch 回写（同 autocomplete/mentions 模式）：非受控用法（父级不回写
+// update:modelValue）时输入框与按钮仍跟随，而不是被重渲染刷回旧值
+const innerValue = ref<number | null>(props.modelValue)
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (value !== innerValue.value) innerValue.value = value
+  },
+)
+
 const state = computed(() => ({
-  value: props.modelValue,
+  value: innerValue.value,
   min: props.stepStrictly ? clampValue(props.min, 0, props.step * 1000) : props.min,
   max: Math.max(props.min, props.max),
   step: Math.abs(props.step),
@@ -97,18 +107,19 @@ const isDecreaseDisabled = computed(() => shouldDisableDecrement(state.value))
 const isIncreaseDisabled = computed(() => shouldDisableIncrement(state.value))
 
 const displayValue = computed(() =>
-  props.modelValue !== null ? String(props.modelValue) : ''
+  innerValue.value !== null ? String(innerValue.value) : ''
 )
 
 function handleIncrement() {
   if (isIncreaseDisabled.value || props.disabled) return
   const newVal = incrementValue(
-    props.modelValue,
+    innerValue.value,
     props.step,
     state.value.min,
     state.value.max,
     props.precision
   )
+  innerValue.value = newVal
   emit('update:modelValue', newVal)
   emit('change', newVal)
 }
@@ -116,12 +127,13 @@ function handleIncrement() {
 function handleDecrement() {
   if (isDecreaseDisabled.value || props.disabled) return
   const newVal = decrementValue(
-    props.modelValue,
+    innerValue.value,
     props.step,
     state.value.min,
     state.value.max,
     props.precision
   )
+  innerValue.value = newVal
   emit('update:modelValue', newVal)
   emit('change', newVal)
 }
@@ -130,6 +142,7 @@ function handleInputChange(e: Event) {
   const target = e.target as HTMLInputElement
   const raw = target.value.trim()
   if (raw === '') {
+    innerValue.value = null
     emit('update:modelValue', null)
     emit('change', null)
     return
@@ -147,6 +160,7 @@ function handleInputChange(e: Event) {
       num = clampValue(num, state.value.min, state.value.max)
     }
   }
+  innerValue.value = num
   emit('update:modelValue', num)
   emit('change', num)
 }

@@ -531,7 +531,7 @@ export default {
 
 | 属性名 | 说明 | 类型 | 默认值 |
 |--------|------|------|--------|
-| type | 按钮类型 | `"success" \| "warning" \| "error" \| "info" \| "danger" \| "default" \| "primary"` | `LH_BUTTON_TYPE_CONST.default` |
+| type | 按钮类型 | `"default" \| "primary" \| "success" \| "warning" \| "error" \| "info" \| "danger"` | `LH_BUTTON_TYPE_CONST.default` |
 | size | 按钮尺寸，未传时从 ConfigProvider 继承 | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | — |
 | loading | 加载状态 | `boolean` | `false` |
 | disabled | 禁用状态 | `boolean` | `false` |
@@ -539,7 +539,7 @@ export default {
 | block | 是否块级 | `boolean` | `false` |
 | round | 是否为圆角按钮 | `boolean` | `false` |
 | circle | 是否为圆形按钮 | `boolean` | `false` |
-| icon | 图标名称（内置 LhIcon 图标，如 `search`；需自定义渲染时用 `icon` 插槽覆盖） | `LhIconName` | — |
+| icon | 图标名称（内置 LhIcon 图标，如 `search`；需自定义渲染时用 `icon` 插槽覆盖） | `"warning" \| "error" \| "info" \| "star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "date" \| "clock" \| "email" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
 | nativeType | 原生 button 类型（仅未传 `href` 时生效） | `"button" \| "submit" \| "reset"` | `'button'` |
 | href | 链接地址（传入后渲染为 `<a>` 而非 `<button>`） | `string` | `''` |
 | target | 链接打开方式 | `string` | `'_self'` |
@@ -629,10 +629,10 @@ export type LhButtonSize = (typeof LH_BUTTON_SIZE_CONST)[keyof typeof LH_BUTTON_
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.ts)）</sub></summary>
+<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.d.ts)）</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>

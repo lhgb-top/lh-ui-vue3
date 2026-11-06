@@ -209,7 +209,7 @@ export interface LhVirtualListProps {
 
 ```ts
 /** 默认估算项高 */
-export const LH_VIRTUAL_ITEM_SIZE = 40
+export declare const LH_VIRTUAL_ITEM_SIZE = 40;
 ```
 
 </details>

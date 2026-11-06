@@ -16,6 +16,7 @@ import { getFormFieldValue, validateFormField } from '@lh-ui/share/core/form'
 import { lhlocale } from '~/locale'
 import type { LhFormProps } from './types'
 import { LH_FORM_CONTEXT_KEY } from './types'
+import type { LhFormFieldHandlers } from './types'
 
 const props = withDefaults(defineProps<LhFormProps>(), {
   rules: undefined,
@@ -32,6 +33,8 @@ defineOptions({ name: 'LhForm' })
 
 const initialValues = new Map<string, unknown>()
 const fieldValidators = new Map<string, () => Promise<boolean>>()
+// 字段重置时清除错误文案的回调（由 form-item 注册）
+const fieldErrorClearers = new Map<string, () => void>()
 
 // 依赖响应式版本号：切换语言时触发重渲染
 const t = (path: string, fallback?: string) => {
@@ -67,6 +70,9 @@ function resetField(prop: string) {
     target = value as Record<string, unknown>
   }
   target[lastKey] = initialValues.get(prop)
+  // 重置后清掉残留错误态：否则校验失败的表单 resetFields 后错误文案与
+  // 控件 aria-invalid 仍挂在页面上（只还原值、不清错误的半成品重置）
+  fieldErrorClearers.get(prop)?.()
 }
 
 function validate(): Promise<boolean> {
@@ -80,9 +86,13 @@ function resetFields() {
   Object.keys(props.rules || {}).forEach(resetField)
 }
 
-function registerField(prop: string, validator: () => Promise<boolean>) {
-  fieldValidators.set(prop, validator)
-  return () => fieldValidators.delete(prop)
+function registerField(prop: string, field: LhFormFieldHandlers) {
+  fieldValidators.set(prop, field.validate)
+  fieldErrorClearers.set(prop, field.clearError)
+  return () => {
+    fieldValidators.delete(prop)
+    fieldErrorClearers.delete(prop)
+  }
 }
 
 // 初始值快照：rules 在 setup 后才到达（异步加载）的字段也要能 reset，

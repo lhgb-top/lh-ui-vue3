@@ -1,5 +1,6 @@
 import type { LhSxProps } from '@lh-ui/share/core/shared'
 import type { LhIconName } from '@lh-ui/share/core/icon'
+import type { LhInputLabelPosition } from '@lh-ui/share/core/input'
 import type { LH_SIZE_CONST } from '@lh-ui/share/constants'
 
 /**
@@ -76,6 +77,13 @@ export interface LhInputProps {
   form?: string
   inputStyle?: Record<string, string>
   label?: string
+  /**
+   * label 位置：`float`（默认，浮动标签——聚焦/有值浮到左上缺口）
+   * / `top` / `bottom`（静态上下）/ `left` / `right`（同行内联）
+   */
+  labelPosition?: LhInputLabelPosition
+  /** label 定宽（仅 left / right 位置生效；数字按 px，字符串原样） */
+  labelWidth?: string | number
   /** 组件级主题变量，覆盖 ConfigProvider 配置 */
   themeVars?: Record<string, string>
   /** 组件级背景花纹，覆盖 ConfigProvider 配置 */

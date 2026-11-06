@@ -514,7 +514,7 @@ export interface LhTableProps {
 <summary><code>LhTableSortOrder</code> <sub>(from @lh-ui/share/core/table)</sub></summary>
 
 ```ts
-export type LhTableSortOrder = 'asc' | 'desc'
+export type LhTableSortOrder = 'asc' | 'desc';
 ```
 
 </details>
@@ -523,7 +523,7 @@ export type LhTableSortOrder = 'asc' | 'desc'
 <summary><code>LhTableRow</code> <sub>(from @lh-ui/share/core/table)</sub></summary>
 
 ```ts
-export type LhTableRow = Record<string, any>
+export type LhTableRow = Record<string, any>;
 ```
 
 </details>
@@ -533,19 +533,19 @@ export type LhTableRow = Record<string, any>
 
 ```ts
 export interface LhTableColumn {
-  prop: string
-  label: string
-  width?: number | string
-  align?: LhTableAlign
-  fixed?: 'left' | 'right'
-  sortable?: boolean
-  slot?: string
-  formatter?: (row: LhTableRow, value: any) => string
-  children?: LhTableColumn[]
-  filters?: LhTableFilterOption[]
-  filterMethod?: (value: string | number, row: LhTableRow) => boolean
-  filterMultiple?: boolean
-  resizable?: boolean
+    prop: string;
+    label: string;
+    width?: number | string;
+    align?: LhTableAlign;
+    fixed?: 'left' | 'right';
+    sortable?: boolean;
+    slot?: string;
+    formatter?: (row: LhTableRow, value: any) => string;
+    children?: LhTableColumn[];
+    filters?: LhTableFilterOption[];
+    filterMethod?: (value: string | number, row: LhTableRow) => boolean;
+    filterMultiple?: boolean;
+    resizable?: boolean;
 }
 ```
 
@@ -556,8 +556,8 @@ export interface LhTableColumn {
 
 ```ts
 export interface LhTableFilterOption {
-  text: string
-  value: string | number
+    text: string;
+    value: string | number;
 }
 ```
 
@@ -567,7 +567,7 @@ export interface LhTableFilterOption {
 <summary><code>LhTableAlign</code> <sub>(from @lh-ui/share/core/table)</sub></summary>
 
 ```ts
-export type LhTableAlign = 'left' | 'center' | 'right'
+export type LhTableAlign = 'left' | 'center' | 'right';
 ```
 
 </details>
@@ -580,7 +580,7 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_TABLE_ROW_HEIGHT</code> <sub>(from @lh-ui/share/core/table)</sub></summary>
 
 ```ts
-export const LH_TABLE_ROW_HEIGHT = 48
+export declare const LH_TABLE_ROW_HEIGHT = 48;
 ```
 
 </details>
@@ -589,7 +589,7 @@ export const LH_TABLE_ROW_HEIGHT = 48
 <summary><code>LH_TABLE_OVERSCAN</code> <sub>(from @lh-ui/share/core/table)</sub></summary>
 
 ```ts
-export const LH_TABLE_OVERSCAN = 3
+export declare const LH_TABLE_OVERSCAN = 3;
 ```
 
 </details>
@@ -598,8 +598,7 @@ export const LH_TABLE_OVERSCAN = 3
 <summary><code>LH_TABLE_MIN_COL_WIDTH</code> <sub>(from @lh-ui/share/core/table)</sub></summary>
 
 ```ts
-
-export const LH_TABLE_MIN_COL_WIDTH = 40
+export declare const LH_TABLE_MIN_COL_WIDTH = 40;
 ```
 
 </details>

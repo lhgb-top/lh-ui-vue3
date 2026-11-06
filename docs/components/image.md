@@ -299,7 +299,7 @@ export interface LhImageViewerProps {
 
 ```ts
 /** 图片裁切模式（原生 object-fit） */
-export type LhImageFit = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down'
+export type LhImageFit = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
 ```
 
 </details>
@@ -313,7 +313,7 @@ export type LhImageFit = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down'
 
 ```ts
 /** 缩放边界 */
-export const LH_IMAGE_ZOOM_MIN = 0.25
+export declare const LH_IMAGE_ZOOM_MIN = 0.25;
 ```
 
 </details>
@@ -322,7 +322,7 @@ export const LH_IMAGE_ZOOM_MIN = 0.25
 <summary><code>LH_IMAGE_ZOOM_MAX</code> <sub>（来自 @lh-ui/share/core/image）</sub></summary>
 
 ```ts
-export const LH_IMAGE_ZOOM_MAX = 4
+export declare const LH_IMAGE_ZOOM_MAX = 4;
 ```
 
 </details>
@@ -331,7 +331,7 @@ export const LH_IMAGE_ZOOM_MAX = 4
 <summary><code>LH_IMAGE_ZOOM_STEP</code> <sub>（来自 @lh-ui/share/core/image）</sub></summary>
 
 ```ts
-export const LH_IMAGE_ZOOM_STEP = 0.25
+export declare const LH_IMAGE_ZOOM_STEP = 0.25;
 ```
 
 </details>

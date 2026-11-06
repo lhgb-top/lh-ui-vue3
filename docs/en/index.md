@@ -2,6 +2,9 @@
 layout: home
 
 hero:
+  image:
+    src: /logo-banner.png
+    alt: lh-ui 品牌横幅
   name: lh-ui-plus
   text: Enterprise-grade Vue 3 Component Library
   tagline: Beauty of tradition, foundation of code. Blending traditional Chinese aesthetics with modern engineering practices.

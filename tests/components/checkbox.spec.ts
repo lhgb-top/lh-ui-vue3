@@ -54,6 +54,23 @@ describe('LhCheckbox', () => {
 
 })
 
+describe('LhCheckbox 受控 / 非受控双模式', () => {
+  it('非受控用法（父级不回写）勾选态仍跟随', async () => {
+    const wrapper = mount(LhCheckbox, { props: { label: 'Accept' } })
+    await wrapper.find('input').setValue(true)
+    expect(wrapper.classes()).toContain('lh-checkbox--checked')
+    await wrapper.find('input').setValue(false)
+    expect(wrapper.classes()).not.toContain('lh-checkbox--checked')
+  })
+
+  it('外部 modelValue 变更后回显', async () => {
+    const wrapper = mount(LhCheckbox, { props: { label: 'Accept', modelValue: false } })
+    await wrapper.setProps({ modelValue: true })
+    expect(wrapper.classes()).toContain('lh-checkbox--checked')
+    expect((wrapper.find('input').element as HTMLInputElement).checked).toBe(true)
+  })
+})
+
 function hCheckbox(props: Record<string, unknown>) {
   return h(LhCheckbox, props)
 }

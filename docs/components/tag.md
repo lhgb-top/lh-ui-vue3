@@ -378,16 +378,7 @@ export type LhTagSize = LhComponentSize
 <summary><code>LhTagType</code> <sub>（来自 @lh-ui/share/core/tag）</sub></summary>
 
 ```ts
-export type LhTagType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default'
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>（来自 @lh-ui/share/core/shared）</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
+export type LhTagType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
 ```
 
 </details>

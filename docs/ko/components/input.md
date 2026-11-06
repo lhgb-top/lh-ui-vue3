@@ -477,6 +477,66 @@ export default {
 </template>
 ```
 
+## 라벨과 플로팅 라벨
+
+`label`로 컨트롤 라벨을 제공하고, `labelPosition`으로 라벨 위치를 지정합니다. 다섯 가지 위치가 있습니다(기본값 `float`):
+
+- `float`(기본값): 플로팅 라벨. 라벨은 필드 안에 placeholder처럼 표시되며(placeholder와 상호 배타적), 포커스되거나 값이 있으면 좌상단 홈으로 떠오르며 작아집니다. 값이 있는 상태로 포커스가 빠져나가도 내려오지 않고, 값이 비어 있을 때만 내려옵니다
+- `top` / `bottom`: 라벨을 컨트롤 위 / 아래에 정적으로 배치합니다 (떠오르거나 축소되지 않음)
+- `left` / `right`: 라벨을 컨트롤과 같은 행에 인라인으로 배치하여 컨트롤 왼쪽 / 오른쪽에 놓습니다. `labelWidth`로 라벨 폭을 고정할 수 있습니다 (이 두 위치에서만 유효, 숫자는 px, 문자열은 그대로 사용)
+
+<DemoBlock title="라벨 위치">
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelFloat" label="이름" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelTop" label="이름" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelBottom" label="이름" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelLeft" label="이름" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="demoInputLabelRight" label="이름" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- 플로팅 라벨 (기본값 float): 포커스하거나 값이 있으면 좌상단 홈으로 떠오름 -->
+  <LhInput v-model="value" label="이름" />
+  <!-- 라벨을 위 / 아래에 배치 -->
+  <LhInput v-model="value" label="이름" label-position="top" />
+  <LhInput v-model="value" label="이름" label-position="bottom" />
+  <!-- 라벨을 컨트롤 왼쪽 / 오른쪽에 배치. label-width 고정 폭은 left / right에서만 유효 -->
+  <LhInput v-model="value" label="이름" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="이름" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- 플로팅 라벨 (기본값 float): 포커스하거나 값이 있으면 좌상단 홈으로 떠오름 -->
+  <LhInput v-model="value" label="이름" />
+  <!-- 라벨을 위 / 아래에 배치 -->
+  <LhInput v-model="value" label="이름" label-position="top" />
+  <LhInput v-model="value" label="이름" label-position="bottom" />
+  <!-- 라벨을 컨트롤 왼쪽 / 오른쪽에 배치. label-width 고정 폭은 left / right에서만 유효 -->
+  <LhInput v-model="value" label="이름" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="이름" label-position="right" />
+</template>
+```
+
 ## Input API
 
 ### Props
@@ -505,7 +565,9 @@ export default {
 | tabindex | 네이티브 tabindex | `string \| number` | — |
 | form | 네이티브 form | `string` | — |
 | inputStyle | 입력 요소 인라인 스타일 | `{ [x: string]: string; }` | — |
-| label | 입력 상자 라벨 | `string` | — |
+| label | 라벨 텍스트 (플로팅 라벨, placeholder와 상호 배타적) | `string` | — |
+| labelPosition | 라벨 위치: float (기본값, 플로팅 라벨——포커스/값 입력 시 좌상단 홈으로 떠오르며 축소, 값이 있는 상태로 포커스가 빠져도 내려오지 않음) / top / bottom (정적으로 위/아래) / left / right (같은 행에 인라인) | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
+| labelWidth | 라벨 고정 폭, left / right 위치에서만 유효 (숫자는 px, 문자열은 그대로 사용) | `string \| number` | — |
 | themeVars | 컴포넌트 수준 테마 변수, ConfigProvider 설정을 덮어씀 | `{ [x: string]: string; }` | — |
 | bgPattern | 컴포넌트 수준 배경 문양, ConfigProvider 설정을 덮어씀 | `string` | — |
 | sx | sx 빠른 레이아웃 속성 | `LhSxProps` | — |
@@ -640,6 +702,11 @@ const demoInputSuffix = ref('')
 const demoInputNative = ref('')
 const demoInputFocus = ref('')
 const demoInputAutosize = ref('')
+const demoInputLabelFloat = ref('')
+const demoInputLabelTop = ref('')
+const demoInputLabelBottom = ref('')
+const demoInputLabelLeft = ref('')
+const demoInputLabelRight = ref('')
 </script>
 
 <style scoped>

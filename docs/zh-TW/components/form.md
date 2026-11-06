@@ -263,7 +263,7 @@ export default {
 
 ## 標籤位置與行內版面配置
 
-`label-position` 切換標籤對齊（`left` / `right` / `top`）；`inline` 讓表單項水平排列。
+`label-position` 切換標籤位置（`left` / `right` / `top` / `bottom`；其中 `left` / `right` 沿 Element Plus 口徑為控制項左側標籤的文字對齊方向而非標籤位置，`top` / `bottom` 為控制項上方 / 下方）；`inline` 讓表單項水平排列。
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | 表單資料物件 | `{ [x: string]: unknown; }` | — |
 | rules | 欄位校驗規則 | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | 標籤位置 | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | 標籤位置（left / right 沿 Element Plus 口徑為控制項左側標籤的文字對齊方向而非位置；top / bottom 為控制項上方 / 下方） | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | 標籤寬度 | `string \| number` | — |
 | inline | 是否使用行內版面配置 | `boolean` | `false` |
 | sx | sx 快速版面配置屬性 | `LhSxProps` | — |

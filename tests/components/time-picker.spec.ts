@@ -422,4 +422,52 @@ describe('LhTimePicker keyboard / ARIA', () => {
     ).toBe('09')
     restoreLocale()
   })
+
+  it('面板开启时外部改 modelValue，三列高亮跟随新值', async () => {
+    const wrapper = mountPanel({ modelValue: new Date(2024, 0, 15, 9, 30, 0) })
+    await openWithKeyboard(wrapper)
+    const activeTexts = () =>
+      wrapper
+        .findAll('.lh-time-picker-panel__column-item--active')
+        .map((el) => el.text())
+    expect(activeTexts()).toEqual(['09', '30', '00'])
+    await wrapper.setProps({ modelValue: new Date(2024, 0, 15, 17, 45, 20) })
+    expect(activeTexts()).toEqual(['17', '45', '20'])
+    restoreLocale()
+  })
+
+  it('面板开启时外部清空 modelValue，列保持原值不崩', async () => {
+    const wrapper = mountPanel({ modelValue: new Date(2024, 0, 15, 9, 30, 0) })
+    await openWithKeyboard(wrapper)
+    await wrapper.setProps({ modelValue: null })
+    const active = wrapper.findAll('.lh-time-picker-panel__column-item--active')
+    expect(active.length).toBeGreaterThan(0)
+    expect(wrapper.find('.lh-time-picker__panel').exists()).toBe(true)
+    restoreLocale()
+  })
+
+  it('关闭态外部改 modelValue，重开面板列回显新值', async () => {
+    const wrapper = mountPanel({ modelValue: new Date(2024, 0, 15, 9, 30, 0) })
+    await wrapper.setProps({ modelValue: new Date(2024, 0, 15, 3, 15, 45) })
+    await openWithKeyboard(wrapper)
+    const activeTexts = () =>
+      wrapper
+        .findAll('.lh-time-picker-panel__column-item--active')
+        .map((el) => el.text())
+    expect(activeTexts()).toEqual(['03', '15', '45'])
+    restoreLocale()
+  })
+
+  it('truthy 非 Date 的 modelValue 降级为空显示（不崩渲染）', () => {
+    // 契约是 Date | null：误绑数组/字符串时不能让 extractTime 调 getHours 崩掉 SSR
+    const w = mount(LhTimePicker, { props: { modelValue: [] as unknown as Date } })
+    expect(() => w.html()).not.toThrow()
+    expect(w.find('.lh-time-picker__value').exists()).toBe(false)
+    w.unmount()
+
+    const w2 = mount(LhTimePicker, { props: { modelValue: '09:30:00' as unknown as Date } })
+    expect(() => w2.html()).not.toThrow()
+    expect(w2.find('.lh-time-picker__value').exists()).toBe(false)
+    w2.unmount()
+  })
 })

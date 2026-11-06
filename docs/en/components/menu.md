@@ -410,7 +410,7 @@ export interface LhMenuItemGroupProps {
 <summary><code>LhMenuMode</code> <sub>(from @lh-ui/share/core/menu)</sub></summary>
 
 ```ts
-export type LhMenuMode = 'horizontal' | 'vertical'
+export type LhMenuMode = 'horizontal' | 'vertical';
 ```
 
 </details>

@@ -21,7 +21,6 @@ export type LhInputType = typeof LH_INPUT_TYPE_CONST[keyof typeof LH_INPUT_TYPE_
 <summary><code>LhInputSize</code></summary>
 
 ```ts
-
 export type LhInputSize = typeof LH_SIZE_CONST[keyof typeof LH_SIZE_CONST]
 ```
 
@@ -40,7 +39,6 @@ export type LhInputState = typeof LH_INPUT_STATE_CONST[keyof typeof LH_INPUT_STA
 <summary><code>LhInputProps</code></summary>
 
 ```ts
-
 export interface LhInputProps {
   modelValue?: string
   type?: LhInputType
@@ -52,9 +50,7 @@ export interface LhInputProps {
   minlength?: number
   showWordLimit?: boolean
   clearable?: boolean
-
   prefixIcon?: LhIconName
-
   suffixIcon?: LhIconName
   autofocus?: boolean
   autocomplete?: string
@@ -67,11 +63,10 @@ export interface LhInputProps {
   form?: string
   inputStyle?: Record<string, string>
   label?: string
-
+  labelPosition?: LhInputLabelPosition
+  labelWidth?: string | number
   themeVars?: Record<string, string>
-
   bgPattern?: string
-
   sx?: LhSxProps
 }
 ```
@@ -79,10 +74,10 @@ export interface LhInputProps {
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.ts))</sub></summary>
+<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.d.ts))</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>
@@ -106,6 +101,11 @@ const enInputSuffix = ref('')
 const enInputNative = ref('')
 const enInputFocus = ref('')
 const enInputAutosize = ref('')
+const enInputLabelFloat = ref('')
+const enInputLabelTop = ref('')
+const enInputLabelBottom = ref('')
+const enInputLabelLeft = ref('')
+const enInputLabelRight = ref('')
 </script>
 
 ## Basic Usage
@@ -512,6 +512,66 @@ export default {
 </template>
 ```
 
+## Label & Floating Label
+
+Use `label` to provide a control label and `labelPosition` to place it, with five options (default `float`):
+
+- `float` (default): floating label. The label sits inside the field as its placeholder (mutually exclusive with `placeholder`); on focus or when it has a value, it floats to the notch at the field's top-left corner and shrinks. While a value remains it stays floated after blur; it only falls back when the value is cleared
+- `top` / `bottom`: the label is statically placed above / below the control (no floating or shrinking)
+- `left` / `right`: the label is inline on the same row as the control, at its left / right side. `labelWidth` fixes the label width (only effective for these two positions; numbers are treated as px, strings are used as-is)
+
+<DemoBlock title="Label positions">
+  <div class="demo-row">
+    <LhInput v-model="enInputLabelFloat" label="Name" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="enInputLabelTop" label="Name" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="enInputLabelBottom" label="Name" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="enInputLabelLeft" label="Name" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="enInputLabelRight" label="Name" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- Floating label (float by default): floats to the top-left notch on focus or when it has a value -->
+  <LhInput v-model="value" label="Name" />
+  <!-- Label above / below the control -->
+  <LhInput v-model="value" label="Name" label-position="top" />
+  <LhInput v-model="value" label="Name" label-position="bottom" />
+  <!-- Label to the left / right of the control; label-width fixes its width, only for left / right -->
+  <LhInput v-model="value" label="Name" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="Name" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- Floating label (float by default): floats to the top-left notch on focus or when it has a value -->
+  <LhInput v-model="value" label="Name" />
+  <!-- Label above / below the control -->
+  <LhInput v-model="value" label="Name" label-position="top" />
+  <LhInput v-model="value" label="Name" label-position="bottom" />
+  <!-- Label to the left / right of the control; label-width fixes its width, only for left / right -->
+  <LhInput v-model="value" label="Name" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="Name" label-position="right" />
+</template>
+```
+
 ## Props
 
 | Prop | Description | Type | Default |
@@ -526,8 +586,8 @@ export default {
 | minlength | — | `number` | — |
 | showWordLimit | Show character count | `boolean` | `false` |
 | clearable | Show clear button | `boolean` | `false` |
-| prefixIcon | Prefix icon name (a built-in LhIcon name) | `LhIconName` | — |
-| suffixIcon | Suffix icon name (a built-in LhIcon name) | `LhIconName` | — |
+| prefixIcon | Prefix icon name (a built-in LhIcon name) | `"email" \| "date" \| "star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "warning" \| "error" \| "info" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "clock" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
+| suffixIcon | Suffix icon name (a built-in LhIcon name) | `"email" \| "date" \| "star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "warning" \| "error" \| "info" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "clock" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
 | autofocus | — | `boolean` | `false` |
 | autocomplete | — | `string` | — |
 | nativeType | — | `string` | — |
@@ -538,7 +598,9 @@ export default {
 | tabindex | — | `string \| number` | — |
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
-| label | — | `string` | — |
+| label | Label text (floating label, mutually exclusive with placeholder) | `string` | — |
+| labelPosition | Label position: float (default, floating label——floats to the top-left notch on focus or when it has a value, stays floated after blur while a value remains) / top / bottom (statically above / below) / left / right (inline on the same row) | `LhInputLabelPosition` | `'float'` |
+| labelWidth | Fixed label width, only effective for the left / right positions (numbers are treated as px, strings are used as-is) | `string \| number` | — |
 | themeVars | Component-level theme variables, overrides ConfigProvider | `{ [x: string]: string; }` | — |
 | bgPattern | Component-level background pattern, overrides ConfigProvider | `string` | — |
 | sx | sx quick-layout props | `LhSxProps` | — |

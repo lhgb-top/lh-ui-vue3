@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { ref } from 'vue'
 import LhTable from '~/components/table'
 import type { LhTableColumn, LhTableRow } from '@lh-ui/share/core/table'
 
@@ -224,6 +225,85 @@ describe('LhTable Component', () => {
     expect(wrapper.emitted('columnResize')?.[0]).toEqual([{ prop: 'name', width: 130 }])
     await handle.trigger('keydown', { key: 'ArrowLeft' })
     expect(wrapper.emitted('columnResize')?.[1]).toEqual([{ prop: 'name', width: 120 }])
+    wrapper.unmount()
+  })
+})
+
+describe('LhTable 受控筛选', () => {
+  const filterCols = [
+    { prop: 'name', label: '名称' },
+    {
+      prop: 'city',
+      label: '城市',
+      filters: [
+        { text: '杭州', value: '杭州' },
+        { text: '苏州', value: '苏州' },
+      ],
+    },
+  ]
+
+  it('受控 filteredValues 驱动行过滤', () => {
+    const wrapper = mount(LhTable, {
+      props: { data, columns: filterCols, filteredValues: { city: ['杭州'] } },
+    })
+    // 只剩杭州行
+    expect(wrapper.findAll('.lh-table__row').length).toBe(
+      data.filter((row) => row.city === '杭州').length,
+    )
+  })
+
+  it('外部清空受控筛选后恢复全量行', async () => {
+    const wrapper = mount(LhTable, {
+      props: { data, columns: filterCols, filteredValues: { city: ['杭州'] } },
+    })
+    const filtered = wrapper.findAll('.lh-table__row').length
+    expect(filtered).toBeLessThan(data.length)
+    await wrapper.setProps({ filteredValues: {} })
+    expect(wrapper.findAll('.lh-table__row').length).toBe(data.length)
+    wrapper.unmount()
+  })
+
+  it('面板确认时 update:filteredValues 抛全量值', async () => {
+    const wrapper = mount(LhTable, {
+      props: { data, columns: filterCols },
+      attachTo: document.body,
+    })
+    await wrapper.find('.lh-table__filter-trigger').trigger('click')
+    const panel = document.body.querySelector('.lh-table__filter-panel') as HTMLElement
+    const checkbox = panel.querySelector('input[type="checkbox"]') as HTMLInputElement
+    checkbox.checked = true
+    checkbox.dispatchEvent(new Event('change'))
+    await new Promise((r) => setTimeout(r, 0))
+    ;(panel.querySelector('.lh-table__filter-btn--primary') as HTMLButtonElement).click()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(wrapper.emitted('update:filteredValues')?.[0]).toEqual([{ city: ['杭州'] }])
+    wrapper.unmount()
+  })
+
+  it('受控回写形态下筛选交互闭环', async () => {
+    const values = ref<Record<string, (string | number)[]>>({})
+    const wrapper = mount(LhTable, {
+      props: { data, columns: filterCols, filteredValues: values.value },
+      attrs: {
+        'onUpdate:filteredValues': (next: Record<string, (string | number)[]>) => {
+          values.value = next
+          wrapper.setProps({ filteredValues: next })
+        },
+      },
+      attachTo: document.body,
+    })
+    await wrapper.find('.lh-table__filter-trigger').trigger('click')
+    const panel = document.body.querySelector('.lh-table__filter-panel') as HTMLElement
+    const checkbox = panel.querySelector('input[type="checkbox"]') as HTMLInputElement
+    checkbox.checked = true
+    checkbox.dispatchEvent(new Event('change'))
+    await new Promise((r) => setTimeout(r, 0))
+    ;(panel.querySelector('.lh-table__filter-btn--primary') as HTMLButtonElement).click()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(values.value).toEqual({ city: ['杭州'] })
+    expect(wrapper.findAll('.lh-table__row').length).toBe(
+      data.filter((row) => row.city === '杭州').length,
+    )
     wrapper.unmount()
   })
 })

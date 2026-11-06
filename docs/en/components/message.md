@@ -168,8 +168,9 @@ export default {
 | Attribute | Description | Type | Default |
 | --- | --- | --- | --- |
 | content | Message content | `string` | — |
-| type | Semantic type | `"success" \| "warning" \| "error" \| "info" \| "danger" \| "loading"` | `'info'` |
+| type | Semantic type | `"loading" \| "success" \| "warning" \| "error" \| "info" \| "danger"` | `'info'` |
 | showClose | Show the close button | `boolean` | `false` |
+| offset | 距视口顶部偏移 px：作为单条 margin-top 生效（对齐 react / uniapp 与 share 样式的「每条 offset 交给单条 margin-top」契约，容器不再用 paddingTop 兜底——此前 host 容器只用全局 config.offset 做 paddingTop， record 上的单条 offset 静默无效） | `number` | — |
 | closeLabel | Accessible name for the close button (falls back to locale key `message.close`) | `string` | — |
 | sx | Quick layout props | `LhSxProps` | — |
 
@@ -244,6 +245,7 @@ export interface LhMessageProps {
   content: string
   type?: LhMessageType
   showClose?: boolean
+  offset?: number
   closeLabel?: string
   sx?: LhSxProps
 }
@@ -269,8 +271,7 @@ export interface LhMessageConfig {
 <summary><code>LhMessageType</code> <sub>(from @lh-ui/share/core/message)</sub></summary>
 
 ```ts
-export type LhMessageType =
-  | (typeof LH_MESSAGE_TYPE_CONST)[keyof typeof LH_MESSAGE_TYPE_CONST]
+export type LhMessageType = (typeof LH_MESSAGE_TYPE_CONST)[keyof typeof LH_MESSAGE_TYPE_CONST];
 ```
 
 </details>
@@ -280,14 +281,14 @@ export type LhMessageType =
 
 ```ts
 export interface LhMessageRecord {
-  id: number
-  type: LhMessageType
-  content: string
-  duration: number
-  showClose: boolean
-  offset: number
-  sx?: LhSxProps
-  onClose?: () => void
+    id: number;
+    type: LhMessageType;
+    content: string;
+    duration: number;
+    showClose: boolean;
+    offset: number;
+    sx?: LhSxProps;
+    onClose?: () => void;
 }
 ```
 
@@ -301,10 +302,14 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_MESSAGE_TYPE_CONST</code> <sub>(from @lh-ui/share/core/message)</sub></summary>
 
 ```ts
-export const LH_MESSAGE_TYPE_CONST = {
-  ...LH_TYPES_CONST,
-  loading: 'loading',
-} as const
+export declare const LH_MESSAGE_TYPE_CONST: {
+    readonly loading: "loading";
+    readonly success: "success";
+    readonly warning: "warning";
+    readonly error: "error";
+    readonly info: "info";
+    readonly danger: "danger";
+};
 ```
 
 </details>
@@ -313,7 +318,7 @@ export const LH_MESSAGE_TYPE_CONST = {
 <summary><code>LH_MESSAGE_DURATION_DEFAULT</code> <sub>(from @lh-ui/share/core/message)</sub></summary>
 
 ```ts
-export const LH_MESSAGE_DURATION_DEFAULT = 3000
+export declare const LH_MESSAGE_DURATION_DEFAULT = 3000;
 ```
 
 </details>
@@ -322,7 +327,7 @@ export const LH_MESSAGE_DURATION_DEFAULT = 3000
 <summary><code>LH_MESSAGE_MAX_DEFAULT</code> <sub>(from @lh-ui/share/core/message)</sub></summary>
 
 ```ts
-export const LH_MESSAGE_MAX_DEFAULT = 5
+export declare const LH_MESSAGE_MAX_DEFAULT = 5;
 ```
 
 </details>
@@ -331,7 +336,7 @@ export const LH_MESSAGE_MAX_DEFAULT = 5
 <summary><code>LH_MESSAGE_OFFSET_DEFAULT</code> <sub>(from @lh-ui/share/core/message)</sub></summary>
 
 ```ts
-export const LH_MESSAGE_OFFSET_DEFAULT = 20
+export declare const LH_MESSAGE_OFFSET_DEFAULT = 20;
 ```
 
 </details>

@@ -147,7 +147,7 @@ export interface LhTransferProps {
 <summary><code>LhTransferSide</code> <sub>(from @lh-ui/share/core/transfer)</sub></summary>
 
 ```ts
-export type LhTransferSide = 'left' | 'right'
+export type LhTransferSide = 'left' | 'right';
 ```
 
 </details>
@@ -157,9 +157,9 @@ export type LhTransferSide = 'left' | 'right'
 
 ```ts
 export interface LhTransferItem {
-  key: string | number
-  label: string
-  disabled?: boolean
+    key: string | number;
+    label?: string;
+    disabled?: boolean;
 }
 ```
 

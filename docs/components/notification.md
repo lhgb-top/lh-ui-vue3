@@ -385,8 +385,7 @@ export interface LhNotificationProps {
 
 ```ts
 /** 通知语义类型（四语义，无 loading） */
-export type LhNotificationType =
-  (typeof LH_TYPES_CONST)[keyof typeof LH_TYPES_CONST]
+export type LhNotificationType = (typeof LH_TYPES_CONST)[keyof typeof LH_TYPES_CONST];
 ```
 
 </details>
@@ -397,17 +396,17 @@ export type LhNotificationType =
 ```ts
 /** 单条通知在服务队列中的记录形态 */
 export interface LhNotificationRecord {
-  id: number
-  type: LhNotificationType
-  title: string
-  content: string
-  /** 自动关闭毫秒数，0 表示不自动关闭 */
-  duration: number
-  position: LhNotificationPosition
-  showClose: boolean
-  sx?: LhSxProps
-  onClick?: () => void
-  onClose?: () => void
+    id: number;
+    type: LhNotificationType;
+    title: string;
+    content: string;
+    /** 自动关闭毫秒数，0 表示不自动关闭 */
+    duration: number;
+    position: LhNotificationPosition;
+    showClose: boolean;
+    sx?: LhSxProps;
+    onClick?: () => void;
+    onClose?: () => void;
 }
 ```
 
@@ -418,11 +417,7 @@ export interface LhNotificationRecord {
 
 ```ts
 /** 通知弹出位置（四角） */
-export type LhNotificationPosition =
-  | 'top-right'
-  | 'top-left'
-  | 'bottom-right'
-  | 'bottom-left'
+export type LhNotificationPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
 ```
 
 </details>
@@ -436,12 +431,12 @@ export type LhNotificationPosition =
 
 ```ts
 /** 位置常量 */
-export const LH_NOTIFICATION_POSITION_CONST = {
-  'top-right': 'top-right',
-  'top-left': 'top-left',
-  'bottom-right': 'bottom-right',
-  'bottom-left': 'bottom-left',
-} as const
+export declare const LH_NOTIFICATION_POSITION_CONST: {
+    readonly 'top-right': "top-right";
+    readonly 'top-left': "top-left";
+    readonly 'bottom-right': "bottom-right";
+    readonly 'bottom-left': "bottom-left";
+};
 ```
 
 </details>
@@ -451,7 +446,7 @@ export const LH_NOTIFICATION_POSITION_CONST = {
 
 ```ts
 /** 默认自动关闭时长（通知比消息停留更久） */
-export const LH_NOTIFICATION_DURATION_DEFAULT = 4500
+export declare const LH_NOTIFICATION_DURATION_DEFAULT = 4500;
 ```
 
 </details>
@@ -461,7 +456,7 @@ export const LH_NOTIFICATION_DURATION_DEFAULT = 4500
 
 ```ts
 /** 堆叠间距 px */
-export const LH_NOTIFICATION_GAP_DEFAULT = 16
+export declare const LH_NOTIFICATION_GAP_DEFAULT = 16;
 ```
 
 </details>

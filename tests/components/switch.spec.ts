@@ -57,3 +57,32 @@ describe('LhSwitch', () => {
     expect(style).toContain('width: 50%')
   })
 })
+
+describe('LhSwitch 受控 / 非受控双模式', () => {
+  it('非受控用法（父级不回写）UI 仍跟随切换', async () => {
+    const wrapper = mount(LhSwitch, { props: { modelValue: false } })
+    await wrapper.trigger('click')
+    expect(wrapper.attributes('aria-checked')).toBe('true')
+    await wrapper.trigger('click')
+    expect(wrapper.attributes('aria-checked')).toBe('false')
+  })
+
+  it('外部 modelValue 变更后 UI 回显', async () => {
+    const wrapper = mount(LhSwitch, { props: { modelValue: false } })
+    await wrapper.setProps({ modelValue: true })
+    expect(wrapper.attributes('aria-checked')).toBe('true')
+    await wrapper.setProps({ modelValue: false })
+    expect(wrapper.attributes('aria-checked')).toBe('false')
+  })
+
+  it('受控回写形态下 UI 跟随父级状态', async () => {
+    const wrapper = mount(LhSwitch, {
+      props: { modelValue: false },
+      attrs: {
+        'onUpdate:modelValue': (value: boolean) => wrapper.setProps({ modelValue: value }),
+      },
+    })
+    await wrapper.trigger('click')
+    expect(wrapper.attributes('aria-checked')).toBe('true')
+  })
+})

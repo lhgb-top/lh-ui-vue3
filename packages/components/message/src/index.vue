@@ -52,6 +52,7 @@ defineOptions({ name: 'LhMessageItem' })
 const props = withDefaults(defineProps<LhMessageProps>(), {
   type: 'info',
   showClose: false,
+  offset: undefined,
   closeLabel: undefined,
   sx: undefined,
 })
@@ -70,7 +71,10 @@ const messageClasses = computed(() =>
   getMessageClassNames({ type: props.type, showClose: !!props.showClose }),
 )
 
-const messageStyle = computed(() => sxToStyle(props.sx ?? {}))
+const messageStyle = computed(() => ({
+  ...(props.offset !== undefined ? { marginTop: `${props.offset}px` } : {}),
+  ...sxToStyle(props.sx ?? {}),
+}))
 
 const role = computed(() => getMessageRole(props.type))
 

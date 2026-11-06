@@ -16,7 +16,17 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
-const dirs = [join(root, 'docs', 'components'), join(root, 'docs', 'en', 'components')]
+// API 表 + Demo 漂移核查覆盖全部语言目录：九语言同一份组件演示，
+// 任一语言的围栏漂移都意味着用户拷贝示例会跑出与演示不一致的行为。
+// 新增语言目录时在 LOCALES 登记，核查自动覆盖。
+const LOCALES = ['', 'ar', 'en', 'es', 'fr', 'ja', 'ko', 'ru', 'zh-TW']
+const dirs = LOCALES.map((locale) => join(root, 'docs', locale, 'components')).filter((dir) => {
+  try {
+    return statSync(dir).isDirectory()
+  } catch {
+    return false
+  }
+})
 
 function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {

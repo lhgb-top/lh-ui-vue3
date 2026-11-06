@@ -290,7 +290,7 @@ export interface LhCardProps {
 <summary><code>LhCardShadow</code> <sub>(from @lh-ui/share/core/card)</sub></summary>
 
 ```ts
-export type LhCardShadow = 'always' | 'hover' | 'never'
+export type LhCardShadow = 'always' | 'hover' | 'never';
 ```
 
 </details>

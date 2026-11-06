@@ -378,15 +378,33 @@ export interface LhDrawerProps {
 </details>
 
 <details id="type-LhDrawerDirection">
-<summary><code>LhDrawerDirection</code> <sub>（来自 @lh-ui/share/core/drawer (logic.ts)）</sub></summary>
+<summary><code>LhDrawerDirection</code> <sub>（来自 @lh-ui/share/core/drawer (logic.d.ts)）</sub></summary>
 
 ```ts
-/**
- * Drawer 纯函数逻辑（无框架依赖）
- */
-
 /** 抽屉方向 */
-export type LhDrawerDirection = 'right' | 'left' | 'top' | 'bottom'
+export type LhDrawerDirection = 'right' | 'left' | 'top' | 'bottom';
+```
+
+</details>
+
+### 常量
+
+本组件用到的公开常量如下（可在 Props 表的「类型 / 默认值」列点击同名条目跳转至此）：
+
+<details id="const-LH_DRAWER_DIRECTION_DEFAULT">
+<summary><code>LH_DRAWER_DIRECTION_DEFAULT</code> <sub>（来自 @lh-ui/share/core/drawer）</sub></summary>
+
+```ts
+export declare const LH_DRAWER_DIRECTION_DEFAULT: LhDrawerDirection;
+```
+
+</details>
+
+<details id="const-LH_DRAWER_SIZE_DEFAULT">
+<summary><code>LH_DRAWER_SIZE_DEFAULT</code> <sub>（来自 @lh-ui/share/core/drawer）</sub></summary>
+
+```ts
+export declare const LH_DRAWER_SIZE_DEFAULT = "30%";
 ```
 
 </details>

@@ -853,13 +853,15 @@ function onPanelClosed() {
   internalVisible.value = false
 }
 
-// Click outside to close panel - use unique id to only close own panel
+// Click outside：实例级判定（refs contains），点其它实例的触发器时本实例正常关闭
+// —— 此前用家族类名 target.closest('.lh-date-picker') 兜底，多实例时打开 A 后
+// 点 B 的触发器、A 的面板不关闭（vue2 用 refs、react 走 useLhClickOutside，均正确）
 function handleClickOutside(e: MouseEvent) {
   if (!internalVisible.value) return
   const target = e.target as HTMLElement
   const panelEl = document.getElementById(panelId)
   if (panelEl && panelEl.contains(target)) return
-  if (target.closest('.lh-date-picker')) return
+  if (pickerRef.value?.contains(target)) return
   internalVisible.value = false
 }
 

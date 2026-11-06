@@ -2,6 +2,9 @@
 layout: home
 
 hero:
+  image:
+    src: /logo-banner.png
+    alt: lh-ui 品牌横幅
   name: lh-ui-plus
   text: エンタープライズ級 Vue 3 中華風コンポーネントライブラリ
   tagline: 国風の美で、コードの基を築く。伝統的な水墨画の美学と現代的なエンジニアリング手法を融合。

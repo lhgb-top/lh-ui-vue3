@@ -100,11 +100,11 @@ export interface LhCascaderProps {
 
 ```ts
 export interface LhCascaderItemConfig {
-  value?: string
-  label?: string
-  children?: string
-  disabled?: string
-  leaf?: string
+    value?: string;
+    label?: string;
+    children?: string;
+    disabled?: string;
+    leaf?: string;
 }
 ```
 
@@ -115,21 +115,12 @@ export interface LhCascaderItemConfig {
 
 ```ts
 export interface LhCascaderNode {
-  value: string | number
-  label: string
-  disabled?: boolean
-  leaf?: boolean
-  children?: LhCascaderNode[]
+    value: string | number;
+    label: string;
+    disabled?: boolean;
+    leaf?: boolean;
+    children?: LhCascaderNode[];
 }
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>(from @lh-ui/share/core/shared)</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
 ```
 
 </details>

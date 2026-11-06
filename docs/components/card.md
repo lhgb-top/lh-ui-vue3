@@ -297,7 +297,7 @@ export interface LhCardProps {
 
 ```ts
 /** 卡片阴影显示时机 */
-export type LhCardShadow = 'always' | 'hover' | 'never'
+export type LhCardShadow = 'always' | 'hover' | 'never';
 ```
 
 </details>

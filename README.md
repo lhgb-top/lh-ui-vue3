@@ -1,5 +1,9 @@
 # @lh-ui/vue3
 
+[![npm version](https://img.shields.io/npm/v/@lh-ui/vue3)](https://www.npmjs.com/package/@lh-ui/vue3)
+[![npm downloads](https://img.shields.io/npm/dm/@lh-ui/vue3)](https://www.npmjs.com/package/@lh-ui/vue3)
+[![license](https://img.shields.io/npm/l/@lh-ui/vue3)](./LICENSE)
+
 A Vue 3 UI Component Library - Enterprise-grade open-source framework.
 
 基于 Vue 3 + TypeScript 的企业级 UI 组件库，采用中式「国风/水墨」视觉语言。

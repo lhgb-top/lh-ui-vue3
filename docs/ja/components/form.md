@@ -263,7 +263,7 @@ export default {
 
 ## ラベル位置とインラインレイアウト
 
-`label-position` でラベルの整列（`left` / `right` / `top`）を切り替え、`inline` でフォーム項目を水平に並べます。
+`label-position` でラベルの位置（`left` / `right` / `top` / `bottom`。このうち `left` / `right` は Element Plus の口径に従い、コントロール左側のラベルの文字揃え方向を示すものでラベルの位置ではない。`top` / `bottom` はコントロールの上 / 下）を切り替え、`inline` でフォーム項目を水平に並べます。
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | フォームデータオブジェクト | `{ [x: string]: unknown; }` | — |
 | rules | フィールドのバリデーションルール | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | ラベルの位置 | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | ラベルの位置（left / right は Element Plus の口径に従いコントロール左側ラベルの文字揃え方向であり位置ではない；top / bottom はコントロールの上 / 下） | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | ラベルの幅 | `string \| number` | — |
 | inline | インラインレイアウトにするかどうか | `boolean` | `false` |
 | sx | sx クイックレイアウトプロパティ | `LhSxProps` | — |

@@ -46,6 +46,8 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
     items: [
       { name: 'Button', slug: 'button', labels: { 'zh-CN': 'Button 按钮', 'en-US': 'Button', 'zh-TW': 'Button 按鈕', 'ja-JP': 'Button ボタン', 'ko-KR': 'Button 버튼', es: 'Botón', ar: 'زر Button', 'fr-FR': 'Bouton', ru: 'Кнопка' } },
       { name: 'Icon', slug: 'icon', labels: { 'zh-CN': 'Icon 图标', 'en-US': 'Icon', 'zh-TW': 'Icon 圖示', 'ja-JP': 'Icon アイコン', 'ko-KR': 'Icon 아이콘', es: 'Icono', ar: 'أيقونة Icon', 'fr-FR': 'Icône', ru: 'Значок' } },
+      { name: 'Text', slug: 'text', labels: { 'zh-CN': 'Text 文本', 'en-US': 'Text', 'zh-TW': 'Text 文字', 'ja-JP': 'Text テキスト', 'ko-KR': 'Text 텍스트', es: 'Texto', ar: 'نص Text', 'fr-FR': 'Texte', ru: 'Текст' } },
+      { name: 'Link', slug: 'link', labels: { 'zh-CN': 'Link 链接', 'en-US': 'Link', 'zh-TW': 'Link 連結', 'ja-JP': 'Link リンク', 'ko-KR': 'Link 링크', es: 'Enlace', ar: 'رابط Link', 'fr-FR': 'Lien', ru: 'Ссылка' } },
     ],
   },
   {
@@ -72,6 +74,10 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
       { name: 'TimePicker', slug: 'time-picker', labels: { 'zh-CN': 'TimePicker 时间选择器', 'en-US': 'TimePicker', 'zh-TW': 'TimePicker 時間選擇器', 'ja-JP': 'TimePicker 時刻ピッカー', 'ko-KR': 'TimePicker 시간 선택기', es: 'Selector de hora', ar: 'منتقي الوقت TimePicker', 'fr-FR': "Sélecteur d'heure", ru: 'Выбор времени' } },
       { name: 'Cascader', slug: 'cascader', labels: { 'zh-CN': 'Cascader 级联选择器', 'en-US': 'Cascader', 'zh-TW': 'Cascader 級聯選擇器', 'ja-JP': 'Cascader カスケードセレクト', 'ko-KR': 'Cascader 계단식 선택기', es: 'Selector en cascada', ar: 'اختيار متسلسل Cascader', 'fr-FR': 'Sélecteur en cascade', ru: 'Каскадный выбор' } },
       { name: 'Form', slug: 'form', labels: { 'zh-CN': 'Form 表单', 'en-US': 'Form', 'zh-TW': 'Form 表單', 'ja-JP': 'Form フォーム', 'ko-KR': 'Form 폼', es: 'Formulario', ar: 'نموذج Form', 'fr-FR': 'Formulaire', ru: 'Форма' } },
+      { name: 'InputTag', slug: 'input-tag', labels: { 'zh-CN': 'InputTag 标签输入', 'en-US': 'InputTag', 'zh-TW': 'InputTag 標籤輸入', 'ja-JP': 'InputTag タグ入力', 'ko-KR': 'InputTag 태그 입력', es: 'Entrada de etiquetas', ar: 'إدخال الوسوم InputTag', 'fr-FR': 'Saisie de tags', ru: 'Ввод тегов' } },
+      { name: 'Autocomplete', slug: 'autocomplete', labels: { 'zh-CN': 'Autocomplete 自动补全', 'en-US': 'Autocomplete', 'zh-TW': 'Autocomplete 自動補全', 'ja-JP': 'Autocomplete オートコンプリート', 'ko-KR': 'Autocomplete 자동 완성', es: 'Autocompletar', ar: 'الإكمال التلقائي Autocomplete', 'fr-FR': 'Saisie automatique', ru: 'Автодополнение' } },
+      { name: 'Mentions', slug: 'mentions', labels: { 'zh-CN': 'Mentions @提及', 'en-US': 'Mentions', 'zh-TW': 'Mentions @提及', 'ja-JP': 'Mentions メンション', 'ko-KR': 'Mentions 멘션', es: 'Menciones', ar: 'إشارات Mentions', 'fr-FR': 'Mentions', ru: 'Упоминания' } },
+      { name: 'ColorPicker', slug: 'color-picker', labels: { 'zh-CN': 'ColorPicker 颜色选择器', 'en-US': 'ColorPicker', 'zh-TW': 'ColorPicker 顏色選擇器', 'ja-JP': 'ColorPicker カラーピッカー', 'ko-KR': 'ColorPicker 색상 선택기', es: 'Selector de color', ar: 'منتقي الألوان ColorPicker', 'fr-FR': 'Sélecteur de couleur', ru: 'Выбор цвета' } },
     ],
   },
   {
@@ -139,6 +145,7 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
       { name: 'Upload', slug: 'upload', labels: { 'zh-CN': 'Upload 上传', 'en-US': 'Upload', 'zh-TW': 'Upload 上傳', 'ja-JP': 'Upload アップロード', 'ko-KR': 'Upload 업로드', es: 'Carga de archivos', ar: 'رفع الملفات Upload', 'fr-FR': 'Téléversement', ru: 'Загрузка файлов' } },
       { name: 'Anchor', slug: 'anchor', labels: { 'zh-CN': 'Anchor 锚点', 'en-US': 'Anchor', 'zh-TW': 'Anchor 錨點', 'ja-JP': 'Anchor アンカー', 'ko-KR': 'Anchor 앵커', es: 'Ancla', ar: 'مرساة Anchor', 'fr-FR': 'Ancre', ru: 'Якорь' } },
       { name: 'VirtualList', slug: 'virtual-list', labels: { 'zh-CN': 'VirtualList 虚拟列表', 'en-US': 'VirtualList', 'zh-TW': 'VirtualList 虛擬列表', 'ja-JP': 'VirtualList 仮想リスト', 'ko-KR': 'VirtualList 가상 목록', es: 'Lista virtual', ar: 'قائمة افتراضية VirtualList', 'fr-FR': 'Liste virtuelle', ru: 'Виртуальный список' } },
+      { name: 'Result', slug: 'result', labels: { 'zh-CN': 'Result 结果页', 'en-US': 'Result', 'zh-TW': 'Result 結果頁', 'ja-JP': 'Result 結果', 'ko-KR': 'Result 결과', es: 'Resultado', ar: 'صفحة النتيجة Result', 'fr-FR': 'Résultat', ru: 'Результат' } },
     ],
   },
   {

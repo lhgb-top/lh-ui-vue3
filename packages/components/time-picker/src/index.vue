@@ -16,7 +16,7 @@
       @click="handleClick"
       @keydown="onTriggerKeydown"
     >
-      <template v-if="modelValue">
+      <template v-if="hasValidValue">
         <span class="lh-time-picker__value">
           {{ formatDisplay }}
         </span>
@@ -30,7 +30,7 @@
         class="lh-time-picker__input-inner"
       />
       <LhIcon
-        v-if="clearable && modelValue"
+        v-if="clearable && hasValidValue"
         name="close"
         size="small"
         class="lh-time-picker__clear"
@@ -53,9 +53,9 @@
       >
         <div
           v-if="internalVisible"
+          :id="panelId"
           ref="panelRef"
           :style="panelStyle"
-          :class="panelClasses"
           class="lh-time-picker__panel"
           role="dialog"
           aria-modal="false"
@@ -376,9 +376,8 @@ const inputClasses = computed(() => [
   { 'lh-time-picker__input--disabled': props.disabled },
 ])
 
-const panelClasses = computed(() => ({
-  [panelId]: true,
-}))
+// 注：面板不再把 panelId 当类名挂——handleClickOutside 用 `#${panelId}` 判定
+// 「点在面板内」，类名形态的 panelId 对该判定无帮助，徒增无样式类名。
 
 const panelStyle = computed<StyleValue>(() => ({
   position: 'fixed',
@@ -387,9 +386,21 @@ const panelStyle = computed<StyleValue>(() => ({
   zIndex: zIndex.value,
 }))
 
+// 有效值判定：契约是 Date | null，truthy 非 Date（误绑数组/字符串）按「无值」降级，
+// 避免 extractTime 调 getHours 把渲染打挂（SSR 下会整页失败）
+const hasValidValue = computed(
+  () => props.modelValue instanceof Date && !isNaN(props.modelValue.getTime()),
+)
+
 const formatDisplay = computed(() => {
-  if (!props.modelValue) return ''
-  return formatTime(hour.value, minute.value, second.value, props.format)
+  if (!hasValidValue.value) return ''
+  // 触发器回显只看绑定值：面板内未确认的改动（点列改动 → 点外部/Esc 关闭）不计入，
+  // 否则触发器会显示一个从未提交的时间、与 v-model 矛盾。
+  // 范围外小时按 hourRange 收敛后展示（与面板内选中态的收敛口径一致）
+  const time = extractTime(props.modelValue as Date)
+  if (!time) return ''
+  const hours = clampTimeValue(time.hours, hourRange.value.start, hourRange.value.end)
+  return formatTime(hours, time.minutes, time.seconds, props.format)
 })
 
 // 小时列有效范围：start/end 与 0~23 求交集（默认 0~24 为全量程，行为不变）
@@ -432,8 +443,22 @@ const columnOrder = computed<TimeColumnType[]>(() =>
   props.format.includes('ss') ? ['hour', 'minute', 'second'] : ['hour', 'minute'],
 )
 
+/**
+ * 把面板内部列同步回当前绑定值：
+ * 打开面板时调用，避免未确认关闭后残留的内部态（上一轮改了没确认）被子代开面板看到。
+ */
+function syncColumnsFromModel(): void {
+  if (props.modelValue instanceof Date && !isNaN(props.modelValue.getTime())) {
+    const time = extractTime(props.modelValue)
+    hour.value = clampTimeValue(time.hours, hourRange.value.start, hourRange.value.end)
+    minute.value = time.minutes
+    second.value = time.seconds
+  }
+}
+
 function handleClick() {
   if (props.disabled) return
+  syncColumnsFromModel()
   internalVisible.value = true
   nextTick(() => {
     updatePanelPosition()
@@ -574,6 +599,7 @@ function onTriggerKeydown(event: KeyboardEvent): void {
   } else if (isActivationKey(event) || event.key === LH_KEYS.ArrowDown) {
     if (!internalVisible.value) {
       event.preventDefault()
+      syncColumnsFromModel()
       internalVisible.value = true
       nextTick(() => {
         updatePanelPosition()

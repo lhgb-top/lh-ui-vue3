@@ -263,7 +263,7 @@ export default {
 
 ## Position des étiquettes et disposition en ligne
 
-`label-position` change l'alignement des étiquettes (`left` / `right` / `top`) ; `inline` dispose les champs du formulaire horizontalement.
+`label-position` change la position de l'étiquette (`left` / `right` / `top` / `bottom` ; `left` / `right` suivent la convention d'Element Plus — ils désignent l'alignement du texte de l'étiquette à gauche du contrôle, pas sa position, tandis que `top` / `bottom` la placent au-dessus / en dessous du contrôle) ; `inline` dispose les champs du formulaire horizontalement.
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | Objet de données du formulaire | `{ [x: string]: unknown; }` | — |
 | rules | Règles de validation des champs | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | Position des étiquettes | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | Position des étiquettes (left / right suivent la convention d'Element Plus : alignement du texte de l'étiquette à gauche du contrôle, pas sa position ; top / bottom la placent au-dessus / en dessous du contrôle) | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | Largeur des étiquettes | `string \| number` | — |
 | inline | Utiliser une disposition en ligne | `boolean` | `false` |
 | sx | Propriétés de mise en page rapide sx | `LhSxProps` | — |

@@ -117,3 +117,33 @@ describe('LhSelect empty slot', () => {
     expect(wrapper.find('.lh-select__empty').text()).toBe('暂无数据')
   })
 })
+
+describe('LhSelect 受控 / 非受控双模式', () => {
+  it('非受控用法（父级不回写）选中项 UI 仍跟随', async () => {
+    const wrapper = mount(LhSelect, { ...mountOptions, props: { options } })
+    await wrapper.find('.lh-select__trigger').trigger('click')
+    await wrapper.findAll('.lh-select__option')[2].trigger('click')
+    expect(wrapper.find('.lh-select__value').text()).toBe('Three')
+    // 重开面板，选中项回显
+    await wrapper.find('.lh-select__trigger').trigger('click')
+    expect(wrapper.findAll('.lh-select__option')[2].classes()).toContain(
+      'lh-select__option--selected',
+    )
+  })
+
+  it('外部 modelValue 变更后选中项回显', async () => {
+    const wrapper = mount(LhSelect, { ...mountOptions, props: { options, modelValue: 1 } })
+    expect(wrapper.find('.lh-select__value').text()).toBe('One')
+    await wrapper.setProps({ modelValue: 3 })
+    expect(wrapper.find('.lh-select__value').text()).toBe('Three')
+  })
+
+  it('不回写时 clearable 清除后仍隐藏选中态', async () => {
+    const wrapper = mount(LhSelect, {
+      ...mountOptions,
+      props: { options, modelValue: 3, clearable: true },
+    })
+    await wrapper.find('.lh-select__clear').trigger('click')
+    expect(wrapper.find('.lh-select__value--placeholder').exists()).toBe(true)
+  })
+})

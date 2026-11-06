@@ -668,11 +668,11 @@ export interface LhCascaderProps {
  * Cascader props 中的 item 属性映射
  */
 export interface LhCascaderItemConfig {
-  value?: string
-  label?: string
-  children?: string
-  disabled?: string
-  leaf?: string
+    value?: string;
+    label?: string;
+    children?: string;
+    disabled?: string;
+    leaf?: string;
 }
 ```
 
@@ -686,21 +686,12 @@ export interface LhCascaderItemConfig {
  * Cascader 节点
  */
 export interface LhCascaderNode {
-  value: string | number
-  label: string
-  disabled?: boolean
-  leaf?: boolean
-  children?: LhCascaderNode[]
+    value: string | number;
+    label: string;
+    disabled?: boolean;
+    leaf?: boolean;
+    children?: LhCascaderNode[];
 }
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>（来自 @lh-ui/share/core/shared）</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
 ```
 
 </details>

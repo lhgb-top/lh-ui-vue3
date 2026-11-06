@@ -477,6 +477,66 @@ export default {
 </template>
 ```
 
+## Etiqueta y etiqueta flotante
+
+Usa `label` para asignar una etiqueta al control y `labelPosition` para ubicarla; hay cinco opciones (por defecto `float`):
+
+- `float` (por defecto): etiqueta flotante. La etiqueta se muestra dentro del campo como placeholder (excluye a `placeholder`); al enfocar o cuando hay un valor flota hacia la muesca superior izquierda del campo y se reduce. Con valor no vuelve a su lugar al perder el foco; solo regresa cuando el valor está vacío
+- `top` / `bottom`: la etiqueta se coloca de forma estática encima / debajo del control (sin flotar ni reducirse)
+- `left` / `right`: la etiqueta va en la misma línea que el control, a su izquierda / derecha. `labelWidth` fija el ancho de la etiqueta (solo surte efecto en estas dos posiciones; los números se interpretan en px y las cadenas se usan tal cual)
+
+<DemoBlock title="Posición de la etiqueta">
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelFloat" label="Nombre" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelTop" label="Nombre" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelBottom" label="Nombre" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelLeft" label="Nombre" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="demoInputLabelRight" label="Nombre" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- Etiqueta flotante (float por defecto): flota a la muesca superior izquierda al enfocar o con valor -->
+  <LhInput v-model="value" label="Nombre" />
+  <!-- Etiqueta encima / debajo del control -->
+  <LhInput v-model="value" label="Nombre" label-position="top" />
+  <LhInput v-model="value" label="Nombre" label-position="bottom" />
+  <!-- Etiqueta a la izquierda / derecha del control; label-width fija el ancho, solo en left / right -->
+  <LhInput v-model="value" label="Nombre" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="Nombre" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- Etiqueta flotante (float por defecto): flota a la muesca superior izquierda al enfocar o con valor -->
+  <LhInput v-model="value" label="Nombre" />
+  <!-- Etiqueta encima / debajo del control -->
+  <LhInput v-model="value" label="Nombre" label-position="top" />
+  <LhInput v-model="value" label="Nombre" label-position="bottom" />
+  <!-- Etiqueta a la izquierda / derecha del control; label-width fija el ancho, solo en left / right -->
+  <LhInput v-model="value" label="Nombre" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="Nombre" label-position="right" />
+</template>
+```
+
 ## Input API
 
 ### Props
@@ -505,7 +565,9 @@ export default {
 | tabindex | — | `string \| number` | — |
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
-| label | — | `string` | — |
+| label | Texto de la etiqueta (etiqueta flotante, excluye a placeholder) | `string` | — |
+| labelPosition | Posición de la etiqueta: float (por defecto, etiqueta flotante——al enfocar o con valor flota a la muesca superior izquierda y se reduce; con valor no vuelve al perder el foco) / top / bottom (estática arriba / abajo) / left / right (en línea en la misma fila) | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
+| labelWidth | Ancho fijo de la etiqueta, solo efectivo en las posiciones left / right (los números se interpretan en px, las cadenas se usan tal cual) | `string \| number` | — |
 | themeVars | Variables de tema a nivel de componente, prevalecen sobre la configuración de ConfigProvider | `{ [x: string]: string; }` | — |
 | bgPattern | Patrón de fondo a nivel de componente, prevalece sobre la configuración de ConfigProvider | `string` | — |
 | sx | Props de maquetación rápida sx | `LhSxProps` | — |
@@ -640,6 +702,11 @@ const demoInputSuffix = ref('')
 const demoInputNative = ref('')
 const demoInputFocus = ref('')
 const demoInputAutosize = ref('')
+const demoInputLabelFloat = ref('')
+const demoInputLabelTop = ref('')
+const demoInputLabelBottom = ref('')
+const demoInputLabelLeft = ref('')
+const demoInputLabelRight = ref('')
 </script>
 
 <style scoped>

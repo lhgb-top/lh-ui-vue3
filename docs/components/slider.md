@@ -455,15 +455,6 @@ export type LhSliderSize = LhComponentSize
 
 </details>
 
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>（来自 @lh-ui/share/core/shared）</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
-```
-
-</details>
-
 <!-- lh-types:end -->
 <script setup lang="ts">
 import { ref } from 'vue'

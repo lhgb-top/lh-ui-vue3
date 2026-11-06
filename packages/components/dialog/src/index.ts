@@ -2,7 +2,7 @@ import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import type { LhDialogProps } from './types'
 import { useLhConfigContext } from '~/components/config-provider/src/index'
 import { useLhComponentTheme, useLhFocusTrap, useLhOverlayStack } from '~/composables'
-import { isEscapeKey, sxToStyle } from '@lh-ui/share/core/shared'
+import { isEscapeKey, sxToStyle, lockScrollTarget, unlockScrollTarget } from '@lh-ui/share/core/shared'
 import { canClose, getDialogStyle } from '@lh-ui/share/core/dialog/logic'
 
 /**
@@ -21,9 +21,6 @@ export function useLhDialog(
   let startY = 0
   let initialX = 0
   let initialY = 0
-  let bodyOverflow = ''
-  // 滚动锁状态跟踪：未锁过不得解锁，否则会把其他弹层的滚动锁一并解掉
-  let scrollLocked = false
 
   // 组件主题
   const configContext = useLhConfigContext()
@@ -112,25 +109,21 @@ export function useLhDialog(
   }
 
   /**
-   * 锁定 body 滚动
+   * 锁定 body 滚动（引用计数：与 Drawer / loading 服务等共享同一 body 锁，
+   * 多弹层叠加时先关者不提前解锁、后关者不按过期快照锁死）
    */
   function lockScroll() {
-    if (props.lockScroll !== false) {
-      if (typeof document === 'undefined') return
-      bodyOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-      scrollLocked = true
+    if (props.lockScroll !== false && typeof document !== 'undefined') {
+      lockScrollTarget(document.body)
     }
   }
 
   /**
-   * 解锁 body 滚动
+   * 解锁 body 滚动（引用数归零才真正还原原始 overflow）
    */
   function unlockScroll() {
-    if (props.lockScroll !== false && scrollLocked) {
-      scrollLocked = false
-      if (typeof document === 'undefined') return
-      document.body.style.overflow = bodyOverflow || ''
+    if (props.lockScroll !== false && typeof document !== 'undefined') {
+      unlockScrollTarget(document.body)
     }
   }
 

@@ -230,7 +230,7 @@ export interface LhProgressProps {
 <summary><code>LhProgressType</code> <sub>(from @lh-ui/share/core/progress)</sub></summary>
 
 ```ts
-export type LhProgressType = 'line' | 'circle'
+export type LhProgressType = 'line' | 'circle';
 ```
 
 </details>
@@ -239,7 +239,7 @@ export type LhProgressType = 'line' | 'circle'
 <summary><code>LhProgressStatus</code> <sub>(from @lh-ui/share/core/progress)</sub></summary>
 
 ```ts
-export type LhProgressStatus = 'normal' | 'success' | 'warning' | 'exception'
+export type LhProgressStatus = 'normal' | 'success' | 'warning' | 'exception';
 ```
 
 </details>

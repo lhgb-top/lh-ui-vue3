@@ -263,7 +263,7 @@ export default {
 
 ## 标签位置与行内布局
 
-`label-position` 切换标签对齐（`left` / `right` / `top`）；`inline` 让表单项水平排列。
+`label-position` 切换标签位置（`left` / `right` / `top` / `bottom`；其中 `left` / `right` 沿 Element Plus 口径为控件左侧标签的文字对齐方向而非标签位置，`top` / `bottom` 为控件上方 / 下方）；`inline` 让表单项水平排列。
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | 表单数据对象 | `{ [x: string]: unknown; }` | — |
 | rules | 字段校验规则 | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | 标签位置 | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | 标签位置（left / right 沿 Element Plus 口径为控件左侧标签的文字对齐方向而非位置；top / bottom 为控件上方 / 下方） | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | 标签宽度 | `string \| number` | — |
 | inline | 是否使用行内布局 | `boolean` | `false` |
 | sx | sx 快速布局属性 | `LhSxProps` | — |
@@ -366,7 +366,7 @@ type LhFormRule = {
 <summary><code>LhFormLabelPosition</code></summary>
 
 ```ts
-export type LhFormLabelPosition = 'left' | 'right' | 'top'
+export type LhFormLabelPosition = 'left' | 'right' | 'top' | 'bottom'
 ```
 
 </details>
@@ -407,9 +407,27 @@ export interface LhFormItemProps {
 
 ```ts
 export interface LhFormRule {
-  required?: boolean
-  message?: string
-  validator?: (value: unknown, model: Record<string, unknown>) => string | undefined
+    required?: boolean;
+    message?: string;
+    /**
+     * 触发时机标记（blur / change / submit……）
+     *
+     * core 不解释该字段：UI 层按事件把规则过滤后再传入 validateFormField，
+     * 这里仅承载声明，保持数据结构可表达完整校验意图。
+     */
+    trigger?: string;
+    /** 内置类型校验；空值跳过（与 required 同规则：没填不报错） */
+    type?: 'string' | 'number' | 'boolean' | 'array' | 'email' | 'url';
+    /** 正则校验（仅对字符串值生效） */
+    pattern?: string | RegExp;
+    /** 数值下限（number 值）或最小长度（string / array 值） */
+    min?: number;
+    /** 数值上限（number 值）或最大长度（string / array 值） */
+    max?: number;
+    /** 精确长度（string / array 值） */
+    len?: number;
+    /** 自定义校验器：返回错误文案，通过时不返回；支持异步（返回 Promise） */
+    validator?: (value: unknown, model: Record<string, unknown>) => string | undefined | Promise<string | undefined>;
 }
 ```
 

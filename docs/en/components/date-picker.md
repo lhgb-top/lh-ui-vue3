@@ -126,16 +126,7 @@ export interface LhDatePickerProps {
 <summary><code>LhDatePickerMode</code> <sub>(from @lh-ui/share/core/date-picker)</sub></summary>
 
 ```ts
-export type LhDatePickerMode = 'date' | 'month' | 'year' | 'datetime'
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>(from @lh-ui/share/core/shared)</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
+export type LhDatePickerMode = 'date' | 'month' | 'year' | 'datetime' | 'range';
 ```
 
 </details>
@@ -334,7 +325,7 @@ export default {
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | modelValue | Bound value | `Date \| [Date, Date]` | `null` |
-| mode | Selection mode | `"date" \| "month" \| "year" \| "datetime"` | `'date'` |
+| mode | Selection mode | `"date" \| "month" \| "year" \| "datetime" \| "range"` | `'date'` |
 | size | Size | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | `'medium'` |
 | disabled | Disabled | `boolean` | `false` |
 | clearable | Clearable | `boolean` | `true` |

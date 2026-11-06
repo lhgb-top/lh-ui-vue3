@@ -587,7 +587,7 @@ export interface LhTableProps {
 
 ```ts
 /** 排序方向 */
-export type LhTableSortOrder = 'asc' | 'desc'
+export type LhTableSortOrder = 'asc' | 'desc';
 ```
 
 </details>
@@ -597,7 +597,7 @@ export type LhTableSortOrder = 'asc' | 'desc'
 
 ```ts
 /** 行数据类型 */
-export type LhTableRow = Record<string, any>
+export type LhTableRow = Record<string, any>;
 ```
 
 </details>
@@ -608,32 +608,32 @@ export type LhTableRow = Record<string, any>
 ```ts
 /** 列配置 */
 export interface LhTableColumn {
-  /** 数据字段名 */
-  prop: string
-  /** 列标题 */
-  label: string
-  /** 列宽（数字为 px） */
-  width?: number | string
-  /** 对齐 */
-  align?: LhTableAlign
-  /** 固定列（需配合 width） */
-  fixed?: 'left' | 'right'
-  /** 可排序 */
-  sortable?: boolean
-  /** 自定义单元格插槽名 */
-  slot?: string
-  /** 值格式化 */
-  formatter?: (row: LhTableRow, value: any) => string
-  /** 子列（配置即得多级表头，可无限嵌套） */
-  children?: LhTableColumn[]
-  /** 列筛选选项（仅叶子列生效） */
-  filters?: LhTableFilterOption[]
-  /** 自定义筛选判定（默认按 prop 全等比对） */
-  filterMethod?: (value: string | number, row: LhTableRow) => boolean
-  /** 筛选面板是否多选（默认 true） */
-  filterMultiple?: boolean
-  /** 该列可拖宽（需为数字 width 的叶子列） */
-  resizable?: boolean
+    /** 数据字段名 */
+    prop: string;
+    /** 列标题 */
+    label: string;
+    /** 列宽（数字为 px） */
+    width?: number | string;
+    /** 对齐 */
+    align?: LhTableAlign;
+    /** 固定列（需配合 width） */
+    fixed?: 'left' | 'right';
+    /** 可排序 */
+    sortable?: boolean;
+    /** 自定义单元格插槽名 */
+    slot?: string;
+    /** 值格式化 */
+    formatter?: (row: LhTableRow, value: any) => string;
+    /** 子列（配置即得多级表头，可无限嵌套） */
+    children?: LhTableColumn[];
+    /** 列筛选选项（仅叶子列生效） */
+    filters?: LhTableFilterOption[];
+    /** 自定义筛选判定（默认按 prop 全等比对） */
+    filterMethod?: (value: string | number, row: LhTableRow) => boolean;
+    /** 筛选面板是否多选（默认 true） */
+    filterMultiple?: boolean;
+    /** 该列可拖宽（需为数字 width 的叶子列） */
+    resizable?: boolean;
 }
 ```
 
@@ -645,10 +645,10 @@ export interface LhTableColumn {
 ```ts
 /** 筛选选项 */
 export interface LhTableFilterOption {
-  /** 选项文案 */
-  text: string
-  /** 选项值（参与 filterMethod 比对） */
-  value: string | number
+    /** 选项文案 */
+    text: string;
+    /** 选项值（参与 filterMethod 比对） */
+    value: string | number;
 }
 ```
 
@@ -659,7 +659,7 @@ export interface LhTableFilterOption {
 
 ```ts
 /** 单元格对齐 */
-export type LhTableAlign = 'left' | 'center' | 'right'
+export type LhTableAlign = 'left' | 'center' | 'right';
 ```
 
 </details>
@@ -673,7 +673,7 @@ export type LhTableAlign = 'left' | 'center' | 'right'
 
 ```ts
 /** 虚拟滚动默认行高 */
-export const LH_TABLE_ROW_HEIGHT = 48
+export declare const LH_TABLE_ROW_HEIGHT = 48;
 ```
 
 </details>
@@ -683,7 +683,7 @@ export const LH_TABLE_ROW_HEIGHT = 48
 
 ```ts
 /** 窗口上下各多渲染几行（滚动白屏缓冲） */
-export const LH_TABLE_OVERSCAN = 3
+export declare const LH_TABLE_OVERSCAN = 3;
 ```
 
 </details>
@@ -692,12 +692,8 @@ export const LH_TABLE_OVERSCAN = 3
 <summary><code>LH_TABLE_MIN_COL_WIDTH</code> <sub>（来自 @lh-ui/share/core/table）</sub></summary>
 
 ```ts
-// ============================================================================
-// 列宽拖拽
-// ============================================================================
-
 /** 拖宽下限（px），再窄单元格内容无法容纳 */
-export const LH_TABLE_MIN_COL_WIDTH = 40
+export declare const LH_TABLE_MIN_COL_WIDTH = 40;
 ```
 
 </details>

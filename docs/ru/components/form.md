@@ -263,7 +263,7 @@ export default {
 
 ## Положение меток и строковая компоновка
 
-`label-position` переключает выравнивание меток (`left` / `right` / `top`); `inline` располагает элементы формы горизонтально.
+`label-position` переключает положение метки (`left` / `right` / `top` / `bottom`; при этом `left` / `right` следуют соглашению Element Plus — они задают выравнивание текста метки слева от элемента управления, а не её положение, тогда как `top` / `bottom` размещают её над / под элементом); `inline` располагает элементы формы горизонтально.
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | Объект данных формы | `{ [x: string]: unknown; }` | — |
 | rules | Правила проверки полей | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | Положение метки | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | Положение метки (left / right следуют соглашению Element Plus: выравнивание текста метки слева от элемента управления, а не её положение; top / bottom размещают её над / под элементом) | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | Ширина метки | `string \| number` | — |
 | inline | Использовать ли строковую компоновку | `boolean` | `false` |
 | sx | Свойство быстрой компоновки sx | `LhSxProps` | — |

@@ -127,7 +127,7 @@ export interface LhSpinnerProps {
 
 ```ts
 /** 旋转图形尺寸 */
-export type LhSpinnerSize = (typeof LH_SPINNER_SIZE_CONST)[keyof typeof LH_SPINNER_SIZE_CONST]
+export type LhSpinnerSize = (typeof LH_SPINNER_SIZE_CONST)[keyof typeof LH_SPINNER_SIZE_CONST];
 ```
 
 </details>
@@ -140,9 +140,13 @@ export type LhSpinnerSize = (typeof LH_SPINNER_SIZE_CONST)[keyof typeof LH_SPINN
 <summary><code>LH_SPINNER_SIZE_CONST</code> <sub>（来自 @lh-ui/share/core/spinner）</sub></summary>
 
 ```ts
-export const LH_SPINNER_SIZE_CONST = {
-  ...LH_SIZE_CONST,
-} as const
+export declare const LH_SPINNER_SIZE_CONST: {
+    readonly small: "small";
+    readonly medium: "medium";
+    readonly large: "large";
+    readonly mini: "mini";
+    readonly old: "x-large";
+};
 ```
 
 </details>
@@ -152,13 +156,7 @@ export const LH_SPINNER_SIZE_CONST = {
 
 ```ts
 /** 尺寸 → 直径 px 映射 */
-export const LH_SPINNER_SIZE_PX: Record<LhSpinnerSize, number> = {
-  small: 16,
-  medium: 24,
-  large: 32,
-  mini: 12,
-  'x-large': 40,
-}
+export declare const LH_SPINNER_SIZE_PX: Record<LhSpinnerSize, number>;
 ```
 
 </details>

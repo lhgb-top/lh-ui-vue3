@@ -12,41 +12,23 @@ The TypeScript type structures exported by this component (auto-extracted from `
 <summary><code>LhDialogProps</code></summary>
 
 ```ts
-
 export interface LhDialogProps {
-
   modelValue?: boolean
-
   title?: string
-
   width?: string | number
-
   fullscreen?: boolean
-
   showClose?: boolean
-
   closeOnClickModal?: boolean
-
   closeOnPressEscape?: boolean
-
   draggable?: boolean
-
   center?: boolean
-
   position?: 'top' | 'center' | 'bottom'
-
   lockScroll?: boolean
-
   beforeClose?: (done: () => void) => void
-
   top?: string
-
   zIndex?: number
-
   themeVars?: Record<string, string>
-
   bgPattern?: string
-
   sx?: LhSxProps
 }
 ```

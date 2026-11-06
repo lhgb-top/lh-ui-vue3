@@ -31,7 +31,6 @@ export interface LhSelectProps {
   name?: string
   ariaLabel?: string
   popperContainer?: 'body' | HTMLElement | string
-
   sx?: LhSxProps
 }
 ```
@@ -43,9 +42,9 @@ export interface LhSelectProps {
 
 ```ts
 export interface LhSelectOption {
-  label: string
-  value: unknown
-  disabled?: boolean
+    label: string;
+    value: unknown;
+    disabled?: boolean;
 }
 ```
 

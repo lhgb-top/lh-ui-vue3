@@ -211,7 +211,7 @@ export default {
 | ----- | ---------------------------------------- | ---------------------------------------------------------- | ---------- |
 | src | 图片地址，为空时回退到图标/文字 | `string` | — |
 | alt | 替代文本 | `string` | — |
-| icon | 图标名称（内置 LhIcon 图标，src 缺省时展示） | `LhIconName` | — |
+| icon | 图标名称（内置 LhIcon 图标，src 缺省时展示） | `"star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "warning" \| "error" \| "info" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "date" \| "clock" \| "email" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
 | text | 文字内容（src 与 icon 缺省时取首字展示） | `string` | — |
 | shape | 头像形状 | `"circle" \| "square"` | `'circle'` |
 | size | 头像大小 | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | `'medium'` |
@@ -283,25 +283,16 @@ export type LhAvatarShape = LhAvatarComponentShape
 <summary><code>LhAvatarComponentShape</code> <sub>（来自 @lh-ui/share/core/avatar）</sub></summary>
 
 ```ts
-export type LhAvatarShape = 'circle' | 'square'
+export type LhAvatarShape = 'circle' | 'square';
 ```
 
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.ts)）</sub></summary>
+<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.d.ts)）</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>（来自 @lh-ui/share/core/shared）</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>

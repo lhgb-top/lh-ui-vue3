@@ -375,7 +375,7 @@ export default {
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| type | Button type | `"success" \| "warning" \| "error" \| "info" \| "danger" \| "default" \| "primary"` | `LH_BUTTON_TYPE_CONST.default` |
+| type | Button type | `"default" \| "primary" \| "success" \| "warning" \| "error" \| "info" \| "danger"` | `LH_BUTTON_TYPE_CONST.default` |
 | size | Button size, inherited from ConfigProvider when unset | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | — |
 | loading | Loading state | `boolean` | `false` |
 | disabled | Disabled state | `boolean` | `false` |
@@ -383,7 +383,7 @@ export default {
 | block | Block-level button | `boolean` | `false` |
 | round | Rounded corners | `boolean` | `false` |
 | circle | Circular button | `boolean` | `false` |
-| icon | Icon name (a built-in LhIcon name such as `search`; override with the `icon` slot for custom rendering) | `LhIconName` | — |
+| icon | Icon name (a built-in LhIcon name such as `search`; override with the `icon` slot for custom rendering) | `"warning" \| "error" \| "info" \| "star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "date" \| "clock" \| "email" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
 | nativeType | Native button type (only when `href` is unset) | `"button" \| "submit" \| "reset"` | `'button'` |
 | href | Link URL (renders an `<a>` instead of `<button>` when set) | `string` | `''` |
 | target | Link open behavior | `string` | `'_self'` |
@@ -429,7 +429,6 @@ The TypeScript type structures exported by this component (auto-extracted from `
 ```ts
 export interface LhButtonProps {
   type?: LhButtonType
-
   size?: LhButtonSize
   loading?: boolean
   disabled?: boolean
@@ -437,16 +436,12 @@ export interface LhButtonProps {
   block?: boolean
   round?: boolean
   circle?: boolean
-
   icon?: LhIconName
   nativeType?: 'button' | 'submit' | 'reset'
   href?: string
   target?: string
-
   themeVars?: Record<string, string>
-
   bgPattern?: string
-
   sx?: LhSxProps
 }
 ```
@@ -472,10 +467,10 @@ export type LhButtonSize = (typeof LH_BUTTON_SIZE_CONST)[keyof typeof LH_BUTTON_
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.ts))</sub></summary>
+<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.d.ts))</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>

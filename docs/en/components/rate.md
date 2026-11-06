@@ -183,7 +183,7 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_RATE_MAX_DEFAULT</code> <sub>(from @lh-ui/share/core/rate)</sub></summary>
 
 ```ts
-export const LH_RATE_MAX_DEFAULT = 5
+export declare const LH_RATE_MAX_DEFAULT = 5;
 ```
 
 </details>

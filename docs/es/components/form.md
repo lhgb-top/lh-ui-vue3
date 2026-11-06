@@ -263,7 +263,7 @@ export default {
 
 ## Posición de las etiquetas y disposición en línea
 
-`label-position` alterna la alineación de las etiquetas (`left` / `right` / `top`); `inline` dispone los elementos del formulario en horizontal.
+`label-position` alterna la posición de la etiqueta (`left` / `right` / `top` / `bottom`; `left` / `right` siguen la convención de Element Plus: indican la alineación del texto de la etiqueta a la izquierda del control, no su posición, mientras que `top` / `bottom` la colocan encima / debajo del control); `inline` dispone los elementos del formulario en horizontal.
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | Objeto de datos del formulario | `{ [x: string]: unknown; }` | — |
 | rules | Reglas de validación de campos | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | Posición de la etiqueta | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | Posición de la etiqueta (left / right siguen la convención de Element Plus: alineación del texto de la etiqueta a la izquierda del control, no su posición; top / bottom la colocan encima / debajo del control) | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | Anchura de la etiqueta | `string \| number` | — |
 | inline | Si se usa disposición en línea | `boolean` | `false` |
 | sx | Props de disposición rápida | `LhSxProps` | — |

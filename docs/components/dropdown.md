@@ -512,12 +512,49 @@ export interface LhDropdownItemProps {
 
 </details>
 
+<details id="type-LhDropdownItemRecord">
+<summary><code>LhDropdownItemRecord</code></summary>
+
+```ts
+/** 运行期菜单项记录 */
+export interface LhDropdownItemRecord {
+  el: HTMLElement
+  command?: string | number
+  disabled?: boolean
+  divided?: boolean
+}
+```
+
+</details>
+
 <details id="type-LhDropdownTrigger">
-<summary><code>LhDropdownTrigger</code> <sub>（来自 @lh-ui/share/core/dropdown (logic.ts)）</sub></summary>
+<summary><code>LhDropdownTrigger</code> <sub>（来自 @lh-ui/share/core/dropdown (logic.d.ts)）</sub></summary>
 
 ```ts
 /** 触发方式 */
-export type LhDropdownTrigger = 'hover' | 'click' | 'contextmenu'
+export type LhDropdownTrigger = 'hover' | 'click' | 'contextmenu';
+```
+
+</details>
+
+### 常量
+
+本组件用到的公开常量如下（可在 Props 表的「类型 / 默认值」列点击同名条目跳转至此）：
+
+<details id="const-LH_DROPDOWN_PLACEMENT_DEFAULT">
+<summary><code>LH_DROPDOWN_PLACEMENT_DEFAULT</code> <sub>（来自 @lh-ui/share/core/dropdown）</sub></summary>
+
+```ts
+export declare const LH_DROPDOWN_PLACEMENT_DEFAULT: LhPlacement;
+```
+
+</details>
+
+<details id="const-LH_DROPDOWN_TRIGGERS">
+<summary><code>LH_DROPDOWN_TRIGGERS</code> <sub>（来自 @lh-ui/share/core/dropdown）</sub></summary>
+
+```ts
+export declare const LH_DROPDOWN_TRIGGERS: readonly LhDropdownTrigger[];
 ```
 
 </details>

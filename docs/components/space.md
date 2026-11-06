@@ -267,7 +267,7 @@ export interface LhSpaceProps {
 /**
  * 归一化间距：预设档位映射 spacing token，数字视为 px
  */
-export type LhSpaceSizeInput = 'small' | 'medium' | 'large' | number | [number, number]
+export type LhSpaceSizeInput = 'small' | 'medium' | 'large' | number | [number, number];
 ```
 
 </details>
@@ -277,7 +277,7 @@ export type LhSpaceSizeInput = 'small' | 'medium' | 'large' | number | [number, 
 
 ```ts
 /** 间距对齐方式 */
-export type LhSpaceAlignment = 'start' | 'center' | 'end' | 'baseline'
+export type LhSpaceAlignment = 'start' | 'center' | 'end' | 'baseline';
 ```
 
 </details>

@@ -371,12 +371,12 @@ export interface LhDescriptionsProps {
 
 ```ts
 export interface LhDescriptionsItem {
-  /** 条目标签 */
-  label: string
-  /** 条目内容（也可用作用域插槽传入） */
-  value?: string | number
-  /** 占据的列数（默认 1，超出 column 会被钳制） */
-  span?: number
+    /** 条目标签 */
+    label: string;
+    /** 条目内容（也可用作用域插槽传入） */
+    value?: string | number;
+    /** 占据的列数（默认 1，超出 column 会被钳制） */
+    span?: number;
 }
 ```
 

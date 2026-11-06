@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { h } from 'vue'
+import { h, ref } from 'vue'
 import LhMenu, { LhMenuItem, LhSubMenu, LhMenuItemGroup } from '~/components/menu'
 
 const mountVertical = (props = {}) =>
@@ -157,5 +157,98 @@ describe('LhMenu Component', () => {
     const title = wrapper.find('.lh-sub-menu__title').element as HTMLElement
     expect(document.activeElement).toBe(title)
     wrapper.unmount()
+  })
+
+  it('defaultOpeneds 非受控初始展开', () => {
+    const wrapper = mountVertical({ defaultOpeneds: ['b'] })
+    expect(wrapper.find('.lh-sub-menu--opened').exists()).toBe(true)
+  })
+
+  it('受控 openeds：外部变更回显', async () => {
+    const wrapper = mountVertical({ openeds: [] })
+    expect(wrapper.find('.lh-sub-menu--opened').exists()).toBe(false)
+    await wrapper.setProps({ openeds: ['b'] })
+    expect(wrapper.find('.lh-sub-menu--opened').exists()).toBe(true)
+    expect(wrapper.find('.lh-sub-menu__title').attributes('aria-expanded')).toBe('true')
+    await wrapper.setProps({ openeds: [] })
+    expect(wrapper.find('.lh-sub-menu--opened').exists()).toBe(false)
+  })
+
+  it('受控回写形态下展开闭环', async () => {
+    const openeds = ref<string[]>([])
+    const wrapper = mount(LhMenu, {
+      props: { openeds: openeds.value },
+      attrs: {
+        'onUpdate:openeds': (v: string[]) => {
+          openeds.value = v
+          wrapper.setProps({ openeds: v })
+        },
+      },
+      slots: {
+        default: () => [
+          h(LhSubMenu, { index: 'b', title: '设置' }, () => h(LhMenuItem, { index: 'b-1' }, () => '基本')),
+        ],
+      },
+    })
+    await wrapper.find('.lh-sub-menu__title').trigger('click')
+    expect(openeds.value).toEqual(['b'])
+    expect(wrapper.find('.lh-sub-menu--opened').exists()).toBe(true)
+    await wrapper.find('.lh-sub-menu__title').trigger('click')
+    expect(openeds.value).toEqual([])
+    expect(wrapper.find('.lh-sub-menu--opened').exists()).toBe(false)
+  })
+
+  it('受控 modelValue：外部切换激活项', async () => {
+    const wrapper = mountVertical({ modelValue: 'a' })
+    expect(wrapper.findAll('.lh-menu-item--active')[0].text()).toBe('首页')
+    await wrapper.setProps({ modelValue: 'b-2' })
+    // 子菜单未展开时，激活类落在内部项上（aria-hidden 不影响类名）
+    expect(wrapper.findAll('.lh-menu-item--active').length).toBe(1)
+  })
+
+  it('collapse 折叠模式：图标条类名 + 子菜单改走飞出面板', async () => {
+    const wrapper = mount(LhMenu, {
+      props: { collapse: true },
+      slots: {
+        default: () => [
+          h(LhMenuItem, { index: 'a' }, () => '首页'),
+          h(LhSubMenu, { index: 'b', title: '设置' }, () => h(LhMenuItem, { index: 'b-1' }, () => '基本')),
+        ],
+      },
+      attachTo: document.body,
+    })
+    expect(wrapper.classes()).toContain('lh-menu--collapse')
+    // 折叠模式下子菜单内联面板不渲染，改为 hover 飞出
+    expect(wrapper.find('.lh-sub-menu__inline').exists()).toBe(false)
+    await wrapper.find('.lh-sub-menu__title').trigger('mouseenter')
+    expect(document.querySelector('.lh-sub-menu__popper')).toBeTruthy()
+    wrapper.unmount()
+  })
+
+  it('sub-menu 支持二级嵌套', async () => {
+    const wrapper = mount(LhMenu, {
+      slots: {
+        default: () => [
+          h(
+            LhSubMenu,
+            { index: 'a', title: '一级' },
+            () => [
+              h(
+                LhSubMenu,
+                { index: 'a-1', title: '二级' },
+                () => h(LhMenuItem, { index: 'a-1-1' }, () => '叶子'),
+              ),
+            ],
+          ),
+        ],
+      },
+    })
+    await wrapper.find('.lh-sub-menu__title').trigger('click')
+    const titles = wrapper.findAll('.lh-sub-menu__title')
+    expect(titles.length).toBe(2)
+    await titles[1].trigger('click')
+    // 展开二级后叶子项可见
+    expect(wrapper.text()).toContain('叶子')
+    expect(wrapper.emitted('update:openeds')?.[1]).toEqual([['a', 'a-1']])
   })
 })

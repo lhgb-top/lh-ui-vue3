@@ -143,7 +143,7 @@ export interface LhSegmentedProps {
 <summary><code>LhSegmentedValue</code> <sub>(from @lh-ui/share/core/segmented)</sub></summary>
 
 ```ts
-export type LhSegmentedValue = string | number
+export type LhSegmentedValue = string | number;
 ```
 
 </details>
@@ -152,7 +152,7 @@ export type LhSegmentedValue = string | number
 <summary><code>LhSegmentedInput</code> <sub>(from @lh-ui/share/core/segmented)</sub></summary>
 
 ```ts
-export type LhSegmentedInput = LhSegmentedValue | LhSegmentedOption
+export type LhSegmentedInput = LhSegmentedValue | LhSegmentedOption;
 ```
 
 </details>
@@ -162,9 +162,9 @@ export type LhSegmentedInput = LhSegmentedValue | LhSegmentedOption
 
 ```ts
 export interface LhSegmentedOption {
-  label: string
-  value: LhSegmentedValue
-  disabled?: boolean
+    label: string;
+    value: LhSegmentedValue;
+    disabled?: boolean;
 }
 ```
 

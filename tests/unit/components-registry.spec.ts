@@ -86,6 +86,13 @@ describe('components registry', () => {
       'LhUpload',
       'LhAnchor',
       'LhVirtualList',
+      'LhText',
+      'LhLink',
+      'LhResult',
+      'LhInputTag',
+      'LhAutocomplete',
+      'LhMentions',
+      'LhColorPicker',
     ])
   })
 

@@ -167,9 +167,11 @@ export interface LhUploadProps {
 
 ```ts
 export type LhUploadRequest = (options: {
-  file: File
-  onProgress: (percent: number) => void
-}) => Promise<{ url?: string }>
+    file: File;
+    onProgress: (percent: number) => void;
+}) => Promise<{
+    url?: string;
+}>;
 ```
 
 </details>
@@ -178,7 +180,7 @@ export type LhUploadRequest = (options: {
 <summary><code>LhUploadFileStatus</code> <sub>(from @lh-ui/share/core/upload)</sub></summary>
 
 ```ts
-export type LhUploadFileStatus = 'ready' | 'uploading' | 'success' | 'fail'
+export type LhUploadFileStatus = 'ready' | 'uploading' | 'success' | 'fail';
 ```
 
 </details>
@@ -188,14 +190,14 @@ export type LhUploadFileStatus = 'ready' | 'uploading' | 'success' | 'fail'
 
 ```ts
 export interface LhUploadFile {
-  uid: string
-  name: string
-  size: number
-  status: LhUploadFileStatus
-  percent: number
-  url?: string
-  error?: string
-  raw?: File
+    uid: string;
+    name: string;
+    size: number;
+    status: LhUploadFileStatus;
+    percent: number;
+    url?: string;
+    error?: string;
+    raw?: File;
 }
 ```
 
@@ -209,7 +211,7 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_UPLOAD_MAX_SIZE</code> <sub>(from @lh-ui/share/core/upload)</sub></summary>
 
 ```ts
-export const LH_UPLOAD_MAX_SIZE = 5 * 1024 * 1024
+export declare const LH_UPLOAD_MAX_SIZE: number;
 ```
 
 </details>

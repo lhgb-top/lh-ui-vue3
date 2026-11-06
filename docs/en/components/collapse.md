@@ -186,7 +186,7 @@ export interface LhCollapseItemProps {
 <summary><code>LhCollapseKey</code> <sub>(from @lh-ui/share/core/collapse)</sub></summary>
 
 ```ts
-export type LhCollapseKey = string | number
+export type LhCollapseKey = string | number;
 ```
 
 </details>

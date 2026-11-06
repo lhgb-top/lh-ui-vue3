@@ -328,41 +328,50 @@ export interface LhPopconfirmProps {
 </details>
 
 <details id="type-LhPopconfirmPlacement">
-<summary><code>LhPopconfirmPlacement</code> <sub>(from @lh-ui/share/core/shared/popper)</sub></summary>
+<summary><code>LhPopconfirmPlacement</code> <sub>(from @lh-ui/share/core/popconfirm (index.d.ts))</sub></summary>
 
 ```ts
-
-export type LhPlacement =
-  | 'top'
-  | 'top-start'
-  | 'top-end'
-  | 'bottom'
-  | 'bottom-start'
-  | 'bottom-end'
-  | 'left'
-  | 'left-start'
-  | 'left-end'
-  | 'right'
-  | 'right-start'
-  | 'right-end'
+export type LhPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end';
 ```
 
 </details>
 
 <details id="type-LhPopconfirmTrigger">
-<summary><code>LhPopconfirmTrigger</code> <sub>(from @lh-ui/share/core/popconfirm (logic.ts))</sub></summary>
+<summary><code>LhPopconfirmTrigger</code> <sub>(from @lh-ui/share/core/popconfirm (logic.d.ts))</sub></summary>
 
 ```ts
-export type LhPopconfirmTrigger = 'click' | 'hover' | 'focus' | 'manual'
+export type LhPopconfirmTrigger = 'click' | 'hover' | 'focus' | 'manual';
 ```
 
 </details>
 
 <details id="type-LhPopconfirmType">
-<summary><code>LhPopconfirmType</code> <sub>(from @lh-ui/share/core/popconfirm (logic.ts))</sub></summary>
+<summary><code>LhPopconfirmType</code> <sub>(from @lh-ui/share/core/popconfirm (logic.d.ts))</sub></summary>
 
 ```ts
-export type LhPopconfirmType = 'info' | 'warning' | 'danger'
+export type LhPopconfirmType = 'info' | 'warning' | 'danger';
+```
+
+</details>
+
+### Constants
+
+Public constants used by this component (linked from the Type / Default columns in the Props table above):
+
+<details id="const-LH_POPCONFIRM_TYPE_DEFAULT">
+<summary><code>LH_POPCONFIRM_TYPE_DEFAULT</code> <sub>(from @lh-ui/share/core/popconfirm)</sub></summary>
+
+```ts
+export declare const LH_POPCONFIRM_TYPE_DEFAULT: LhPopconfirmType;
+```
+
+</details>
+
+<details id="const-LH_POPCONFIRM_PLACEMENT_DEFAULT">
+<summary><code>LH_POPCONFIRM_PLACEMENT_DEFAULT</code> <sub>(from @lh-ui/share/core/popconfirm)</sub></summary>
+
+```ts
+export declare const LH_POPCONFIRM_PLACEMENT_DEFAULT: LhPlacement;
 ```
 
 </details>

@@ -93,6 +93,45 @@ describe('LhRadio', () => {
 
 })
 
+describe('LhRadio 受控 / 非受控双模式', () => {
+  it('非受控用法（父级不回写）选中态仍跟随', async () => {
+    const wrapper = mount(LhRadio, {
+      props: { value: 'a', modelValue: null, label: 'Option A' },
+    })
+    await wrapper.find('input').setValue('a')
+    expect(wrapper.classes()).toContain('lh-radio--checked')
+    // 老选中被取消时回退
+    const wrapper2 = mount(LhRadio, {
+      props: { value: 'a', modelValue: 'a', label: 'Option A' },
+    })
+    await wrapper2.setProps({ modelValue: 'b' })
+    expect(wrapper2.classes()).not.toContain('lh-radio--checked')
+  })
+
+  it('组内非受控切换仍跟随（group 内部值兜底）', async () => {
+    const wrapper = mount(LhRadioGroup, {
+      props: { modelValue: 'a' },
+      slots: {
+        default: () => [hRadio({ value: 'a', label: 'A' }), hRadio({ value: 'b', label: 'B' })],
+      },
+    })
+    const inputs = wrapper.findAll('input')
+    await inputs[1].setValue('b')
+    expect(wrapper.findAll('.lh-radio')[1].classes()).toContain('lh-radio--checked')
+  })
+
+  it('外部 modelValue 变更组内选中项回显', async () => {
+    const wrapper = mount(LhRadioGroup, {
+      props: { modelValue: 'a' },
+      slots: {
+        default: () => [hRadio({ value: 'a', label: 'A' }), hRadio({ value: 'b', label: 'B' })],
+      },
+    })
+    await wrapper.setProps({ modelValue: 'b' })
+    expect(wrapper.findAll('input')[1].attributes('checked')).toBeDefined()
+  })
+})
+
 function hRadio(props: Record<string, unknown>) {
   return h(LhRadio, props)
 }

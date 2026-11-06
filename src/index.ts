@@ -82,6 +82,13 @@ import {
   LhUpload,
   LhAnchor,
   LhVirtualList,
+  LhText,
+  LhLink,
+  LhResult,
+  LhInputTag,
+  LhAutocomplete,
+  LhMentions,
+  LhColorPicker,
 } from '~/components'
 
 // Locales
@@ -185,6 +192,13 @@ import type { LhTransferProps } from '~/components/transfer'
 import type { LhUploadProps } from '~/components/upload'
 import type { LhAnchorProps } from '~/components/anchor'
 import type { LhVirtualListProps } from '~/components/virtual-list'
+import type { LhTextProps } from '~/components/text'
+import type { LhLinkProps } from '~/components/link'
+import type { LhResultProps } from '~/components/result'
+import type { LhInputTagProps } from '~/components/input-tag'
+import type { LhAutocompleteProps } from '~/components/autocomplete'
+import type { LhMentionsProps } from '~/components/mentions'
+import type { LhColorPickerProps } from '~/components/color-picker'
 
 // Styles
 import '@lh-ui/share/styles/button'
@@ -245,6 +259,13 @@ import '@lh-ui/share/styles/transfer'
 import '@lh-ui/share/styles/upload'
 import '@lh-ui/share/styles/anchor'
 import '@lh-ui/share/styles/virtual-list'
+import '@lh-ui/share/styles/text'
+import '@lh-ui/share/styles/link'
+import '@lh-ui/share/styles/result'
+import '@lh-ui/share/styles/input-tag'
+import '@lh-ui/share/styles/autocomplete'
+import '@lh-ui/share/styles/mentions'
+import '@lh-ui/share/styles/color-picker'
 
 
 /**
@@ -294,7 +315,7 @@ function install(app: App): void {
  */
 const lhUiPlus: Plugin & { version: string } = {
   install,
-  version: '1.1.0',
+  version: '1.2.0',
 }
 
 // 默认导出（支持 app.use(lhUiPlus)）
@@ -392,6 +413,13 @@ export {
   LhUpload,
   LhAnchor,
   LhVirtualList,
+  LhText,
+  LhLink,
+  LhResult,
+  LhInputTag,
+  LhAutocomplete,
+  LhMentions,
+  LhColorPicker,
 }
 
 // 类型导出
@@ -542,6 +570,13 @@ export type {
   LhUploadProps,
   LhAnchorProps,
   LhVirtualListProps,
+  LhTextProps,
+  LhLinkProps,
+  LhResultProps,
+  LhInputTagProps,
+  LhAutocompleteProps,
+  LhMentionsProps,
+  LhColorPickerProps,
   // Locale
   LhLocalePath,
 }

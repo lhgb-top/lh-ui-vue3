@@ -485,9 +485,9 @@ export interface LhSelectProps {
 
 ```ts
 export interface LhSelectOption {
-  label: string
-  value: unknown
-  disabled?: boolean
+    label: string;
+    value: unknown;
+    disabled?: boolean;
 }
 ```
 

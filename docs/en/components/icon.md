@@ -164,10 +164,10 @@ export type LhIconSize = string | number
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.ts))</sub></summary>
+<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.d.ts))</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>

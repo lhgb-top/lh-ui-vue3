@@ -218,7 +218,7 @@ export interface LhAlertProps {
 
 ```ts
 /** 警告语义类型 */
-export type LhAlertType = 'info' | 'success' | 'warning' | 'danger'
+export type LhAlertType = 'info' | 'success' | 'warning' | 'danger';
 ```
 
 </details>

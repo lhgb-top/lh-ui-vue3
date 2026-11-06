@@ -30,8 +30,18 @@ export default defineConfig({
         'packages/imperative/**',
         'packages/locale/**',
       ],
-      // 覆盖率阈值暂不设线：旧基线（含 packages/core）已随迁移失效，
-      // 需先跑 pnpm test:coverage 取实测基线再回填（拍脑袋设线会把 CI 打红）
+      // 类型专属文件无运行时代码，计入只会稀释指标（types.ts / *.d.ts 全零分）
+      exclude: ['packages/**/*.d.ts', 'packages/**/types.ts', 'packages/**/*.vue.d.ts'],
+      // 防回退地板：按 2026-11-05 第三十轮实测基线（82.55/71.9/81.76/85.38）
+      // 下浮约 1.5 点设线，允许正常波动，但持续退化会直接红 CI。
+      // 收口路径：每轮深测后跑 pnpm test:coverage 取新基线，
+      // 只许上调、不许下调；单件目标在 ai/项目分析.md §5.5 登记
+      thresholds: {
+        statements: 81,
+        branches: 70,
+        functions: 80,
+        lines: 83,
+      },
     },
   },
 })

@@ -63,7 +63,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="لا توجد طلبات بعد" />
+  <LhEmpty image="/logo.png" description="لا توجد طلبات بعد" />
 </template>
 ```
 
@@ -73,7 +73,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="لا توجد طلبات بعد" />
+  <LhEmpty image="/logo.png" description="لا توجد طلبات بعد" />
 </template>
 ```
 
@@ -172,5 +172,5 @@ import { withBase } from 'vitepress'
 // تمرّ صور العرض عبر withBase حتى يحمل عنوانها البادئة الصحيحة عندما يُنشر الموقع
 // في مسار فرعي (مثل /lhui/vue3/).
 // Demo assets must go through withBase so they resolve under a sub-path deployment.
-const logoSrc = withBase('/logo.svg')
+const logoSrc = withBase('/logo.png')
 </script>

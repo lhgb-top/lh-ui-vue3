@@ -406,12 +406,12 @@ export interface LhTreeProps {
 
 ```ts
 export interface LhFlatTreeNode {
-  node: LhTreeNode
-  key: string
-  level: number
-  parentKey: string | null
-  ancestorKeys: string[]
-  isLeaf: boolean
+    node: LhTreeNode;
+    key: string;
+    level: number;
+    parentKey: string | null;
+    ancestorKeys: string[];
+    isLeaf: boolean;
 }
 ```
 
@@ -422,11 +422,11 @@ export interface LhFlatTreeNode {
 
 ```ts
 export interface LhTreeNode {
-  key: string
-  label: string
-  children?: LhTreeNode[]
-  disabled?: boolean
-  isLeaf?: boolean
+    key: string;
+    label: string;
+    children?: LhTreeNode[];
+    disabled?: boolean;
+    isLeaf?: boolean;
 }
 ```
 
@@ -436,7 +436,7 @@ export interface LhTreeNode {
 <summary><code>LhTreeCheckState</code> <sub>(from @lh-ui/share/core/tree)</sub></summary>
 
 ```ts
-export type LhTreeCheckState = 'checked' | 'indeterminate' | 'unchecked'
+export type LhTreeCheckState = 'checked' | 'indeterminate' | 'unchecked';
 ```
 
 </details>

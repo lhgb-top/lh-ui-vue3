@@ -494,11 +494,47 @@ export interface LhDropdownItemProps {
 
 </details>
 
-<details id="type-LhDropdownTrigger">
-<summary><code>LhDropdownTrigger</code> <sub>(from @lh-ui/share/core/dropdown (logic.ts))</sub></summary>
+<details id="type-LhDropdownItemRecord">
+<summary><code>LhDropdownItemRecord</code></summary>
 
 ```ts
-export type LhDropdownTrigger = 'hover' | 'click' | 'contextmenu'
+export interface LhDropdownItemRecord {
+  el: HTMLElement
+  command?: string | number
+  disabled?: boolean
+  divided?: boolean
+}
+```
+
+</details>
+
+<details id="type-LhDropdownTrigger">
+<summary><code>LhDropdownTrigger</code> <sub>(from @lh-ui/share/core/dropdown (logic.d.ts))</sub></summary>
+
+```ts
+export type LhDropdownTrigger = 'hover' | 'click' | 'contextmenu';
+```
+
+</details>
+
+### Constants
+
+Public constants used by this component (linked from the Type / Default columns in the Props table above):
+
+<details id="const-LH_DROPDOWN_PLACEMENT_DEFAULT">
+<summary><code>LH_DROPDOWN_PLACEMENT_DEFAULT</code> <sub>(from @lh-ui/share/core/dropdown)</sub></summary>
+
+```ts
+export declare const LH_DROPDOWN_PLACEMENT_DEFAULT: LhPlacement;
+```
+
+</details>
+
+<details id="const-LH_DROPDOWN_TRIGGERS">
+<summary><code>LH_DROPDOWN_TRIGGERS</code> <sub>(from @lh-ui/share/core/dropdown)</sub></summary>
+
+```ts
+export declare const LH_DROPDOWN_TRIGGERS: readonly LhDropdownTrigger[];
 ```
 
 </details>

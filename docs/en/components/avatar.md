@@ -202,7 +202,7 @@ export default {
 |------|-------------|------|---------|
 | src | Image URL, fallback to icon/text when empty | `string` | — |
 | alt | Alt text | `string` | — |
-| icon | Icon name (a built-in LhIcon name, shown when src is missing) | `LhIconName` | — |
+| icon | Icon name (a built-in LhIcon name, shown when src is missing) | `"star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "warning" \| "error" \| "info" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "date" \| "clock" \| "email" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
 | text | Text content (first char shown when src and icon missing) | `string` | — |
 | shape | Shape | `"circle" \| "square"` | `'circle'` |
 | size | Size | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | `'medium'` |
@@ -230,21 +230,13 @@ The TypeScript type structures exported by this component (auto-extracted from `
 
 ```ts
 export interface LhAvatarProps {
-
   src?: string
-
   alt?: string
-
   icon?: LhIconName
-
   text?: string
-
   shape?: LhAvatarComponentShape
-
   size?: LhAvatarSize
-
   fit?: 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
-
   sx?: LhSxProps
 }
 ```
@@ -273,25 +265,16 @@ export type LhAvatarShape = LhAvatarComponentShape
 <summary><code>LhAvatarComponentShape</code> <sub>(from @lh-ui/share/core/avatar)</sub></summary>
 
 ```ts
-export type LhAvatarShape = 'circle' | 'square'
+export type LhAvatarShape = 'circle' | 'square';
 ```
 
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.ts))</sub></summary>
+<summary><code>LhIconName</code> <sub>(from @lh-ui/share/core/icon (svgs.d.ts))</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>(from @lh-ui/share/core/shared)</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>

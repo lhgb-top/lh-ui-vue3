@@ -205,7 +205,7 @@ export interface LhAlertProps {
 <summary><code>LhAlertType</code> <sub>(from @lh-ui/share/core/alert)</sub></summary>
 
 ```ts
-export type LhAlertType = 'info' | 'success' | 'warning' | 'danger'
+export type LhAlertType = 'info' | 'success' | 'warning' | 'danger';
 ```
 
 </details>

@@ -341,7 +341,7 @@ export interface LhCalendarProps {
 <summary><code>LhCalendarSelection</code> <sub>(from @lh-ui/share/core/calendar)</sub></summary>
 
 ```ts
-export type LhCalendarSelection = 'single' | 'range' | 'multiple'
+export type LhCalendarSelection = 'single' | 'range' | 'multiple';
 ```
 
 </details>
@@ -350,7 +350,7 @@ export type LhCalendarSelection = 'single' | 'range' | 'multiple'
 <summary><code>LhCalendarRange</code> <sub>(from @lh-ui/share/core/calendar)</sub></summary>
 
 ```ts
-export type LhCalendarRange = [Date, Date]
+export type LhCalendarRange = [Date, Date];
 ```
 
 </details>

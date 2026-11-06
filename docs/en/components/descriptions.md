@@ -366,9 +366,9 @@ export interface LhDescriptionsProps {
 
 ```ts
 export interface LhDescriptionsItem {
-  label: string
-  value?: string | number
-  span?: number
+    label: string;
+    value?: string | number;
+    span?: number;
 }
 ```
 

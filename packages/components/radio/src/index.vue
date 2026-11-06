@@ -28,7 +28,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { sxToStyle } from '@lh-ui/share/core/shared'
 import type { LhRadioProps } from './types'
 import { LH_RADIO_GROUP_KEY } from './types'
@@ -59,9 +59,18 @@ const formItem = inject(LH_FORM_ITEM_CONTEXT_KEY, null)
 const isInGroup = Boolean(group && props.value !== undefined)
 const effectiveSize = computed(() => group?.size.value || props.size)
 const isDisabled = computed(() => Boolean(props.disabled || group?.disabled.value))
+// 内部值 + watch 回写：非受控用法（父级不回写 update:modelValue）时选中态仍跟随，
+// 而不是被重渲染刷回旧值（组内用法由 group.modelValue 管理，无需此处兜底）
+const innerValue = ref(props.modelValue)
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (value !== innerValue.value) innerValue.value = value
+  },
+)
 const isChecked = computed(() => {
   if (isInGroup && group) return Object.is(group.modelValue.value, props.value)
-  return Object.is(props.modelValue, props.value)
+  return Object.is(innerValue.value, props.value)
 })
 
 function handleChange() {
@@ -70,6 +79,7 @@ function handleChange() {
     group.onChange(props.value)
     return
   }
+  innerValue.value = props.value
   emit('update:modelValue', props.value)
   emit('change', props.value)
 }

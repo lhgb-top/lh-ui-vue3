@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="lh-message"
-    :style="{ paddingTop: `${config.offset}px` }"
-  >
+  <div class="lh-message">
     <TransitionGroup name="lh-message-zoom">
       <LhMessageItem
         v-for="record in records"
@@ -10,6 +7,7 @@
         :type="record.type"
         :content="record.content"
         :show-close="record.showClose"
+        :offset="record.offset"
         :sx="record.sx"
         @close="close(record.id)"
       />
@@ -19,7 +17,7 @@
 
 <script setup lang="ts">
 import LhMessageItem from './index.vue'
-import { closeLhMessage as close, lhMessageConfig as config, lhMessageRecords as records } from './store'
+import { closeLhMessage as close, lhMessageRecords as records } from './store'
 
 defineOptions({ name: 'LhMessageHost' })
 </script>

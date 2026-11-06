@@ -2,6 +2,9 @@
 layout: home
 
 hero:
+  image:
+    src: /logo-banner.png
+    alt: lh-ui 品牌横幅
   name: lh-ui-plus
   text: 企業級 Vue 3 國風元件庫
   tagline: 以國風之美，築代碼之基。融合傳統水墨丹青美學與現代工程實踐。

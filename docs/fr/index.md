@@ -2,6 +2,9 @@
 layout: home
 
 hero:
+  image:
+    src: /logo-banner.png
+    alt: lh-ui 品牌横幅
   name: lh-ui-plus
   text: Bibliothèque d'entreprise de composants Vue 3 aux esthétiques traditionnelles chinoises
   tagline: La beauté de la tradition, la fondation du code. Fusion de l'esthétique traditionnelle de l'encre de Chine et des pratiques d'ingénierie modernes.

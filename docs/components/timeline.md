@@ -171,7 +171,7 @@ export interface LhTimelineProps {
 
 ```ts
 /** 时间线布局模式 */
-export type LhTimelineMode = 'left' | 'alternate'
+export type LhTimelineMode = 'left' | 'alternate';
 ```
 
 </details>

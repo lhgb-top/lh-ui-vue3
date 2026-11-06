@@ -185,8 +185,9 @@ LhMessage.config({
 | 属性名 | 说明 | 类型 | 默认值 |
 |--------|------|------|--------|
 | content | 消息内容 | `string` | — |
-| type | 语义类型 | `"success" \| "warning" \| "error" \| "info" \| "danger" \| "loading"` | `'info'` |
+| type | 语义类型 | `"loading" \| "success" \| "warning" \| "error" \| "info" \| "danger"` | `'info'` |
 | showClose | 是否显示关闭按钮 | `boolean` | `false` |
+| offset | 距视口顶部偏移 px：作为单条 margin-top 生效（对齐 react / uniapp 与 share 样式的「每条 offset 交给单条 margin-top」契约，容器不再用 paddingTop 兜底——此前 host 容器只用全局 config.offset 做 paddingTop， record 上的单条 offset 静默无效） | `number` | — |
 | closeLabel | 关闭按钮的无障碍名称（未传时取语言包 `message.close`） | `string` | — |
 | sx | sx 快速布局属性 | `LhSxProps` | — |
 
@@ -271,6 +272,13 @@ export interface LhMessageProps {
   content: string
   type?: LhMessageType
   showClose?: boolean
+  /**
+   * 距视口顶部偏移 px：作为单条 margin-top 生效（对齐 react / uniapp 与
+   * share 样式的「每条 offset 交给单条 margin-top」契约，容器不再用
+   * paddingTop 兜底——此前 host 容器只用全局 config.offset 做 paddingTop，
+   * record 上的单条 offset 静默无效）
+   */
+  offset?: number
   /** 关闭按钮的无障碍名称（未传时取语言包 message.close） */
   closeLabel?: string
   sx?: LhSxProps
@@ -300,8 +308,7 @@ export interface LhMessageConfig {
 
 ```ts
 /** 消息语义类型（四语义 + loading） */
-export type LhMessageType =
-  | (typeof LH_MESSAGE_TYPE_CONST)[keyof typeof LH_MESSAGE_TYPE_CONST]
+export type LhMessageType = (typeof LH_MESSAGE_TYPE_CONST)[keyof typeof LH_MESSAGE_TYPE_CONST];
 ```
 
 </details>
@@ -312,16 +319,16 @@ export type LhMessageType =
 ```ts
 /** 单条消息在服务队列中的记录形态 */
 export interface LhMessageRecord {
-  id: number
-  type: LhMessageType
-  content: string
-  /** 自动关闭毫秒数，0 表示不自动关闭 */
-  duration: number
-  showClose: boolean
-  /** 距视口顶部的偏移 px */
-  offset: number
-  sx?: LhSxProps
-  onClose?: () => void
+    id: number;
+    type: LhMessageType;
+    content: string;
+    /** 自动关闭毫秒数，0 表示不自动关闭 */
+    duration: number;
+    showClose: boolean;
+    /** 距视口顶部的偏移 px */
+    offset: number;
+    sx?: LhSxProps;
+    onClose?: () => void;
 }
 ```
 
@@ -336,11 +343,15 @@ export interface LhMessageRecord {
 
 ```ts
 /** 类型常量（在通用语义常量上补 loading） */
-export const LH_MESSAGE_TYPE_CONST = {
-  ...LH_TYPES_CONST,
-  /** @alias 加载 */
-  loading: 'loading',
-} as const
+export declare const LH_MESSAGE_TYPE_CONST: {
+    /** @alias 加载 */
+    readonly loading: "loading";
+    readonly success: "success";
+    readonly warning: "warning";
+    readonly error: "error";
+    readonly info: "info";
+    readonly danger: "danger";
+};
 ```
 
 </details>
@@ -350,7 +361,7 @@ export const LH_MESSAGE_TYPE_CONST = {
 
 ```ts
 /** 默认自动关闭时长（loading 语义不自动关闭） */
-export const LH_MESSAGE_DURATION_DEFAULT = 3000
+export declare const LH_MESSAGE_DURATION_DEFAULT = 3000;
 ```
 
 </details>
@@ -360,7 +371,7 @@ export const LH_MESSAGE_DURATION_DEFAULT = 3000
 
 ```ts
 /** 队列最大同时显示条数，超出时移除最早的 */
-export const LH_MESSAGE_MAX_DEFAULT = 5
+export declare const LH_MESSAGE_MAX_DEFAULT = 5;
 ```
 
 </details>
@@ -370,7 +381,7 @@ export const LH_MESSAGE_MAX_DEFAULT = 5
 
 ```ts
 /** 距视口顶部默认偏移 px */
-export const LH_MESSAGE_OFFSET_DEFAULT = 20
+export declare const LH_MESSAGE_OFFSET_DEFAULT = 20;
 ```
 
 </details>

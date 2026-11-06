@@ -60,6 +60,8 @@ Thumbs.db
 .easyclaw/
 .agents/
 skills/
+# Mimosa 安全扫描器的本地 hook 状态（基线快照等，纯本地产物，绝不入库）
+.mimosa/
 
 # 自动生成的 git 暂存信息报告（临时产物）
 git_staging_info.md

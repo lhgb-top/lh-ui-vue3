@@ -168,7 +168,7 @@ export interface LhBackTopProps {
 
 ```ts
 /** 默认滚动阈值 px */
-export const LH_BACKTOP_VISIBILITY_HEIGHT_DEFAULT = 200
+export declare const LH_BACKTOP_VISIBILITY_HEIGHT_DEFAULT = 200;
 ```
 
 </details>
@@ -178,7 +178,7 @@ export const LH_BACKTOP_VISIBILITY_HEIGHT_DEFAULT = 200
 
 ```ts
 /** scrollend 防抖兜底的静止阈值 ms（仅在不支持原生 scrollend 的浏览器使用） */
-export const LH_BACKTOP_SCROLLEND_DELAY = 150
+export declare const LH_BACKTOP_SCROLLEND_DELAY = 150;
 ```
 
 </details>

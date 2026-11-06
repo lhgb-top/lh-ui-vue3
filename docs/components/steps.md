@@ -376,10 +376,10 @@ export interface LhStepProps {
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.ts)）</sub></summary>
+<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.d.ts)）</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>
@@ -391,7 +391,7 @@ export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
 /**
  * 步骤条方向
  */
-export type LhStepsDirection = 'horizontal' | 'vertical'
+export type LhStepsDirection = 'horizontal' | 'vertical';
 ```
 
 </details>
@@ -403,7 +403,7 @@ export type LhStepsDirection = 'horizontal' | 'vertical'
 /**
  * 步骤状态
  */
-export type LhStepStatus = 'wait' | 'process' | 'finish' | 'error'
+export type LhStepStatus = 'wait' | 'process' | 'finish' | 'error';
 ```
 
 </details>

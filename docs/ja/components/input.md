@@ -477,6 +477,66 @@ export default {
 </template>
 ```
 
+## ラベルとフローティングラベル
+
+`label` でコントロールのラベルを指定し、`labelPosition` でラベルの位置を制御します。5 種類あります（デフォルトは `float`）：
+
+- `float`（デフォルト）：フローティングラベル。ラベルは枠内にプレースホルダーとして表示され（placeholder と排他）、フォーカス時または値があるときに左上の切欠きへ浮動して縮小します。値がある状態でフォーカスを外しても元に戻らず、空のときだけ戻ります
+- `top` / `bottom`：ラベルをコントロールの上 / 下に静的に配置します（浮動も縮小もしません）
+- `left` / `right`：ラベルをコントロールと同じ行にインライン配置し、コントロールの左 / 右に置きます。`labelWidth` でラベル幅を固定できます（この 2 つの位置でのみ有効、数値は px、文字列はそのまま）
+
+<DemoBlock title="ラベルの位置">
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelFloat" label="氏名" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelTop" label="氏名" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelBottom" label="氏名" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelLeft" label="氏名" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="demoInputLabelRight" label="氏名" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- フローティングラベル（デフォルト float）：フォーカス時や入力済み時に左上の切欠きへ浮動 -->
+  <LhInput v-model="value" label="氏名" />
+  <!-- ラベルを上 / 下に配置 -->
+  <LhInput v-model="value" label="氏名" label-position="top" />
+  <LhInput v-model="value" label="氏名" label-position="bottom" />
+  <!-- ラベルをコントロールの左 / 右に配置。label-width の固定幅は left / right でのみ有効 -->
+  <LhInput v-model="value" label="氏名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="氏名" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- フローティングラベル（デフォルト float）：フォーカス時や入力済み時に左上の切欠きへ浮動 -->
+  <LhInput v-model="value" label="氏名" />
+  <!-- ラベルを上 / 下に配置 -->
+  <LhInput v-model="value" label="氏名" label-position="top" />
+  <LhInput v-model="value" label="氏名" label-position="bottom" />
+  <!-- ラベルをコントロールの左 / 右に配置。label-width の固定幅は left / right でのみ有効 -->
+  <LhInput v-model="value" label="氏名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="氏名" label-position="right" />
+</template>
+```
+
 ## Input API
 
 ### Props
@@ -505,7 +565,9 @@ export default {
 | tabindex | — | `string \| number` | — |
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
-| label | — | `string` | — |
+| label | ラベルテキスト（フローティングラベル、placeholder と排他） | `string` | — |
+| labelPosition | ラベルの位置：float（デフォルト、フローティングラベル——フォーカス時/入力済み時に左上の切欠きへ浮動して縮小、値ありのままフォーカスを外しても戻らない）/ top / bottom（静的に上/下）/ left / right（同一行にインライン） | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
+| labelWidth | ラベルの固定幅。left / right の位置でのみ有効（数値は px、文字列はそのまま） | `string \| number` | — |
 | themeVars | コンポーネントレベルのテーマ変数。ConfigProvider の設定を上書き | `{ [x: string]: string; }` | — |
 | bgPattern | コンポーネントレベルの背景紋様。ConfigProvider の設定を上書き | `string` | — |
 | sx | sx クイックレイアウトプロパティ | `LhSxProps` | — |
@@ -640,6 +702,11 @@ const demoInputSuffix = ref('')
 const demoInputNative = ref('')
 const demoInputFocus = ref('')
 const demoInputAutosize = ref('')
+const demoInputLabelFloat = ref('')
+const demoInputLabelTop = ref('')
+const demoInputLabelBottom = ref('')
+const demoInputLabelLeft = ref('')
+const demoInputLabelRight = ref('')
 </script>
 
 <style scoped>

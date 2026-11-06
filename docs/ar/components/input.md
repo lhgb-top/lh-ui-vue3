@@ -481,6 +481,66 @@ export default {
 </template>
 ```
 
+## التسمية والتسمية العائمة
+
+استخدم `label` لتوفير تسمية للحقل و`labelPosition` لتحديد موضعها؛ هناك خمسة مواضع (الافتراضي `float`):
+
+- `float` (الافتراضي): تسمية عائمة. تظهر التسمية داخل الحقل كنص بديل (متنافية مع `placeholder`)؛ وعند التركيز أو وجود قيمة تطفو إلى الفجوة أعلى يسار الحقل وتصغر. مع وجود قيمة تبقى طافية بعد فقد التركيز، ولا تعود إلا عندما تكون القيمة فارغة
+- `top` / `bottom`: تُوضع التسمية ثابتة أعلى / أسفل الحقل (دون طفو أو تصغير)
+- `left` / `right`: تُوضع التسمية في نفس سطر الحقل، على يساره / يمينه. و`labelWidth` يثبّت عرض التسمية (يعمل مع هذين الموضعين فقط؛ الأرقام تُفسَّر بالبكسل والسلاسل تُستخدم كما هي)
+
+<DemoBlock title="موضع التسمية">
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelFloat" label="الاسم" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelTop" label="الاسم" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelBottom" label="الاسم" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelLeft" label="الاسم" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="demoInputLabelRight" label="الاسم" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- تسمية عائمة (الافتراضي float): تطفو إلى الفجوة أعلى اليسار عند التركيز أو وجود قيمة -->
+  <LhInput v-model="value" label="الاسم" />
+  <!-- التسمية أعلى / أسفل الحقل -->
+  <LhInput v-model="value" label="الاسم" label-position="top" />
+  <LhInput v-model="value" label="الاسم" label-position="bottom" />
+  <!-- التسمية يسار / يمين الحقل؛ label-width يثبّت العرض، يعمل مع left / right فقط -->
+  <LhInput v-model="value" label="الاسم" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="الاسم" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- تسمية عائمة (الافتراضي float): تطفو إلى الفجوة أعلى اليسار عند التركيز أو وجود قيمة -->
+  <LhInput v-model="value" label="الاسم" />
+  <!-- التسمية أعلى / أسفل الحقل -->
+  <LhInput v-model="value" label="الاسم" label-position="top" />
+  <LhInput v-model="value" label="الاسم" label-position="bottom" />
+  <!-- التسمية يسار / يمين الحقل؛ label-width يثبّت العرض، يعمل مع left / right فقط -->
+  <LhInput v-model="value" label="الاسم" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="الاسم" label-position="right" />
+</template>
+```
+
 ## Input API
 
 ### Props
@@ -509,7 +569,9 @@ export default {
 | tabindex | — | `string \| number` | — |
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
-| label | — | `string` | — |
+| label | نص التسمية (تسمية عائمة، متنافية مع placeholder) | `string` | — |
+| labelPosition | موضع التسمية: float (الافتراضي، تسمية عائمة——عند التركيز أو وجود قيمة تطفو إلى الفجوة أعلى اليسار وتصغر؛ مع وجود قيمة تبقى طافية بعد فقد التركيز) / top / bottom (ثابتة أعلى / أسفل) / left / right (داخل نفس السطر) | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
+| labelWidth | عرض ثابت للتسمية، يعمل مع موضعي left / right فقط (الأرقام تُفسَّر بالبكسل والسلاسل تُستخدم كما هي) | `string \| number` | — |
 | themeVars | متغيّرات السمة على مستوى المكوّن، تتجاوز إعداد ConfigProvider | `{ [x: string]: string; }` | — |
 | bgPattern | نمط الخلفية على مستوى المكوّن، يتجاوز إعداد ConfigProvider | `string` | — |
 | sx | خصائص التخطيط السريع sx | `LhSxProps` | — |
@@ -644,6 +706,11 @@ const demoInputSuffix = ref('')
 const demoInputNative = ref('')
 const demoInputFocus = ref('')
 const demoInputAutosize = ref('')
+const demoInputLabelFloat = ref('')
+const demoInputLabelTop = ref('')
+const demoInputLabelBottom = ref('')
+const demoInputLabelLeft = ref('')
+const demoInputLabelRight = ref('')
 </script>
 
 <style scoped>

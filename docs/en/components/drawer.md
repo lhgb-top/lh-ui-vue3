@@ -362,11 +362,32 @@ export interface LhDrawerProps {
 </details>
 
 <details id="type-LhDrawerDirection">
-<summary><code>LhDrawerDirection</code> <sub>(from @lh-ui/share/core/drawer (logic.ts))</sub></summary>
+<summary><code>LhDrawerDirection</code> <sub>(from @lh-ui/share/core/drawer (logic.d.ts))</sub></summary>
 
 ```ts
+export type LhDrawerDirection = 'right' | 'left' | 'top' | 'bottom';
+```
 
-export type LhDrawerDirection = 'right' | 'left' | 'top' | 'bottom'
+</details>
+
+### Constants
+
+Public constants used by this component (linked from the Type / Default columns in the Props table above):
+
+<details id="const-LH_DRAWER_DIRECTION_DEFAULT">
+<summary><code>LH_DRAWER_DIRECTION_DEFAULT</code> <sub>(from @lh-ui/share/core/drawer)</sub></summary>
+
+```ts
+export declare const LH_DRAWER_DIRECTION_DEFAULT: LhDrawerDirection;
+```
+
+</details>
+
+<details id="const-LH_DRAWER_SIZE_DEFAULT">
+<summary><code>LH_DRAWER_SIZE_DEFAULT</code> <sub>(from @lh-ui/share/core/drawer)</sub></summary>
+
+```ts
+export declare const LH_DRAWER_SIZE_DEFAULT = "30%";
 ```
 
 </details>

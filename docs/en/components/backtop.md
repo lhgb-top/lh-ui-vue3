@@ -159,7 +159,7 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_BACKTOP_VISIBILITY_HEIGHT_DEFAULT</code> <sub>(from @lh-ui/share/core/backtop)</sub></summary>
 
 ```ts
-export const LH_BACKTOP_VISIBILITY_HEIGHT_DEFAULT = 200
+export declare const LH_BACKTOP_VISIBILITY_HEIGHT_DEFAULT = 200;
 ```
 
 </details>
@@ -168,7 +168,7 @@ export const LH_BACKTOP_VISIBILITY_HEIGHT_DEFAULT = 200
 <summary><code>LH_BACKTOP_SCROLLEND_DELAY</code> <sub>(from @lh-ui/share/core/backtop)</sub></summary>
 
 ```ts
-export const LH_BACKTOP_SCROLLEND_DELAY = 150
+export declare const LH_BACKTOP_SCROLLEND_DELAY = 150;
 ```
 
 </details>

@@ -275,12 +275,12 @@ export interface LhLoadingMaskProps {
 
 ```ts
 export interface LhLoadingOptions {
-  target?: string | HTMLElement
-  text?: string
-  background?: string
-  lock?: boolean
-  spinner?: boolean
-  sx?: LhSxProps
+    target?: string | HTMLElement;
+    text?: string;
+    background?: string;
+    lock?: boolean;
+    spinner?: boolean;
+    sx?: LhSxProps;
 }
 ```
 
@@ -291,7 +291,7 @@ export interface LhLoadingOptions {
 
 ```ts
 export interface LhLoadingHandle {
-  close: () => void
+    close: () => void;
 }
 ```
 

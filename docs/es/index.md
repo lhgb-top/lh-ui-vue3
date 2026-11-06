@@ -2,6 +2,9 @@
 layout: home
 
 hero:
+  image:
+    src: /logo-banner.png
+    alt: lh-ui 品牌横幅
   name: lh-ui-plus
   text: Biblioteca empresarial de componentes Vue 3 con estética tradicional china
   tagline: La belleza de la tradición, el cimiento del código. Fusiona la estética tradicional de la pintura a tinta con las prácticas de ingeniería modernas.

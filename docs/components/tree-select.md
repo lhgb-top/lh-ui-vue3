@@ -205,16 +205,16 @@ export interface LhTreeSelectProps {
 ```ts
 /** 树节点数据 */
 export interface LhTreeNode {
-  /** 唯一键 */
-  key: string
-  /** 显示文本 */
-  label: string
-  /** 子节点 */
-  children?: LhTreeNode[]
-  /** 禁用 */
-  disabled?: boolean
-  /** 是否叶子（不传按 children 推断） */
-  isLeaf?: boolean
+    /** 唯一键 */
+    key: string;
+    /** 显示文本 */
+    label: string;
+    /** 子节点 */
+    children?: LhTreeNode[];
+    /** 禁用 */
+    disabled?: boolean;
+    /** 是否叶子（不传按 children 推断） */
+    isLeaf?: boolean;
 }
 ```
 

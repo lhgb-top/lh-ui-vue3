@@ -286,7 +286,7 @@ export interface LhImageViewerProps {
 <summary><code>LhImageFit</code> <sub>(from @lh-ui/share/core/image)</sub></summary>
 
 ```ts
-export type LhImageFit = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down'
+export type LhImageFit = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
 ```
 
 </details>
@@ -299,7 +299,7 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_IMAGE_ZOOM_MIN</code> <sub>(from @lh-ui/share/core/image)</sub></summary>
 
 ```ts
-export const LH_IMAGE_ZOOM_MIN = 0.25
+export declare const LH_IMAGE_ZOOM_MIN = 0.25;
 ```
 
 </details>
@@ -308,7 +308,7 @@ export const LH_IMAGE_ZOOM_MIN = 0.25
 <summary><code>LH_IMAGE_ZOOM_MAX</code> <sub>(from @lh-ui/share/core/image)</sub></summary>
 
 ```ts
-export const LH_IMAGE_ZOOM_MAX = 4
+export declare const LH_IMAGE_ZOOM_MAX = 4;
 ```
 
 </details>
@@ -317,7 +317,7 @@ export const LH_IMAGE_ZOOM_MAX = 4
 <summary><code>LH_IMAGE_ZOOM_STEP</code> <sub>(from @lh-ui/share/core/image)</sub></summary>
 
 ```ts
-export const LH_IMAGE_ZOOM_STEP = 0.25
+export declare const LH_IMAGE_ZOOM_STEP = 0.25;
 ```
 
 </details>

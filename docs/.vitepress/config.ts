@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vitepress'
+import { defineConfig, loadEnv, type LocaleSpecificConfig } from 'vitepress'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createLocalShareAliases } from '../../scripts/local-share-alias.mjs'
@@ -275,7 +275,10 @@ function buildSidebar(prefix: string, entries: (Group | Entry)[], lang: Lang) {
 
 // ── 由 LOCALES + UI + 侧边栏数据自动生成九份 locale 配置 ───────────────
 function buildLocales() {
-  const locales: Record<string, object> = {}
+  // LocaleSpecificConfig & { link? } 而非 Record<string, object>：defineConfig 的 locales
+  // 字段需类型对齐（此前宽泛类型使顶层 themeConfig 与 locales 组合时推断失败）；
+  // link 非 LocaleSpecificConfig 字段，但 LocaleConfig 的索引值类型包含它
+  const locales: Record<string, LocaleSpecificConfig & { label: string; link?: string }> = {}
   for (const l of LOCALES) {
     // 内容门禁：目标语言内容目录尚不存在时跳过（切换器不展示该语言），目录出现后自动失效（2026-10-15）
     // 注意 __dirname 是 docs/.vitepress，而内容目录在 docs/<key>/，要上一层；
@@ -284,12 +287,13 @@ function buildLocales() {
     if (l.key !== 'root' && !existsSync(resolve(__dirname, '..', l.key))) continue
     // root 的内容在 docs/ 根，其余语言在 docs/<key>/
     const prefix = l.key === 'root' ? '' : `/${l.key}`
-    const entry: Record<string, unknown> = {
+    const entry: LocaleSpecificConfig & { label: string } = {
       label: l.label,
       lang: l.lang,
       title: UI.siteTitle[l.lang],
       description: UI.description[l.lang],
-      ...(l.dir ? { dir: l.dir } : {}),
+      // l.dir 只在 ar 元素上存在，联合类型需用 in 收窄（l.dir 直接访问会 TS2339）
+      ...('dir' in l ? { dir: l.dir } : {}),
       themeConfig: {
         // 导航栏保持短品牌名（SEO <title> 用的是上面的 locale title）
         siteTitle: 'lh-ui-plus',
@@ -335,8 +339,8 @@ export default defineConfig({
     hostname: siteUrl,
   },
   head: [
-    // 图标：SVG 主（浏览器现代版）+ ICO fallback（搜索引擎/老浏览器）+ apple-touch-icon
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }],
+    // 图标：PNG 主（品牌 logo，docs/部署/favicon-src/logo.png 分发）+ ICO fallback（搜索引擎/老浏览器）+ apple-touch-icon
+    ['link', { rel: 'icon', type: 'image/png', sizes: '512x512', href: `${base}logo.png` }],
     ['link', { rel: 'icon', sizes: '32x32', href: `${base}favicon.ico` }],
     ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }],
     // 社交分享图（docs/部署/favicon-src/og.png 同源栅格化）
@@ -400,6 +404,11 @@ export default defineConfig({
     server: {
       host: '0.0.0.0',
     },
+  },
+
+  // 顶层 themeConfig 与 locale 级 themeConfig 合并（locale 覆盖 root），logo 全语言共用
+  themeConfig: {
+    logo: { light: '/logo.png', dark: '/logo-dark.png', alt: 'lh-ui' },
   },
 
   locales: buildLocales(),

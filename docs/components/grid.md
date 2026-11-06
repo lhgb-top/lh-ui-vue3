@@ -353,7 +353,7 @@ export interface LhColProps {
 
 ```ts
 /** Col 的尺寸配置：数字或对象（也支持按断点的对象） */
-export type LhColSize = number | LhGridSpan
+export type LhColSize = number | LhGridSpan;
 ```
 
 </details>
@@ -364,10 +364,10 @@ export type LhColSize = number | LhGridSpan
 ```ts
 /** 栅格尺寸（1-24 的 span，或带 offset 的对象） */
 export interface LhGridSpan {
-  span?: number
-  offset?: number
-  push?: number
-  pull?: number
+    span?: number;
+    offset?: number;
+    push?: number;
+    pull?: number;
 }
 ```
 
@@ -378,7 +378,7 @@ export interface LhGridSpan {
 
 ```ts
 /** 按断点声明的响应式尺寸（未声明的档位向下回退，xs 恒兜底） */
-export type LhBreakpointSizes = Partial<Record<LhGridBreakpoint, LhColSize>>
+export type LhBreakpointSizes = Partial<Record<LhGridBreakpoint, LhColSize>>;
 ```
 
 </details>
@@ -388,7 +388,7 @@ export type LhBreakpointSizes = Partial<Record<LhGridBreakpoint, LhColSize>>
 
 ```ts
 /** 栅格断点 */
-export type LhGridBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type LhGridBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 ```
 
 </details>
@@ -402,7 +402,7 @@ export type LhGridBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 ```ts
 /** 栅格总列数 */
-export const LH_GRID_COLUMNS = 24
+export declare const LH_GRID_COLUMNS = 24;
 ```
 
 </details>
@@ -415,13 +415,7 @@ export const LH_GRID_COLUMNS = 24
  * 响应式断点（Tailwind 风格，宽度下限 px）：
  * xs 为默认档（<640），其余按「≥ 阈值」命中。
  */
-export const LH_GRID_BREAKPOINTS: Record<LhGridBreakpoint, number> = {
-  xs: 0,
-  sm: 640,
-  md: 768,
-  lg: 1024,
-  xl: 1280,
-}
+export declare const LH_GRID_BREAKPOINTS: Record<LhGridBreakpoint, number>;
 ```
 
 </details>
@@ -431,7 +425,7 @@ export const LH_GRID_BREAKPOINTS: Record<LhGridBreakpoint, number> = {
 
 ```ts
 /** 断点从大到小的稳定顺序 */
-export const LH_GRID_BREAKPOINT_ORDER: LhGridBreakpoint[] = ['xl', 'lg', 'md', 'sm', 'xs']
+export declare const LH_GRID_BREAKPOINT_ORDER: LhGridBreakpoint[];
 ```
 
 </details>

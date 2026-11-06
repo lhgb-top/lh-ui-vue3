@@ -477,6 +477,66 @@ export default {
 </template>
 ```
 
+## 标签与浮动标签
+
+通过 `label` 提供控件标签，`labelPosition` 控制标签位置，共五档（默认 `float`）：
+
+- `float`（默认）：浮动标签。label 在框内作占位（与 placeholder 互斥），聚焦或有值时浮到控件左上缺口并缩小；有值失焦后不回落，空值失焦才回落
+- `top` / `bottom`：标签静态摆在控件上方 / 下方（不浮动、不缩放）
+- `left` / `right`：标签与控件同行内联，位于控件左 / 右侧；`labelWidth` 可为标签定宽（仅这两档生效，数字按 px、字符串原样）
+
+<DemoBlock title="标签位置">
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelFloat" label="姓名" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelTop" label="姓名" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelBottom" label="姓名" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelLeft" label="姓名" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="demoInputLabelRight" label="姓名" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
 ## Input API
 
 ### Props
@@ -493,8 +553,8 @@ export default {
 | minlength | — | `number` | — |
 | showWordLimit | 是否显示字数统计 | `boolean` | `false` |
 | clearable | 是否可清空 | `boolean` | `false` |
-| prefixIcon | 前缀图标名称（内置 LhIcon 图标） | `LhIconName` | — |
-| suffixIcon | 后缀图标名称（内置 LhIcon 图标） | `LhIconName` | — |
+| prefixIcon | 前缀图标名称（内置 LhIcon 图标） | `"email" \| "date" \| "star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "warning" \| "error" \| "info" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "clock" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
+| suffixIcon | 后缀图标名称（内置 LhIcon 图标） | `"email" \| "date" \| "star" \| "search" \| "check" \| "close" \| "arrow-up" \| "arrow-down" \| "arrow-left" \| "arrow-right" \| "warning" \| "error" \| "info" \| "loading" \| "plus" \| "minus" \| "edit" \| "delete" \| "setting" \| "user" \| "home" \| "menu" \| "more" \| "download" \| "upload" \| "refresh" \| "folder" \| "file" \| "clock" \| "phone" \| "location" \| "image" \| "share" \| "bell" \| "filter" \| "eye" \| "link"` | — |
 | autofocus | — | `boolean` | `false` |
 | autocomplete | — | `string` | — |
 | nativeType | — | `string` | — |
@@ -505,7 +565,9 @@ export default {
 | tabindex | — | `string \| number` | — |
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
-| label | — | `string` | — |
+| label | 标签文本（浮动标签，与 placeholder 互斥） | `string` | — |
+| labelPosition | 标签位置：float（默认，浮动标签——聚焦/有值浮到左上缺口缩小，有值失焦不回落）/ top / bottom（静态上下）/ left / right（同行内联） | `LhInputLabelPosition` | `'float'` |
+| labelWidth | 标签定宽，仅 left / right 位置生效（数字按 px，字符串原样） | `string \| number` | — |
 | themeVars | 组件级主题变量，覆盖 ConfigProvider 配置 | `{ [x: string]: string; }` | — |
 | bgPattern | 组件级背景花纹，覆盖 ConfigProvider 配置 | `string` | — |
 | sx | sx 快速布局属性 | `LhSxProps` | — |
@@ -598,6 +660,13 @@ export interface LhInputProps {
   form?: string
   inputStyle?: Record<string, string>
   label?: string
+  /**
+   * label 位置：`float`（默认，浮动标签——聚焦/有值浮到左上缺口）
+   * / `top` / `bottom`（静态上下）/ `left` / `right`（同行内联）
+   */
+  labelPosition?: LhInputLabelPosition
+  /** label 定宽（仅 left / right 位置生效；数字按 px，字符串原样） */
+  labelWidth?: string | number
   /** 组件级主题变量，覆盖 ConfigProvider 配置 */
   themeVars?: Record<string, string>
   /** 组件级背景花纹，覆盖 ConfigProvider 配置 */
@@ -610,10 +679,10 @@ export interface LhInputProps {
 </details>
 
 <details id="type-LhIconName">
-<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.ts)）</sub></summary>
+<summary><code>LhIconName</code> <sub>（来自 @lh-ui/share/core/icon (svgs.d.ts)）</sub></summary>
 
 ```ts
-export type LhIconName = keyof typeof LH_ICON_SVGS_CONST
+export type LhIconName = keyof typeof LH_ICON_SVGS_CONST;
 ```
 
 </details>
@@ -640,6 +709,11 @@ const demoInputSuffix = ref('')
 const demoInputNative = ref('')
 const demoInputFocus = ref('')
 const demoInputAutosize = ref('')
+const demoInputLabelFloat = ref('')
+const demoInputLabelTop = ref('')
+const demoInputLabelBottom = ref('')
+const demoInputLabelLeft = ref('')
+const demoInputLabelRight = ref('')
 </script>
 
 <style scoped>

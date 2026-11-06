@@ -2048,12 +2048,167 @@
           <span class="demo-desc">当前语言: {{ currentLocale }} | 翻译: {{ localeText }}</span>
         </div>
       </section>
+
+      <section class="dev-section">
+        <h2>Text 排版组件</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: flex-start">
+          <LhText level="h2">H2 标题</LhText>
+          <LhText>正文段落</LhText>
+          <LhText level="caption">辅助说明小字</LhText>
+          <LhText strong>加粗</LhText>
+          <LhText type="danger" mark>标记重点</LhText>
+          <LhText :ellipsis="2">超过两行截断：组件库以「国风水墨」为视觉语言，提供完整组件实现与主题定制能力，这里故意写得很长很长。</LhText>
+          <LhText copyable>复制这段文本</LhText>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Link 链接组件</h2>
+        <div class="demo-box">
+          <LhLink href="https://www.lhgb.top">默认链接</LhLink>
+          <LhLink type="primary" underline="always">主要链接</LhLink>
+          <LhLink type="success">成功</LhLink>
+          <LhLink underline="none">无下划线</LhLink>
+          <LhLink disabled>禁用链接</LhLink>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Result 结果页组件</h2>
+        <div class="demo-box">
+          <LhResult status="success" title="操作成功" />
+          <LhResult status="warning" title="注意警告" />
+          <LhResult status="error" title="操作失败" />
+          <LhResult status="info" title="信息提示" />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>InputTag 标签输入组件</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; width: 320px">
+          <LhInputTag v-model="playgroundTags" placeholder="输入标签后回车" />
+          <LhInputTag v-model="playgroundTags2" trigger="space" :max="5" placeholder="空格触发，最多 5 个" />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Autocomplete 自动补全组件</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; width: 320px">
+          <LhAutocomplete v-model="playgroundQuery" :options="playgroundOptions" placeholder="输入框架名称" />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Mentions @提及组件</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; width: 320px">
+          <LhMentions v-model="playgroundText" :options="playgroundMembers" placeholder="输入 @ 提及成员" />
+          <LhMentions v-model="playgroundText2" :options="playgroundMembers" multiline placeholder="多行模式" />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>ColorPicker 颜色选择器组件</h2>
+        <div class="demo-box">
+          <LhColorPicker v-model="playgroundColor" />
+          <LhColorPicker v-model="playgroundColor2" format="rgb" />
+          <LhColorPicker v-model="playgroundColor3" show-alpha :predefine="playgroundPredefine" />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Round 30 审计实验室（布局 / RTL / 暗色 / 表单）</h2>
+        <div class="audit-controls">
+          <lh-radio-group v-model="auditWidth">
+            <lh-radio :value="280" label="280px" />
+            <lh-radio :value="360" label="360px" />
+            <lh-radio :value="480" label="480px" />
+          </lh-radio-group>
+          <lh-radio-group v-model="auditDir">
+            <lh-radio value="ltr" label="LTR" />
+            <lh-radio value="rtl" label="RTL" />
+          </lh-radio-group>
+          <lh-switch v-model="auditDark" /> 暗色
+          <lh-switch v-model="auditLong" /> 长文案
+        </div>
+
+        <!-- 三档容器宽度套组：同一批代表性控件逐档复绘 -->
+        <div
+          v-for="w in [280, 360, 480]"
+          :key="w"
+          class="audit-cell"
+          :class="{ 'audit-cell--current': auditWidth === w }"
+          :style="{ width: w + 'px', direction: auditDir }"
+        >
+          <div class="audit-cell__label">{{ w }}px</div>
+          <lh-input
+            v-model="auditInput"
+            :placeholder="auditLong ? '请输入很长的备注内容说明文字以测试溢出表现' : '请输入'"
+            clearable
+          />
+          <lh-select
+            v-model="auditSelect"
+            :options="auditOptions"
+            :placeholder="auditLong ? '请选择一个选项内容比较长的下拉项' : '请选择'"
+            clearable
+          />
+          <lh-autocomplete
+            v-model="auditAuto"
+            :options="auditOptions"
+            :placeholder="auditLong ? '输入框架名称自动补全长文案测试' : '输入框架名称'"
+          />
+          <lh-input-tag v-model="auditTags" :placeholder="auditLong ? '输入标签后回车长文案占位符' : '输入标签后回车'" />
+          <lh-pagination :total="120" />
+          <lh-breadcrumb>
+            <lh-breadcrumb-item>首页</lh-breadcrumb-item>
+            <lh-breadcrumb-item>组件</lh-breadcrumb-item>
+            <lh-breadcrumb-item>{{ auditLong ? '布局审计实验室长文案' : '实验室' }}</lh-breadcrumb-item>
+          </lh-breadcrumb>
+          <lh-tabs v-model="auditTab">
+            <lh-tab-pane name="a" :label="auditLong ? '标签甲长文案' : '标签甲'">内容甲</lh-tab-pane>
+            <lh-tab-pane name="b" :label="auditLong ? '标签乙长文案' : '标签乙'">内容乙</lh-tab-pane>
+          </lh-tabs>
+        </div>
+
+        <!-- 表单集成：校验失败下 14 控件 aria-invalid / 错误样式 -->
+        <div class="audit-form" :style="{ direction: auditDir }">
+          <h3>表单集成（点击「校验」触发必填失败）</h3>
+          <lh-form ref="auditFormRef" :model="auditModel" :rules="auditRules" label-width="90px">
+            <lh-form-item prop="name" label="名称">
+              <lh-input v-model="auditModel.name" />
+            </lh-form-item>
+            <lh-form-item prop="city" label="城市">
+              <lh-select v-model="auditModel.city" :options="auditOptions" />
+            </lh-form-item>
+            <lh-form-item prop="agree" label="协议">
+              <lh-checkbox-group v-model="auditModel.agree">
+                <lh-checkbox :value="true">同意</lh-checkbox>
+              </lh-checkbox-group>
+            </lh-form-item>
+            <lh-form-item prop="score" label="分数">
+              <lh-input-number v-model="auditModel.score" />
+            </lh-form-item>
+            <lh-form-item prop="color" label="颜色">
+              <lh-color-picker v-model="auditModel.color" />
+            </lh-form-item>
+            <lh-form-item prop="tags" label="标签">
+              <lh-input-tag v-model="auditModel.tags" />
+            </lh-form-item>
+            <lh-form-item prop="query" label="搜索">
+              <lh-autocomplete v-model="auditModel.query" :options="auditOptions" />
+            </lh-form-item>
+            <lh-form-item>
+              <lh-button type="primary" @click="runAuditValidate">校验</lh-button>
+              <lh-button @click="runAuditReset">重置</lh-button>
+            </lh-form-item>
+          </lh-form>
+        </div>
+      </section>
     </div>
   </lh-config-provider>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { lhlocale, zhCN, enUS } from '@lh-ui/vue3'
 
 // 按需导入组件
@@ -2098,6 +2253,13 @@ import LhTimeline, { LhTimelineItem } from '~/components/timeline'
 import LhCollapse, { LhCollapseItem } from '~/components/collapse'
 import LhRate from '~/components/rate'
 import LhSegmented from '~/components/segmented'
+import LhText from '~/components/text'
+import LhLink from '~/components/link'
+import LhResult from '~/components/result'
+import LhInputTag from '~/components/input-tag'
+import LhAutocomplete from '~/components/autocomplete'
+import LhMentions from '~/components/mentions'
+import LhColorPicker from '~/components/color-picker'
 import LhCalendar from '~/components/calendar'
 import LhImage from '~/components/image'
 import LhAffix from '~/components/affix'
@@ -2181,6 +2343,13 @@ import '@lh-ui/share/styles/popover'
 import '@lh-ui/share/styles/popconfirm'
 import '@lh-ui/share/styles/drawer'
 import '@lh-ui/share/styles/dropdown'
+import '@lh-ui/share/styles/text'
+import '@lh-ui/share/styles/link'
+import '@lh-ui/share/styles/result'
+import '@lh-ui/share/styles/input-tag'
+import '@lh-ui/share/styles/autocomplete'
+import '@lh-ui/share/styles/mentions'
+import '@lh-ui/share/styles/color-picker'
 import '@lh-ui/share/styles/theme/common/var.scss'
 import '@lh-ui/share/styles/theme/common/var-dark.scss'
 import '@lh-ui/share/styles/theme/common/patterns.scss'
@@ -2573,6 +2742,29 @@ const setTheme = (name: string) => {
 
 // 国际化
 const currentLocale = ref('zh-CN')
+
+// 新组件 playground 状态
+const playgroundTags = ref(['Vue', 'Vite'])
+const playgroundTags2 = ref([])
+const playgroundQuery = ref('')
+const playgroundOptions = [
+  { label: 'Vue' },
+  { label: 'Vue Router' },
+  { label: 'Vite' },
+  { label: 'Vitest' },
+]
+const playgroundText = ref('')
+const playgroundText2 = ref('')
+const playgroundMembers = [
+  { label: '张三' },
+  { label: '李四' },
+  { label: '王五' },
+]
+const playgroundColor = ref('#2B4C7C')
+const playgroundColor2 = ref('#3A7D5A')
+const playgroundColor3 = ref('#A63D40')
+const playgroundPredefine = ['#2B4C7C', '#3A7D5A', '#B8860B', '#A63D40', '#666B70']
+
 const localeText = computed(() => {
   void lhlocale.version.value
   return lhlocale.t('input.placeholder')
@@ -2589,6 +2781,56 @@ const switchLang = (lang: string) => {
 
 function handleClick() {
   clickCount.value++
+}
+
+// ==============================
+// Round 30 审计实验室
+// ==============================
+const auditWidth = ref(360)
+const auditDir = ref<'ltr' | 'rtl'>('ltr')
+const auditDark = ref(false)
+const auditLong = ref(false)
+const auditInput = ref('')
+const auditSelect = ref('')
+const auditAuto = ref('')
+const auditTags = ref<string[]>([])
+const auditTab = ref('a')
+const auditOptions = [
+  { value: 'vue', label: 'Vue' },
+  { value: 'react', label: 'React' },
+  { value: 'angular', label: 'Angular 的超长选项文案用于测试下拉面板溢出表现' },
+]
+
+watch(auditDark, (dark) => {
+  if (typeof document === 'undefined') return
+  document.documentElement.dataset.theme = dark ? 'dark' : ''
+})
+
+const auditFormRef = ref<{ validate: () => Promise<boolean>; resetFields: () => void } | null>(null)
+const auditModel = reactive({
+  name: '',
+  city: '',
+  agree: [] as unknown[],
+  score: null as number | null,
+  color: '',
+  tags: [] as string[],
+  query: '',
+})
+const auditRules = {
+  name: [{ required: true, message: '请输入名称' }],
+  city: [{ required: true, message: '请选择城市' }],
+  agree: [{ required: true, message: '请至少勾选一项' }],
+  score: [{ required: true, message: '请填写分数' }],
+  color: [{ required: true, message: '请选择颜色' }],
+  tags: [{ required: true, message: '请输入至少一个标签' }],
+  query: [{ required: true, message: '请输入搜索词' }],
+}
+
+async function runAuditValidate() {
+  await auditFormRef.value?.validate()
+}
+function runAuditReset() {
+  auditFormRef.value?.resetFields()
 }
 </script>
 
@@ -2682,5 +2924,47 @@ function handleClick() {
 
 .pattern-preview {
   transition: background-image 0.5s ease;
+}
+
+/* Round 30 审计实验室 */
+.audit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px dashed var(--lh-border-color, #d9d2c5);
+  border-radius: 6px;
+}
+
+.audit-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid var(--lh-border-color-light, #e5e0d8);
+  border-radius: 6px;
+  overflow-x: auto;
+  transition: border-color 0.2s ease;
+}
+
+.audit-cell--current {
+  border-color: var(--lh-primary-color, #3d6b50);
+  box-shadow: 0 0 0 2px var(--lh-primary-color-bg, transparent);
+}
+
+.audit-cell__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lh-text-color-secondary, #909399);
+}
+
+.audit-form {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--lh-border-color-light, #e5e0d8);
+  border-radius: 6px;
 }
 </style>

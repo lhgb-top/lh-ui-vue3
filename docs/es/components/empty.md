@@ -63,7 +63,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="Aún no hay pedidos" />
+  <LhEmpty image="/logo.png" description="Aún no hay pedidos" />
 </template>
 ```
 
@@ -73,7 +73,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="Aún no hay pedidos" />
+  <LhEmpty image="/logo.png" description="Aún no hay pedidos" />
 </template>
 ```
 
@@ -172,5 +172,5 @@ import { withBase } from 'vitepress'
 // La imagen de demostración pasa por withBase: cuando el sitio se despliega en un subpath
 // (p. ej., /lhui/vue3/), la dirección del recurso lleva el prefijo correcto.
 // Demo assets must go through withBase so they resolve under a sub-path deployment.
-const logoSrc = withBase('/logo.svg')
+const logoSrc = withBase('/logo.png')
 </script>

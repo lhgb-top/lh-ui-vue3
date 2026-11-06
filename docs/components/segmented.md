@@ -174,7 +174,7 @@ export interface LhSegmentedProps {
 
 ```ts
 /** 选项值类型 */
-export type LhSegmentedValue = string | number
+export type LhSegmentedValue = string | number;
 ```
 
 </details>
@@ -184,7 +184,7 @@ export type LhSegmentedValue = string | number
 
 ```ts
 /** 输入选项（字符串快捷写法或对象） */
-export type LhSegmentedInput = LhSegmentedValue | LhSegmentedOption
+export type LhSegmentedInput = LhSegmentedValue | LhSegmentedOption;
 ```
 
 </details>
@@ -195,9 +195,9 @@ export type LhSegmentedInput = LhSegmentedValue | LhSegmentedOption
 ```ts
 /** 选项对象形态 */
 export interface LhSegmentedOption {
-  label: string
-  value: LhSegmentedValue
-  disabled?: boolean
+    label: string;
+    value: LhSegmentedValue;
+    disabled?: boolean;
 }
 ```
 

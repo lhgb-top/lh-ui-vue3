@@ -477,6 +477,66 @@ export default {
 </template>
 ```
 
+## 標籤與浮動標籤
+
+透過 `label` 提供控制項標籤，`labelPosition` 控制標籤位置，共五檔（預設 `float`）：
+
+- `float`（預設）：浮動標籤。label 在框內作佔位（與 placeholder 互斥），聚焦或有值時浮到控制項左上缺口並縮小；有值失焦後不回落，空值失焦才回落
+- `top` / `bottom`：標籤靜態擺在控制項上方 / 下方（不浮動、不縮放）
+- `left` / `right`：標籤與控制項同行內聯，位於控制項左 / 右側；`labelWidth` 可為標籤定寬（僅這兩檔生效，數字按 px、字串原樣）
+
+<DemoBlock title="標籤位置">
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelFloat" label="姓名" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelTop" label="姓名" label-position="top" style="width: 100%; max-width: 220px" />
+    <LhInput v-model="demoInputLabelBottom" label="姓名" label-position="bottom" style="width: 100%; max-width: 220px" />
+  </div>
+  <div class="demo-row">
+    <LhInput v-model="demoInputLabelLeft" label="姓名" label-position="left" label-width="64px" style="width: 100%; max-width: 280px" />
+    <LhInput v-model="demoInputLabelRight" label="姓名" label-position="right" style="width: 100%; max-width: 280px" />
+  </div>
+</DemoBlock>
+
+```vue composition
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+</script>
+
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
+```vue options
+<script>
+export default {
+  data() {
+    return { value: '' }
+  },
+}
+</script>
+
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
 ## Input API
 
 ### Props
@@ -505,7 +565,9 @@ export default {
 | tabindex | — | `string \| number` | — |
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
-| label | — | `string` | — |
+| label | 標籤文字（浮動標籤，與 placeholder 互斥） | `string` | — |
+| labelPosition | 標籤位置：float（預設，浮動標籤——聚焦/有值浮到左上缺口縮小，有值失焦不回落）/ top / bottom（靜態上下）/ left / right（同行內聯） | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
+| labelWidth | 標籤定寬，僅 left / right 位置生效（數字按 px，字串原樣） | `string \| number` | — |
 | themeVars | 元件級主題變數，覆寫 ConfigProvider 設定 | `{ [x: string]: string; }` | — |
 | bgPattern | 元件級背景花紋，覆寫 ConfigProvider 設定 | `string` | — |
 | sx | sx 快速版面配置屬性 | `LhSxProps` | — |
@@ -640,6 +702,11 @@ const demoInputSuffix = ref('')
 const demoInputNative = ref('')
 const demoInputFocus = ref('')
 const demoInputAutosize = ref('')
+const demoInputLabelFloat = ref('')
+const demoInputLabelTop = ref('')
+const demoInputLabelBottom = ref('')
+const demoInputLabelLeft = ref('')
+const demoInputLabelRight = ref('')
 </script>
 
 <style scoped>

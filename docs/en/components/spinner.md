@@ -123,7 +123,7 @@ export interface LhSpinnerProps {
 <summary><code>LhSpinnerSize</code> <sub>(from @lh-ui/share/core/spinner)</sub></summary>
 
 ```ts
-export type LhSpinnerSize = (typeof LH_SPINNER_SIZE_CONST)[keyof typeof LH_SPINNER_SIZE_CONST]
+export type LhSpinnerSize = (typeof LH_SPINNER_SIZE_CONST)[keyof typeof LH_SPINNER_SIZE_CONST];
 ```
 
 </details>
@@ -136,9 +136,13 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_SPINNER_SIZE_CONST</code> <sub>(from @lh-ui/share/core/spinner)</sub></summary>
 
 ```ts
-export const LH_SPINNER_SIZE_CONST = {
-  ...LH_SIZE_CONST,
-} as const
+export declare const LH_SPINNER_SIZE_CONST: {
+    readonly small: "small";
+    readonly medium: "medium";
+    readonly large: "large";
+    readonly mini: "mini";
+    readonly old: "x-large";
+};
 ```
 
 </details>
@@ -147,13 +151,7 @@ export const LH_SPINNER_SIZE_CONST = {
 <summary><code>LH_SPINNER_SIZE_PX</code> <sub>(from @lh-ui/share/core/spinner)</sub></summary>
 
 ```ts
-export const LH_SPINNER_SIZE_PX: Record<LhSpinnerSize, number> = {
-  small: 16,
-  medium: 24,
-  large: 32,
-  mini: 12,
-  'x-large': 40,
-}
+export declare const LH_SPINNER_SIZE_PX: Record<LhSpinnerSize, number>;
 ```
 
 </details>

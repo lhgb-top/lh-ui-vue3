@@ -424,7 +424,7 @@ export interface LhMenuItemGroupProps {
 
 ```ts
 /** 菜单布局模式 */
-export type LhMenuMode = 'horizontal' | 'vertical'
+export type LhMenuMode = 'horizontal' | 'vertical';
 ```
 
 </details>

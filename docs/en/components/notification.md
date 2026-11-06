@@ -368,8 +368,7 @@ export interface LhNotificationProps {
 <summary><code>LhNotificationType</code> <sub>(from @lh-ui/share/core/notification)</sub></summary>
 
 ```ts
-export type LhNotificationType =
-  (typeof LH_TYPES_CONST)[keyof typeof LH_TYPES_CONST]
+export type LhNotificationType = (typeof LH_TYPES_CONST)[keyof typeof LH_TYPES_CONST];
 ```
 
 </details>
@@ -379,16 +378,16 @@ export type LhNotificationType =
 
 ```ts
 export interface LhNotificationRecord {
-  id: number
-  type: LhNotificationType
-  title: string
-  content: string
-  duration: number
-  position: LhNotificationPosition
-  showClose: boolean
-  sx?: LhSxProps
-  onClick?: () => void
-  onClose?: () => void
+    id: number;
+    type: LhNotificationType;
+    title: string;
+    content: string;
+    duration: number;
+    position: LhNotificationPosition;
+    showClose: boolean;
+    sx?: LhSxProps;
+    onClick?: () => void;
+    onClose?: () => void;
 }
 ```
 
@@ -398,11 +397,7 @@ export interface LhNotificationRecord {
 <summary><code>LhNotificationPosition</code> <sub>(from @lh-ui/share/core/notification)</sub></summary>
 
 ```ts
-export type LhNotificationPosition =
-  | 'top-right'
-  | 'top-left'
-  | 'bottom-right'
-  | 'bottom-left'
+export type LhNotificationPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
 ```
 
 </details>
@@ -415,12 +410,12 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_NOTIFICATION_POSITION_CONST</code> <sub>(from @lh-ui/share/core/notification)</sub></summary>
 
 ```ts
-export const LH_NOTIFICATION_POSITION_CONST = {
-  'top-right': 'top-right',
-  'top-left': 'top-left',
-  'bottom-right': 'bottom-right',
-  'bottom-left': 'bottom-left',
-} as const
+export declare const LH_NOTIFICATION_POSITION_CONST: {
+    readonly 'top-right': "top-right";
+    readonly 'top-left': "top-left";
+    readonly 'bottom-right': "bottom-right";
+    readonly 'bottom-left': "bottom-left";
+};
 ```
 
 </details>
@@ -429,7 +424,7 @@ export const LH_NOTIFICATION_POSITION_CONST = {
 <summary><code>LH_NOTIFICATION_DURATION_DEFAULT</code> <sub>(from @lh-ui/share/core/notification)</sub></summary>
 
 ```ts
-export const LH_NOTIFICATION_DURATION_DEFAULT = 4500
+export declare const LH_NOTIFICATION_DURATION_DEFAULT = 4500;
 ```
 
 </details>
@@ -438,7 +433,7 @@ export const LH_NOTIFICATION_DURATION_DEFAULT = 4500
 <summary><code>LH_NOTIFICATION_GAP_DEFAULT</code> <sub>(from @lh-ui/share/core/notification)</sub></summary>
 
 ```ts
-export const LH_NOTIFICATION_GAP_DEFAULT = 16
+export declare const LH_NOTIFICATION_GAP_DEFAULT = 16;
 ```
 
 </details>

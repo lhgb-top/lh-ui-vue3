@@ -1,5 +1,87 @@
 # @lh-ui/vue3
 
+## 1.2.0
+
+### Minor Changes
+
+- # Input 新增 labelPosition / labelWidth，Form labelPosition 支持 bottom
+  - Input 新增 `labelPosition`（默认 `'float'`）：`float` 浮动标签（聚焦或有值时浮到控件左上缺口缩小，有值失焦不回落）、`top` / `bottom` 静态上下、`left` / `right` 与控件同行内联（label 在控件左 / 右侧）
+  - Input 新增 `labelWidth`（`string | number`），仅为 `left` / `right` 位置的标签定宽（数字按 px，字符串原样）
+  - Form 的 `labelPosition` 扩为 `'left' | 'right' | 'top' | 'bottom'`：`left` / `right` 沿 Element Plus 口径为控件左侧标签的文字对齐方向而非标签位置，新增 `bottom` 表示标签在控件下方
+  - 文档（input / form）补五档标签位置说明与示例，九语言同步
+
+- # 新增 Wave G 七组件
+
+  新增七个组件：**Text**（八级排版 h1~h6/p/caption + 语义色 + mark/code/ellipsis/copyable 修饰）、**Link**（类型 / 下划线三态 / 禁用）、**Result**（结果页：状态图标 / 标题 / 描述 / 操作区）、**InputTag**（标签输入：回车确认 / 删除 / 限制）、**Autocomplete**（自动补全：包含匹配 / 大小写开关 / 自定义 matcher / 完整 aria）、**Mentions**（@提及：光标上下文解析 / CJK 不误判 / 反解文本）、**ColorPicker**（饱和度板 / 色相与透明度滑杆 / hex-rgb 双格式 / 预设色板）。
+
+  - 本仓提供 Vue 层（模板、props/emits、`useLh*` 组合式、文档页 × 九语言、组件 spec）；core 纯逻辑与组件 scss 在 `@lh-ui/share`（详见 share 仓 changeset），随 `@lh-ui/share@0.5.0` 发布
+  - 注册进 `lhComponents` 与 `src/index.ts` 的导出 / 样式引入；`tests/unit/components-registry.spec.ts` 的期望名册同步更新
+
+### Patch Changes
+
+- 362c302: # 对齐家族发包脚本命名
+
+  - 新增 `scripts/push-release.mjs`：本地六步发版链补上「推 master + tag 到 GitHub」这一环（原仅依赖 CI 自动通道）
+  - `package.json` 补 `release`（= changeset publish）与 `release:push`（= 推 tag 脚本），对齐 docs/发包流程.md §一.4 的全家族统一脚本命名
+
+- b80ee4b: 文档站页脚接入家族统一备案/版权方案（机制见家族 docs/备案资源同步方案.md）：
+
+  - 页脚新增备案行（中文界面展示「版权 | 宁ICP备2024006574号 | [公安图标]苏公网安备32040002010537」，非中文仅版权），数据由工作区根 `scripts/sync-beian.mjs` 从 `lh-feng-mo-workspace` 真源同步到 `docs/.beian/beian.json`，结束年份动态取当前年。
+  - 站点差异化入口 `docs/.beian/beian.local.json`（深合并，未覆盖项继续随真源）。版权主体统一为「风默文学」（原写死 `Copyright © 2026 lhgb.top`）。
+
+- b80ee4b: 文档站搜索结果图标（favicon）与社交分享图补齐（家族统一整改，机制见家族 docs/SEO提交与曝光指南.md「搜索结果图标」一节）：
+
+  - 品牌图标统一为家族 logo（靛蓝印章 + lh 字标，源 lh-ui-plus/docs/public/logo.svg），栅格化产物（favicon.ico 16/32/48、apple-touch-icon 180、og.png 512）分发到本站静态目录。
+  - head 补齐 icon 声明：SVG 主链接 + ICO fallback（供 Bing/Google 等搜索引擎与老浏览器）+ apple-touch-icon；社交卡片补 og:image / twitter:image。
+
+- b80ee4b: 文档站语言切换体验改进：
+
+  - 切换语言由整页 `<a>` 跳转（push）改为拦截后 `location.replace()`：语言切换被视为「同一页换语言」而非新页面，浏览器回退不再逐语言回退堆积历史条目，back 直达切换前页面。拦截器限定在导航栏语言切换菜单 `.VPNavBarTranslations` / `.VPNavScreenTranslations` 内的同源链接，修饰键（ctrl/meta/shift/alt）与 `target="_blank"` 不拦截，保留原行为。
+  - `buildLocales()` 加内容门禁：目标语言内容目录 `docs/<locale>/` 尚不存在时跳过该语言（切换器不展示空内容语言，避免点到无翻译的语言），目录出现后守卫自动失效，无需手工撤销。
+
+- b80ee4b: 文档站 SEO 增强（家族统一整改，机制见家族 docs/SEO提交与曝光指南.md）：
+
+  - 首页 `<title>` 描述化为「lh-ui-plus · 企业级 Vue 3 国风组件库」（SEO 用），导航栏品牌标走 `themeConfig.siteTitle` 短名，视觉不变；og:title / twitter:title 对齐同一文案表。
+  - 仓内 `docs/public/robots.txt` 与批量构建生成版统一格式（文头注明生成来源）。
+
+- 362c302: `exports` 新增 `./es/*` 子路径（types/import/require 三条件），开放按组件目录的按需引入：
+
+  ```ts
+  import LhButton from '@lh-ui/vue3/es/button'
+  import '@lh-ui/vue3/style-css/button'
+  ```
+
+  此前按需引入只能「从包根具名导入组件 + 单独引样式」，但 `es/index.js` 是**单文件内联 barrel**（58 个组件全部打包在同一文件里，无 `export ... from './xxx'` 重导出），消费侧 bundler 无法对根路径具名导入做 tree-shaking —— 文档宣传的 Tree-shaking 实际不成立，全量注册的站点被迫打包全部组件（风默文学站 JS/JS 全量 CSS 约 1.5MB）。
+
+  补 `./es/*` 后，`import X from '@lh-ui/vue3/es/<组件>'` 走每个组件自包含的 `es/<组件>/index.js`（12–16KB，仅依赖 vue 与 `@lh-ui/share`，无跨组件 import，自带 `.install()` 与 `index.d.ts`），真正实现按需打包。已验证：@fengmo/literature 改造后静态资源总量 4.4MB → 3.1MB（CSS 1519KB → 302KB，其中 lh-ui 全量 CSS 834KB → 16 个用到的组件 225KB）。
+
+- 修复表单与若干控件在特定用法下的行为缺陷：
+
+  - **LhCollapse 受控模式 UI 不回显**：`activeKeys` 只在初始化时读取 `modelValue` 且无 watch，父级受控更新后面板展开态不跟随。补内部态 + watch 回写（与 autocomplete 等既有模式对齐），并补「受控外部变更回显 / 受控回写闭环」回归用例。
+  - **LhForm 重置不清错误**：`resetFields / resetField` 只还原值，错误文案与控件的 `aria-invalid` 残留。表单上下文改为注册 `{ validate, clearError }` 处理器，重置后同步清除错误态；补相应回归用例。
+  - **LhTimePicker 非法绑定值导致渲染崩溃**：收到 truthy 非 Date（如误绑空数组）时 `extractTime` 直接调 `getHours`，SSR 构建下整页失败。新增 `hasValidValue` 判定（Date 且可解析），非法值降级为占位态渲染；附 SSR 场景回归用例。
+
+- b80ee4b: - 修复文档站 locale 内容门禁路径错误：`buildLocales()` 的检查 `resolve(__dirname, l.key)` 漏了「..」，永远解析到不存在的 `docs/.vitepress/<key>`，导致除 root 外所有 locale 被静默过滤——locale 页丢失 nav/sidebar/lang/lastUpdated 等 themeConfig，`<html lang>` 回退中文。修正为 `resolve(__dirname, '..', l.key)`。
+  - 文档站构建烤入 8GB Node 堆：`pnpm docs:build` 默认 4GB 堆构建 684 页（58 组件 × 9 语言活渲染）会 OOM（`Ineffective mark-compacts near heap limit`），改用 `node --max-old-space-size=8192 ./node_modules/vitepress/bin/vitepress.js build docs` 直接调 bin，任何调用方（含根级 `scripts/build-docs-all.mjs` 批量构建）都无需手动传 NODE_OPTIONS。
+- # Input 清理死代码 inputStyle computed
+
+  `useLhInput` 里的 `inputStyle` computed（调 core `getInputStyle` 产出尺寸字面量）此前**从未被模板引用**——尺寸实际由 `.lh-input--<size>` 类的 `--lh-control-height-*` / `--lh-font-size-*` 令牌承载。删除该死代码与对应 import（零行为变化，顺手消除"JS 内联覆盖 CSS 类"的潜在双源风险）。
+
+- b80ee4b: 修复文档站 es / fr / ru 首页 frontmatter：多处 `details` 明文标量含「冒号+空格」（如 `Tree-shaking: importa`、`Chine : l'indigo`、`ConfigProvider: несколько`），gray-matter 解析失败会导致 vitepress 构建中断。给这些值加上双引号（与其它语言首页的既有写法一致）。
+- # 修复包元数据仓库指向并升级 @lh-ui/share
+
+  `package.json` 的 `repository` / `bugs` 此前指向不存在的 `github.com/lhgb-top/lh-ui-plus`（npm 页面点进去 404），修正为真实公开仓 `lhgb-top/lh-ui-vue3`；README 头部补 npm 版本 / 月下载 / license 三枚徽章。运行时依赖 `@lh-ui/share` 由 `^0.4.0` 升至 `^0.5.0`——新版本补齐 Wave G 七组件（Text / Link / Result / InputTag / Autocomplete / Mentions / ColorPicker）的 `styles/<name>` 产物，文档站主题同步补上这 7 条样式引入。
+
+- # TimePicker panelId 多实例撞名修复
+
+  LhTimePicker 每个实例独立执行时 uid 恒为 1，多实例 `panelId` 全部撞名——`aria-controls` 与 `closest('.lh-time-picker-panel-…')` 产生歧义。`panelId` 改用实例级 uid 补段（前缀不重复），多实例面板 id 唯一。
+
+- # 弹层族修复批次
+
+  弹层组件（Dialog / Drawer / Loading service 等）的滚动锁定改用 `@lh-ui/share` 新模块 `lockScrollTarget` / `unlockScrollTarget`（本仓由此依赖 share ^0.5.0）：统一收口锁定目标与计数清理，修复多弹层叠加时滚动锁定残留 / 误解锁的问题。
+
+- b80ee4b: 优化文档站的移动端阅读布局及长表格、代码块的横向溢出处理。
+
 ## 1.1.0
 
 ### Minor Changes

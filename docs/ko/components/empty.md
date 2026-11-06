@@ -63,7 +63,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="주문이 없습니다" />
+  <LhEmpty image="/logo.png" description="주문이 없습니다" />
 </template>
 ```
 
@@ -73,7 +73,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="주문이 없습니다" />
+  <LhEmpty image="/logo.png" description="주문이 없습니다" />
 </template>
 ```
 
@@ -172,5 +172,5 @@ import { withBase } from 'vitepress'
 // 데모 이미지는 withBase를 거칩니다: 사이트가 하위 경로(예: /lhui/vue3/)에 배포될 때만
 // 리소스 주소에 올바른 접두어가 붙습니다.
 // Demo assets must go through withBase so they resolve under a sub-path deployment.
-const logoSrc = withBase('/logo.svg')
+const logoSrc = withBase('/logo.png')
 </script>

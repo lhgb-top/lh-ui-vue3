@@ -53,8 +53,8 @@
       >
         <button
           v-for="(option, index) in props.options"
-          :key="option.value"
           :id="`${listboxId}-option-${index}`"
+          :key="option.value"
           class="lh-select__option"
           :class="{
             'lh-select__option--selected': isSelected(option),
@@ -79,7 +79,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, inject, onMounted, onUnmounted, ref, type StyleValue } from 'vue'
+import { computed, inject, onMounted, onUnmounted, ref, watch, type StyleValue } from 'vue'
 import { isEscapeKey, LH_KEYS, sxToStyle } from '@lh-ui/share/core/shared'
 import { findSelectOption, getNextEnabledIndex } from '@lh-ui/share/core/select'
 import { generateId } from '@lh-ui/share/utils'
@@ -123,7 +123,16 @@ const dropdownRef = ref<HTMLElement | null>(null)
 const formItem = inject(LH_FORM_ITEM_CONTEXT_KEY, null)
 const isOpen = ref(false)
 const highlightedIndex = ref(-1)
-const selectedOption = computed(() => findSelectOption(props.options, props.modelValue))
+// 内部值 + watch 回写（同 autocomplete/mentions 模式）：非受控用法（父级不回写
+// update:modelValue）时选中项 UI 仍跟随，而不是被重渲染刷回空态
+const innerValue = ref(props.modelValue)
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (value !== innerValue.value) innerValue.value = value
+  },
+)
+const selectedOption = computed(() => findSelectOption(props.options, innerValue.value))
 // 弹层走全局递增 z-index 体系；listbox id 供 aria-activedescendant 关联键盘高亮项
 const { zIndex } = useLhZIndex()
 const listboxId = generateId('lh-select-listbox')
@@ -161,7 +170,7 @@ function updatePosition() {
 }
 
 function isSelected(option: LhSelectOption) {
-  return Object.is(option.value, props.modelValue)
+  return Object.is(option.value, innerValue.value)
 }
 
 function open() {
@@ -182,12 +191,14 @@ function toggle() {
 
 function selectOption(option: LhSelectOption) {
   if (option.disabled) return
+  innerValue.value = option.value
   emit('update:modelValue', option.value)
   emit('change', option.value, option)
   close()
 }
 
 function clear() {
+  innerValue.value = undefined
   emit('update:modelValue', undefined)
   emit('change', undefined, undefined)
   emit('clear')

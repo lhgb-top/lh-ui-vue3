@@ -352,7 +352,7 @@ export interface LhColProps {
 <summary><code>LhColSize</code> <sub>(from @lh-ui/share/core/grid)</sub></summary>
 
 ```ts
-export type LhColSize = number | LhGridSpan
+export type LhColSize = number | LhGridSpan;
 ```
 
 </details>
@@ -362,10 +362,10 @@ export type LhColSize = number | LhGridSpan
 
 ```ts
 export interface LhGridSpan {
-  span?: number
-  offset?: number
-  push?: number
-  pull?: number
+    span?: number;
+    offset?: number;
+    push?: number;
+    pull?: number;
 }
 ```
 
@@ -375,7 +375,7 @@ export interface LhGridSpan {
 <summary><code>LhBreakpointSizes</code> <sub>(from @lh-ui/share/core/grid)</sub></summary>
 
 ```ts
-export type LhBreakpointSizes = Partial<Record<LhGridBreakpoint, LhColSize>>
+export type LhBreakpointSizes = Partial<Record<LhGridBreakpoint, LhColSize>>;
 ```
 
 </details>
@@ -384,7 +384,7 @@ export type LhBreakpointSizes = Partial<Record<LhGridBreakpoint, LhColSize>>
 <summary><code>LhGridBreakpoint</code> <sub>(from @lh-ui/share/core/grid)</sub></summary>
 
 ```ts
-export type LhGridBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type LhGridBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 ```
 
 </details>
@@ -397,7 +397,7 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_GRID_COLUMNS</code> <sub>(from @lh-ui/share/core/grid)</sub></summary>
 
 ```ts
-export const LH_GRID_COLUMNS = 24
+export declare const LH_GRID_COLUMNS = 24;
 ```
 
 </details>
@@ -406,13 +406,7 @@ export const LH_GRID_COLUMNS = 24
 <summary><code>LH_GRID_BREAKPOINTS</code> <sub>(from @lh-ui/share/core/grid)</sub></summary>
 
 ```ts
-export const LH_GRID_BREAKPOINTS: Record<LhGridBreakpoint, number> = {
-  xs: 0,
-  sm: 640,
-  md: 768,
-  lg: 1024,
-  xl: 1280,
-}
+export declare const LH_GRID_BREAKPOINTS: Record<LhGridBreakpoint, number>;
 ```
 
 </details>
@@ -421,7 +415,7 @@ export const LH_GRID_BREAKPOINTS: Record<LhGridBreakpoint, number> = {
 <summary><code>LH_GRID_BREAKPOINT_ORDER</code> <sub>(from @lh-ui/share/core/grid)</sub></summary>
 
 ```ts
-export const LH_GRID_BREAKPOINT_ORDER: LhGridBreakpoint[] = ['xl', 'lg', 'md', 'sm', 'xs']
+export declare const LH_GRID_BREAKPOINT_ORDER: LhGridBreakpoint[];
 ```
 
 </details>

@@ -195,7 +195,7 @@ export interface LhDividerProps {
 
 ```ts
 /** 带文案时的对齐位置 */
-export type LhDividerLabelPosition = 'left' | 'center' | 'right'
+export type LhDividerLabelPosition = 'left' | 'center' | 'right';
 ```
 
 </details>
@@ -205,7 +205,7 @@ export type LhDividerLabelPosition = 'left' | 'center' | 'right'
 
 ```ts
 /** 分割线方向 */
-export type LhDividerDirection = 'horizontal' | 'vertical'
+export type LhDividerDirection = 'horizontal' | 'vertical';
 ```
 
 </details>

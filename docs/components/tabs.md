@@ -337,7 +337,7 @@ export interface LhTabPaneProps {
 /**
  * 标签页外观
  */
-export type LhTabsType = 'line' | 'card'
+export type LhTabsType = 'line' | 'card';
 ```
 
 </details>
@@ -349,7 +349,7 @@ export type LhTabsType = 'line' | 'card'
 /**
  * 标签页位置
  */
-export type LhTabsPosition = 'top' | 'bottom'
+export type LhTabsPosition = 'top' | 'bottom';
 ```
 
 </details>

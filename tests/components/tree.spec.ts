@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { ref } from 'vue'
 import LhTree from '~/components/tree'
 import type { LhTreeNode } from '@lh-ui/share/core/tree'
 
@@ -132,5 +133,69 @@ describe('LhTree Component', () => {
     expect(wrapper.findAll('.lh-tree-node__checkbox--indeterminate').length).toBe(0)
     expect(wrapper.findAll('.lh-tree-node__checkbox--checked').length).toBe(1)
     wrapper.unmount()
+  })
+})
+
+describe('LhTree 插槽与受控展开', () => {
+  it('node 插槽自定义节点渲染（含 level/expanded/selected 作用域参数）', async () => {
+    const wrapper = mount(LhTree, {
+      props: { data },
+      slots: {
+        node: `<template #node="{ node, level, expanded }"><span class="custom-node">L{{ level }} {{ node.label }}{{ expanded ? '（开）' : '（关）' }}</span></template>`,
+      },
+    })
+    // 顶层节点 level=0（aria-level 为 level+1）
+    expect(wrapper.find('.custom-node').text()).toContain('L0 甲')
+    expect(wrapper.find('.custom-node').text()).toContain('（关）')
+    await wrapper.findAll('.lh-tree-node__arrow')[0].trigger('click')
+    expect(wrapper.find('.custom-node').text()).toContain('（开）')
+  })
+
+  it('empty 插槽自定义空态', () => {
+    const wrapper = mount(LhTree, {
+      props: { data: [] },
+      slots: { empty: '<span class="custom-empty">没有节点</span>' },
+    })
+    expect(wrapper.find('.custom-empty').text()).toBe('没有节点')
+  })
+
+  it('受控 expandedKeys：外部收起后子节点消失', async () => {
+    const wrapper = mount(LhTree, {
+      props: { data, expandedKeys: ['a'] },
+    })
+    expect(wrapper.findAll('[role="treeitem"]').length).toBe(5)
+    await wrapper.setProps({ expandedKeys: [] })
+    expect(wrapper.findAll('[role="treeitem"]').length).toBe(3)
+  })
+
+  it('受控 expandedKeys：外部展开后子节点出现', async () => {
+    const wrapper = mount(LhTree, { props: { data, expandedKeys: [] } })
+    expect(wrapper.findAll('[role="treeitem"]').length).toBe(3)
+    await wrapper.setProps({ expandedKeys: ['a', 'b'] })
+    expect(wrapper.findAll('[role="treeitem"]').length).toBe(6)
+  })
+
+  it('非受控展开（无 expandedKeys）：内部态跟随点击', async () => {
+    const wrapper = mount(LhTree, { props: { data } })
+    await wrapper.findAll('.lh-tree-node__arrow')[0].trigger('click')
+    expect(wrapper.findAll('[role="treeitem"]').length).toBe(5)
+    await wrapper.findAll('.lh-tree-node__arrow')[0].trigger('click')
+    expect(wrapper.findAll('[role="treeitem"]').length).toBe(3)
+  })
+
+  it('受控回写形态下展开交互闭环', async () => {
+    const expanded = ref<string[]>([])
+    const wrapper = mount(LhTree, {
+      props: { data, expandedKeys: expanded.value },
+      attrs: {
+        'onUpdate:expandedKeys': (keys: string[]) => {
+          expanded.value = keys
+          wrapper.setProps({ expandedKeys: keys })
+        },
+      },
+    })
+    await wrapper.findAll('.lh-tree-node__arrow')[0].trigger('click')
+    expect(expanded.value).toEqual(['a'])
+    expect(wrapper.findAll('[role="treeitem"]').length).toBe(5)
   })
 })

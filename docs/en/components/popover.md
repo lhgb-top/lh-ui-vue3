@@ -501,32 +501,41 @@ export interface LhPopoverProps {
 </details>
 
 <details id="type-LhPopoverPlacement">
-<summary><code>LhPopoverPlacement</code> <sub>(from @lh-ui/share/core/shared/popper)</sub></summary>
+<summary><code>LhPopoverPlacement</code> <sub>(from @lh-ui/share/core/popover (index.d.ts))</sub></summary>
 
 ```ts
-
-export type LhPlacement =
-  | 'top'
-  | 'top-start'
-  | 'top-end'
-  | 'bottom'
-  | 'bottom-start'
-  | 'bottom-end'
-  | 'left'
-  | 'left-start'
-  | 'left-end'
-  | 'right'
-  | 'right-start'
-  | 'right-end'
+export type LhPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end';
 ```
 
 </details>
 
 <details id="type-LhPopoverTrigger">
-<summary><code>LhPopoverTrigger</code> <sub>(from @lh-ui/share/core/popover (logic.ts))</sub></summary>
+<summary><code>LhPopoverTrigger</code> <sub>(from @lh-ui/share/core/popover (logic.d.ts))</sub></summary>
 
 ```ts
-export type LhPopoverTrigger = 'click' | 'hover' | 'focus' | 'manual'
+export type LhPopoverTrigger = 'click' | 'hover' | 'focus' | 'manual';
+```
+
+</details>
+
+### Constants
+
+Public constants used by this component (linked from the Type / Default columns in the Props table above):
+
+<details id="const-LH_POPOVER_TRIGGERS">
+<summary><code>LH_POPOVER_TRIGGERS</code> <sub>(from @lh-ui/share/core/popover)</sub></summary>
+
+```ts
+export declare const LH_POPOVER_TRIGGERS: readonly LhPopoverTrigger[];
+```
+
+</details>
+
+<details id="const-LH_POPOVER_PLACEMENT_DEFAULT">
+<summary><code>LH_POPOVER_PLACEMENT_DEFAULT</code> <sub>(from @lh-ui/share/core/popover)</sub></summary>
+
+```ts
+export declare const LH_POPOVER_PLACEMENT_DEFAULT: LhPlacement;
 ```
 
 </details>

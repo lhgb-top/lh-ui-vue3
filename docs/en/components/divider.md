@@ -201,7 +201,7 @@ export interface LhDividerProps {
 <summary><code>LhDividerLabelPosition</code> <sub>(from @lh-ui/share/core/divider)</sub></summary>
 
 ```ts
-export type LhDividerLabelPosition = 'left' | 'center' | 'right'
+export type LhDividerLabelPosition = 'left' | 'center' | 'right';
 ```
 
 </details>
@@ -210,7 +210,7 @@ export type LhDividerLabelPosition = 'left' | 'center' | 'right'
 <summary><code>LhDividerDirection</code> <sub>(from @lh-ui/share/core/divider)</sub></summary>
 
 ```ts
-export type LhDividerDirection = 'horizontal' | 'vertical'
+export type LhDividerDirection = 'horizontal' | 'vertical';
 ```
 
 </details>

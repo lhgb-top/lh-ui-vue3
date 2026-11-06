@@ -314,7 +314,7 @@ export interface LhTabPaneProps {
 <summary><code>LhTabsType</code> <sub>(from @lh-ui/share/core/tabs)</sub></summary>
 
 ```ts
-export type LhTabsType = 'line' | 'card'
+export type LhTabsType = 'line' | 'card';
 ```
 
 </details>
@@ -323,7 +323,7 @@ export type LhTabsType = 'line' | 'card'
 <summary><code>LhTabsPosition</code> <sub>(from @lh-ui/share/core/tabs)</sub></summary>
 
 ```ts
-export type LhTabsPosition = 'top' | 'bottom'
+export type LhTabsPosition = 'top' | 'bottom';
 ```
 
 </details>

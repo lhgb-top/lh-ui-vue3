@@ -67,6 +67,13 @@ import LhMenu, {
   LhMenuItemGroup,
   LhSubMenu,
 } from './menu'
+import LhText from './text'
+import LhLink from './link'
+import LhResult from './result'
+import LhInputTag from './input-tag'
+import LhAutocomplete from './autocomplete'
+import LhMentions from './mentions'
+import LhColorPicker from './color-picker'
 
 export const lhComponents: (Component & { name?: string })[] = [
   LhButton,
@@ -145,6 +152,13 @@ export const lhComponents: (Component & { name?: string })[] = [
   LhUpload,
   LhAnchor,
   LhVirtualList,
+  LhText,
+  LhLink,
+  LhResult,
+  LhInputTag,
+  LhAutocomplete,
+  LhMentions,
+  LhColorPicker,
 ]
 
 export {
@@ -225,4 +239,11 @@ export {
   LhUpload,
   LhAnchor,
   LhVirtualList,
+  LhText,
+  LhLink,
+  LhResult,
+  LhInputTag,
+  LhAutocomplete,
+  LhMentions,
+  LhColorPicker,
 }

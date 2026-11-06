@@ -27,6 +27,7 @@ import {
   LhRow, LhCol,
   LhTree, LhTreeSelect, LhTransfer, LhUpload,
   LhAnchor, LhVirtualList,
+  LhText, LhLink, LhResult, LhInputTag, LhAutocomplete, LhMentions, LhColorPicker,
 } from '~/components'
 import '@lh-ui/share/styles/button'
 import '@lh-ui/share/styles/input'
@@ -86,6 +87,13 @@ import '@lh-ui/share/styles/transfer'
 import '@lh-ui/share/styles/upload'
 import '@lh-ui/share/styles/anchor'
 import '@lh-ui/share/styles/virtual-list'
+import '@lh-ui/share/styles/text'
+import '@lh-ui/share/styles/link'
+import '@lh-ui/share/styles/result'
+import '@lh-ui/share/styles/input-tag'
+import '@lh-ui/share/styles/autocomplete'
+import '@lh-ui/share/styles/mentions'
+import '@lh-ui/share/styles/color-picker'
 import '@lh-ui/share/styles/theme/common/var.scss'
 import '@lh-ui/share/styles/theme/common/var-dark.scss'
 import './style.css'
@@ -239,6 +247,13 @@ const customTheme: Theme = {
     app.component('LhUpload', LhUpload)
     app.component('LhAnchor', LhAnchor)
     app.component('LhVirtualList', LhVirtualList)
+    app.component('LhText', LhText)
+    app.component('LhLink', LhLink)
+    app.component('LhResult', LhResult)
+    app.component('LhInputTag', LhInputTag)
+    app.component('LhAutocomplete', LhAutocomplete)
+    app.component('LhMentions', LhMentions)
+    app.component('LhColorPicker', LhColorPicker)
   },
 }
 

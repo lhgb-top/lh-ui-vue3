@@ -338,7 +338,7 @@ The TypeScript type structures exported by this component (auto-extracted from `
 <summary><code>LhFormLabelPosition</code></summary>
 
 ```ts
-export type LhFormLabelPosition = 'left' | 'right' | 'top'
+export type LhFormLabelPosition = 'left' | 'right' | 'top' | 'bottom'
 ```
 
 </details>
@@ -353,7 +353,6 @@ export interface LhFormProps {
   labelPosition?: LhFormLabelPosition
   labelWidth?: string | number
   inline?: boolean
-
   sx?: LhSxProps
 }
 ```
@@ -379,9 +378,15 @@ export interface LhFormItemProps {
 
 ```ts
 export interface LhFormRule {
-  required?: boolean
-  message?: string
-  validator?: (value: unknown, model: Record<string, unknown>) => string | undefined
+    required?: boolean;
+    message?: string;
+    trigger?: string;
+    type?: 'string' | 'number' | 'boolean' | 'array' | 'email' | 'url';
+    pattern?: string | RegExp;
+    min?: number;
+    max?: number;
+    len?: number;
+    validator?: (value: unknown, model: Record<string, unknown>) => string | undefined | Promise<string | undefined>;
 }
 ```
 
@@ -443,7 +448,7 @@ const fpModel = reactive({ name: '', city: '' })
 
 ## Label position and inline layout
 
-`label-position` switches label alignment (`left` / `right` / `top`); `inline` lays form items out horizontally; `required` on a FormItem shows the required marker.
+`label-position` switches the label position (`left` / `right` / `top` / `bottom`; `left` / `right` follow the Element Plus convention — they set the text alignment of the label on the left of the control, not its position, while `top` / `bottom` place it above / below the control); `inline` lays form items out horizontally; `required` on a FormItem shows the required marker.
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -505,7 +510,7 @@ export default {
 |------|------|------|--------|
 | model | Form data object | `{ [x: string]: unknown; }` | — |
 | rules | Validation rules | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | Label position | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | Label position (left / right follow the Element Plus convention: text alignment of the label on the left of the control, not its position; top / bottom place it above / below the control) | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | Label width | `string \| number` | — |
 | inline | Inline layout | `boolean` | `false` |
 | sx | Quick layout props | `LhSxProps` | — |

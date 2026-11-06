@@ -563,3 +563,49 @@ describe('LhDatePicker keyboard / ARIA', () => {
     restoreLocale()
   })
 })
+
+describe('LhDatePicker 外部 modelValue 变更联动', () => {
+  const mountOptions = {
+    global: {
+      stubs: {
+        Teleport: { template: '<div><slot/></div>' },
+        'lh-icon': true,
+      },
+    },
+  }
+
+  it('面板开启时外部改 modelValue，面板视图跟随到新月份', async () => {
+    const wrapper = mount(LhDatePicker, {
+      ...mountOptions,
+      props: { modelValue: new Date(2026, 0, 15) },
+    })
+    await wrapper.find('.lh-date-picker__input').trigger('click')
+    expect(wrapper.find('.lh-date-picker-panel__title-text').text()).toContain('2026年 1月')
+    await wrapper.setProps({ modelValue: new Date(2027, 7, 20) })
+    expect(wrapper.find('.lh-date-picker-panel__title-text').text()).toContain('2027年 8月')
+    wrapper.unmount()
+  })
+
+  it('面板开启时外部清空 modelValue，面板视图保持当前月份不崩', async () => {
+    const wrapper = mount(LhDatePicker, {
+      ...mountOptions,
+      props: { modelValue: new Date(2026, 0, 15) },
+    })
+    await wrapper.find('.lh-date-picker__input').trigger('click')
+    await wrapper.setProps({ modelValue: null })
+    expect(wrapper.find('.lh-date-picker-panel__title-text').text()).toContain('2026年 1月')
+    expect(wrapper.find('.lh-date-picker-panel').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('关闭态外部改 modelValue，重开面板直接落在新月份', async () => {
+    const wrapper = mount(LhDatePicker, {
+      ...mountOptions,
+      props: { modelValue: new Date(2026, 0, 15) },
+    })
+    await wrapper.setProps({ modelValue: new Date(2025, 5, 5) })
+    await wrapper.find('.lh-date-picker__input').trigger('click')
+    expect(wrapper.find('.lh-date-picker-panel__title-text').text()).toContain('2025年 6月')
+    wrapper.unmount()
+  })
+})

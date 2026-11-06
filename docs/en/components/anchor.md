@@ -158,9 +158,9 @@ export interface LhAnchorProps {
 
 ```ts
 export interface LhFlatAnchorItem {
-  id: string
-  title: string
-  level: number
+    id: string;
+    title: string;
+    level: number;
 }
 ```
 
@@ -171,9 +171,9 @@ export interface LhFlatAnchorItem {
 
 ```ts
 export interface LhAnchorItem {
-  id: string
-  title: string
-  children?: LhAnchorItem[]
+    id: string;
+    title: string;
+    children?: LhAnchorItem[];
 }
 ```
 

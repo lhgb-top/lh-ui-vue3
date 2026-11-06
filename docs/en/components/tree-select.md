@@ -203,11 +203,11 @@ export interface LhTreeSelectProps {
 
 ```ts
 export interface LhTreeNode {
-  key: string
-  label: string
-  children?: LhTreeNode[]
-  disabled?: boolean
-  isLeaf?: boolean
+    key: string;
+    label: string;
+    children?: LhTreeNode[];
+    disabled?: boolean;
+    isLeaf?: boolean;
 }
 ```
 

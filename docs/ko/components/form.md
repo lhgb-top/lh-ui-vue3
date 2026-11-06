@@ -263,7 +263,7 @@ export default {
 
 ## 라벨 위치와 인라인 레이아웃
 
-`label-position`으로 라벨 정렬(`left` / `right` / `top`)을 전환하고, `inline`으로 폼 항목을 가로로 배치합니다.
+`label-position`으로 라벨 위치(`left` / `right` / `top` / `bottom`)를 전환하고, `inline`으로 폼 항목을 가로로 배치합니다. 이때 `left` / `right`는 Element Plus 관례를 따라 컨트롤 왼쪽 라벨의 텍스트 정렬 방향을 뜻하며 라벨 위치가 아니고, `top` / `bottom`은 컨트롤 위 / 아래를 뜻합니다.
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | 폼 데이터 객체 | `{ [x: string]: unknown; }` | — |
 | rules | 필드 검증 규칙 | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | 라벨 위치 | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | 라벨 위치 (left / right는 Element Plus 관례에 따라 컨트롤 왼쪽 라벨의 텍스트 정렬 방향이며 위치가 아님; top / bottom은 컨트롤 위 / 아래) | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | 라벨 너비 | `string \| number` | — |
 | inline | 인라인 레이아웃 사용 여부 | `boolean` | `false` |
 | sx | sx 빠른 레이아웃 속성 | `LhSxProps` | — |

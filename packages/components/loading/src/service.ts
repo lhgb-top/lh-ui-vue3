@@ -1,5 +1,6 @@
 import { isLoadingFullscreen, resolveLoadingTarget, ensurePositioned } from '@lh-ui/share/core/loading'
 import { supportsInert } from '@lh-ui/share/core/shared/focus-trap'
+import { lockScrollTarget, unlockScrollTarget } from '@lh-ui/share/core/shared/scroll-lock'
 import { lhlocale } from '~/locale'
 import { useLhZIndex } from '~/composables'
 import { mountLhComponent } from '~/imperative'
@@ -14,7 +15,6 @@ interface ActiveLoading {
   unmount: () => void
   target: HTMLElement
   lock: boolean
-  previousOverflow: string
   restorePosition: () => void
   inertApplied: boolean
 }
@@ -50,9 +50,10 @@ export function showLhLoading(options: LhLoadingOptions = {}): LhLoadingHandle {
     target,
   )
 
-  const previousOverflow = target.style.overflow
+  // 滚动锁走 share 引用计数：全屏遮罩的 target 是 body，与 Dialog / Drawer
+  // 共享同一把锁，多弹层叠加时互不覆盖（此前各自快照 overflow 会互相破坏）
   const lock = !!options.lock
-  if (lock) target.style.overflow = 'hidden'
+  if (lock) lockScrollTarget(target)
 
   let inertApplied = false
   if (!fullscreen && supportsInert()) {
@@ -64,7 +65,6 @@ export function showLhLoading(options: LhLoadingOptions = {}): LhLoadingHandle {
     unmount: instance.unmount,
     target,
     lock,
-    previousOverflow,
     restorePosition,
     inertApplied,
   })
@@ -79,7 +79,7 @@ export function closeLhLoading(id: number): void {
   if (!instance) return
   activeInstances.delete(id)
   instance.unmount()
-  if (instance.lock) instance.target.style.overflow = instance.previousOverflow
+  if (instance.lock) unlockScrollTarget(instance.target)
   instance.restorePosition()
   if (instance.inertApplied) instance.target.removeAttribute('inert')
 }

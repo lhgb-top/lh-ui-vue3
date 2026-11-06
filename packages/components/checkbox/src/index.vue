@@ -36,7 +36,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, inject, ref, watchEffect } from 'vue'
+import { computed, inject, ref, watch, watchEffect } from 'vue'
 import { sxToStyle } from '@lh-ui/share/core/shared'
 import { isCheckboxChecked } from '@lh-ui/share/core/checkbox'
 import type { LhCheckboxProps } from './types'
@@ -70,9 +70,18 @@ const inputRef = ref<HTMLInputElement | null>(null)
 const isInGroup = Boolean(group && props.value !== undefined)
 const effectiveSize = computed(() => group?.size.value || props.size)
 const isDisabled = computed(() => Boolean(props.disabled || group?.disabled.value))
+// 内部值 + watch 回写：非受控用法（父级不回写 update:modelValue）时勾选态仍跟随，
+// 而不是被重渲染刷回旧值（组内用法由 group 的内部 values 管理，无需此处兜底）
+const innerChecked = ref(!!props.modelValue)
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (!!value !== innerChecked.value) innerChecked.value = !!value
+  },
+)
 const isChecked = computed(() => {
   if (isInGroup && group) return isCheckboxChecked(group.values.value, props.value)
-  return Boolean(props.modelValue)
+  return innerChecked.value
 })
 
 watchEffect(() => {
@@ -85,6 +94,7 @@ function handleChange(event: Event) {
     group.toggle(props.value, checked)
     return
   }
+  innerChecked.value = checked
   emit('update:modelValue', checked)
   emit('change', checked)
 }

@@ -263,7 +263,7 @@ export default {
 
 ## موضع التسمية والتخطيط الصَّفِّي
 
-يبدّل `label-position` محاذاة التسمية (`left` / `right` / `top`)؛ ويجعل `inline` عناصر النموذج تُرتَّب أفقيًا.
+يبدّل `label-position` موضع التسمية (`left` / `right` / `top` / `bottom`؛ حيث يتبع `left` / `right` اصطلاح Element Plus: يشيران إلى محاذاة نص التسمية على يسار الحقل لا إلى موضعها، بينما يضعها `top` / `bottom` أعلى / أسفل الحقل)؛ ويجعل `inline` عناصر النموذج تُرتَّب أفقيًا.
 
 <DemoBlock title="label-position / inline">
   <LhForm :model="fpModel" label-position="top" inline>
@@ -323,7 +323,7 @@ export default {
 |------|------|------|--------|
 | model | كائن بيانات النموذج | `{ [x: string]: unknown; }` | — |
 | rules | قواعد التحقق من الحقول | `{ [x: string]: LhFormRule[]; }` | — |
-| labelPosition | موضع التسمية | `"left" \| "right" \| "top"` | `'right'` |
+| labelPosition | موضع التسمية (left / right يتبعان اصطلاح Element Plus: محاذاة نص التسمية على يسار الحقل لا موضعها؛ top / bottom تضعها أعلى / أسفل الحقل) | `"left" \| "right" \| "top" \| "bottom"` | `'right'` |
 | labelWidth | عرض التسمية | `string \| number` | — |
 | inline | ما إذا كان التخطيط صَفِّيًا | `boolean` | `false` |
 | sx | خصائص التخطيط السريع sx | `LhSxProps` | — |

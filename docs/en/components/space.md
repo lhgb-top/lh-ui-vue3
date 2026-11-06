@@ -259,7 +259,7 @@ export interface LhSpaceProps {
 <summary><code>LhSpaceSizeInput</code> <sub>(from @lh-ui/share/core/space)</sub></summary>
 
 ```ts
-export type LhSpaceSizeInput = 'small' | 'medium' | 'large' | number | [number, number]
+export type LhSpaceSizeInput = 'small' | 'medium' | 'large' | number | [number, number];
 ```
 
 </details>
@@ -268,7 +268,7 @@ export type LhSpaceSizeInput = 'small' | 'medium' | 'large' | number | [number, 
 <summary><code>LhSpaceAlignment</code> <sub>(from @lh-ui/share/core/space)</sub></summary>
 
 ```ts
-export type LhSpaceAlignment = 'start' | 'center' | 'end' | 'baseline'
+export type LhSpaceAlignment = 'start' | 'center' | 'end' | 'baseline';
 ```
 
 </details>

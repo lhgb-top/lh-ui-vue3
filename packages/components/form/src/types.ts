@@ -2,7 +2,7 @@ import type { InjectionKey } from 'vue'
 import type { LhFormRule } from '@lh-ui/share/core/form'
 import type { LhSxProps } from '@lh-ui/share/core/shared'
 
-export type LhFormLabelPosition = 'left' | 'right' | 'top'
+export type LhFormLabelPosition = 'left' | 'right' | 'top' | 'bottom'
 
 export interface LhFormProps {
   model: Record<string, unknown>
@@ -21,12 +21,20 @@ export interface LhFormItemProps {
   rules?: LhFormRule[]
 }
 
+/** form-item 向 form 注册的处理器：校验函数 + 重置时清错 */
+export interface LhFormFieldHandlers {
+  /** 触发该字段校验并返回是否通过 */
+  validate: () => Promise<boolean>
+  /** 重置字段时清除错误文案（不重跑校验，避免空值必填报错刷屏） */
+  clearError: () => void
+}
+
 export interface LhFormContext {
   model: Record<string, unknown>
   rules?: Record<string, LhFormRule[]>
   labelPosition: LhFormLabelPosition
   labelWidth: string | number | undefined
-  registerField: (prop: string, validate: () => Promise<boolean>) => () => void
+  registerField: (prop: string, field: LhFormFieldHandlers) => () => void
   validateField: (prop: string) => Promise<boolean>
   resetField: (prop: string) => void
 }

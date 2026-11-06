@@ -63,7 +63,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="暂无订单" />
+  <LhEmpty image="/logo.png" description="暂无订单" />
 </template>
 ```
 
@@ -73,7 +73,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.svg" description="暂无订单" />
+  <LhEmpty image="/logo.png" description="暂无订单" />
 </template>
 ```
 
@@ -171,5 +171,5 @@ import { withBase } from 'vitepress'
 
 // 演示图片走 withBase：站点部署到子路径（如 /lhui/vue3/）时资源地址才带正确前缀。
 // Demo assets must go through withBase so they resolve under a sub-path deployment.
-const logoSrc = withBase('/logo.svg')
+const logoSrc = withBase('/logo.png')
 </script>

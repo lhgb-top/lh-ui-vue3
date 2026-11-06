@@ -517,7 +517,7 @@ export interface LhPopoverProps {
 </details>
 
 <details id="type-LhPopoverPlacement">
-<summary><code>LhPopoverPlacement</code> <sub>（来自 @lh-ui/share/core/shared/popper）</sub></summary>
+<summary><code>LhPopoverPlacement</code> <sub>（来自 @lh-ui/share/core/popover (index.d.ts)）</sub></summary>
 
 ```ts
 /**
@@ -527,31 +527,42 @@ export interface LhPopoverProps {
  * 12 种 placement 摆放、主轴溢出翻转（flip）、交叉轴夹回（shift）。
  * 入参全部是 rect 字面量，不触碰 DOM，可直接单测。
  */
-
 /** 弹出层方位（方向 + 对齐） */
-export type LhPlacement =
-  | 'top'
-  | 'top-start'
-  | 'top-end'
-  | 'bottom'
-  | 'bottom-start'
-  | 'bottom-end'
-  | 'left'
-  | 'left-start'
-  | 'left-end'
-  | 'right'
-  | 'right-start'
-  | 'right-end'
+export type LhPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end';
 ```
 
 </details>
 
 <details id="type-LhPopoverTrigger">
-<summary><code>LhPopoverTrigger</code> <sub>（来自 @lh-ui/share/core/popover (logic.ts)）</sub></summary>
+<summary><code>LhPopoverTrigger</code> <sub>（来自 @lh-ui/share/core/popover (logic.d.ts)）</sub></summary>
 
 ```ts
 /** 触发方式 */
-export type LhPopoverTrigger = 'click' | 'hover' | 'focus' | 'manual'
+export type LhPopoverTrigger = 'click' | 'hover' | 'focus' | 'manual';
+```
+
+</details>
+
+### 常量
+
+本组件用到的公开常量如下（可在 Props 表的「类型 / 默认值」列点击同名条目跳转至此）：
+
+<details id="const-LH_POPOVER_TRIGGERS">
+<summary><code>LH_POPOVER_TRIGGERS</code> <sub>（来自 @lh-ui/share/core/popover）</sub></summary>
+
+```ts
+/** 合法的触发方式，用于 props 校验 */
+export declare const LH_POPOVER_TRIGGERS: readonly LhPopoverTrigger[];
+```
+
+</details>
+
+<details id="const-LH_POPOVER_PLACEMENT_DEFAULT">
+<summary><code>LH_POPOVER_PLACEMENT_DEFAULT</code> <sub>（来自 @lh-ui/share/core/popover）</sub></summary>
+
+```ts
+/** 默认方位 */
+export declare const LH_POPOVER_PLACEMENT_DEFAULT: LhPlacement;
 ```
 
 </details>

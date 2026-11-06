@@ -198,7 +198,7 @@ Public constants used by this component (linked from the Type / Default columns 
 <summary><code>LH_VIRTUAL_ITEM_SIZE</code> <sub>(from @lh-ui/share/core/virtual-list)</sub></summary>
 
 ```ts
-export const LH_VIRTUAL_ITEM_SIZE = 40
+export declare const LH_VIRTUAL_ITEM_SIZE = 40;
 ```
 
 </details>

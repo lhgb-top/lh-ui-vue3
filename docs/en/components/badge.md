@@ -415,16 +415,7 @@ export type LhBadgeOffset = [number, number]
 <summary><code>LhBadgeType</code> <sub>(from @lh-ui/share/core/badge)</sub></summary>
 
 ```ts
-export type LhBadgeType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default'
-```
-
-</details>
-
-<details id="type-LhComponentSize">
-<summary><code>LhComponentSize</code> <sub>(from @lh-ui/share/core/shared)</sub></summary>
-
-```ts
-export type LhComponentSize = (typeof LH_SIZE_CONST)[keyof typeof LH_SIZE_CONST]
+export type LhBadgeType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
 ```
 
 </details>
