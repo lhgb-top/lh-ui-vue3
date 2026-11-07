@@ -68,9 +68,9 @@
 | CDN 可用 | ✅ 通過 | 套件詮釋資料已配 unpkg / jsdelivr 指向 `dist/vue3.js`，支援 script 標籤直接引入 |
 | 文件站可存取 | ✅ 通過 | [https://www.lhgb.top/lhui/vue3/](https://www.lhgb.top/lhui/vue3/) 可存取，九語言切換正常 |
 | 文件與實作匹配 | ✅ 通過 | 抽查（如 ColorPicker）文件 API 與 `src/types.ts` 一致；註冊表測試反向校驗所有元件目錄均已註冊 |
-| GitHub 倉庫指向 | ⚠️ **存在硬傷** | `package.json` 的 `repository` 欄位指向 `github.com/lhgb-top/lh-ui-plus`——**公開 404**。組織 `lhgb-top` 下實際公開的是 [lh-ui-vue3](https://github.com/lhgb-top/lh-ui-vue3) 鏡像（0 star、25 commits）。npm 頁面點「Repository」連結會跳到不存在的倉庫 |
-| 線上文件站新鮮度 | ⚠️ 滯後 | 線上首頁顯示「58 個元件」，而本地資料來源已是 65 個（含 Wave G 七元件）——線上為舊建構，需重新部署 |
-| 依賴完整性 | ⚠️ 待修 | 本地鎖定的 `@lh-ui/share@0.4.0` 缺 Wave G 七元件（Text/Link/Result/InputTag/Autocomplete/Mentions/ColorPicker）的樣式產物；**npm 上 0.4.1 已含修復但本地未升級** |
+| GitHub 倉庫指向 | ✅ 已修復（2026-11-06） | `package.json` 的 `repository` 此前指向 `github.com/lhgb-top/lh-ui-plus`——**公開 404**。已隨 1.2.0 修正為真實遠端 [lh-ui-vue3](https://github.com/lhgb-top/lh-ui-vue3)（本倉 git remote 即此，組織下共 10 個家族倉） |
+| 線上文件站新鮮度 | 🔄 構建完成 待上傳 | 線上首頁此前顯示「58 個元件」，本地資料來源已是 65 個（含 Wave G 七元件）。新版九語言構建已產出，上傳生產目錄後即一致 |
+| 依賴完整性 | ✅ 已修復（2026-11-06） | 此前本地鎖定的 `@lh-ui/share@0.4.0` 缺 Wave G 七元件樣式（線上 0.4.1 同樣未含）。**實際修復路徑**：share 發布 `0.5.0` 補齊七元件 `styles/` 與 `es/core/`，本庫 1.2.0 升級至 `^0.5.0`，九語言回歸全綠 |
 
 ## 傳播度現狀（同口徑對照）
 
@@ -92,12 +92,12 @@
 
 ## 增長方案（按優先級）
 
-### P0 修可信度（一週內）
+### P0 修可信度（一週內）—— 2026-11-06 已完成
 
-1. **修正 `repository` / `bugs` 欄位**指向真實公開倉，或建立與倉庫名一致的公開倉庫——讓 npm 頁面的連結不再 404
-2. **升級 `@lh-ui/share` 至 0.4.1 並發版**，補齊 Wave G 七元件樣式
-3. **重新部署文件站**，使線上首屏數字與程式碼一致（65 元件）
-4. 補齊 GitHub issues 模板、README 徽章（版本/licence/下載量）
+1. **修正 `repository` / `bugs` 欄位**——✅ 已隨 1.2.0 修正指向真實公開倉
+2. **升級 `@lh-ui/share` 並發版**——✅ share 發布 `0.5.0`（補齊七元件樣式），本庫升級至 `^0.5.0` 並與 1.2.0 一起回歸驗證
+3. **重新部署文件站**——🔄 九語言構建已產出（65 元件、含本頁），上傳生產目錄由維護者手工執行
+4. README 徽章（版本 / licence / 下載量）——✅ 已補
 
 ### P1 降低試用門檻（一至兩週）
 

@@ -171,6 +171,9 @@ if (isCheck && process.argv.includes('--check-demos')) {
 
   const demoReports = []
   let demoDriftCount = 0
+  // 人工豁免（<!-- check-demos:ignore 原因 -->）统计：不计入漂移但保持可见
+  const ignoredSections = []
+  let ignoredCount = 0
 
   for (const dir of dirs) {
     for (const file of walk(dir).filter((f) => f.endsWith('.md'))) {
@@ -186,6 +189,9 @@ if (isCheck && process.argv.includes('--check-demos')) {
 
       for (const sec of sections) {
         const title = (sec.match(/^## (.+)/m) || [])[1] || ''
+        // 人工豁免：节内带 <!-- check-demos:ignore 原因 --> 注记的本节漂移不计入
+        // （演示与围栏存在有意差异时使用，如站点专属 withBase 绑定）
+        const ignoreMatch = sec.match(/<!--\s*check-demos:ignore\s+(.*?)\s*-->/)
         const demoEls = [...sec.matchAll(/<DemoBlock[^>]*>([\s\S]*?)<\/DemoBlock>/g)].flatMap((m) =>
           collectElements(m[1]),
         )
@@ -238,12 +244,21 @@ if (isCheck && process.argv.includes('--check-demos')) {
         }
 
         if (issues.length > 0) {
-          demoDriftCount += issues.length
-          demoReports.push(`${rel}〔${title}〕\n  ${issues.join('\n  ')}`)
+          if (ignoreMatch) {
+            ignoredCount += issues.length
+            ignoredSections.push(`${rel}〔${title}〕（${ignoreMatch[1]}）`)
+          } else {
+            demoDriftCount += issues.length
+            demoReports.push(`${rel}〔${title}〕\n  ${issues.join('\n  ')}`)
+          }
         }
       }
     }
   }
   console.log(demoReports.length > 0 ? `\n${demoReports.join('\n')}` : '\n各节 DemoBlock 实例与围栏代码一致。')
+  if (ignoredCount > 0) {
+    console.log(`\n已豁免 ${ignoredCount} 处有意差异（check-demos:ignore 注记）：`)
+    ignoredSections.forEach((s) => console.log(`  ${s}`))
+  }
   console.log(`--check-demos：${demoDriftCount} 处漂移（报告模式，不阻断）。`)
 }

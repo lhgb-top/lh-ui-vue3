@@ -126,9 +126,9 @@ const cerblueTheme = {
   <!-- 青花瓷主題色 -->
   <LhConfigProvider :theme-vars="cerblueTheme">
     <LhRadioGroup v-model="selectedTheme">
-      <LhRadio value="option1" label="选项一" />
-      <LhRadio value="option2" label="选项二" />
-      <LhRadio value="option3" label="选项三" />
+      <LhRadio value="option1" label="選項一" />
+      <LhRadio value="option2" label="選項二" />
+      <LhRadio value="option3" label="選項三" />
     </LhRadioGroup>
   </LhConfigProvider>
 </template>
@@ -157,9 +157,9 @@ export default {
   <!-- 青花瓷主題色 -->
   <LhConfigProvider :theme-vars="cerblueTheme">
     <LhRadioGroup v-model="selectedTheme">
-      <LhRadio value="option1" label="选项一" />
-      <LhRadio value="option2" label="选项二" />
-      <LhRadio value="option3" label="选项三" />
+      <LhRadio value="option1" label="選項一" />
+      <LhRadio value="option2" label="選項二" />
+      <LhRadio value="option3" label="選項三" />
     </LhRadioGroup>
   </LhConfigProvider>
 </template>
@@ -270,22 +270,22 @@ const demoRadioGroupSize = ref('a')
 
 <template>
   <!-- 停用 -->
-  <LhRadio v-model="demoRadioDisabled" value="1" disabled label="禁用选项" />
+  <LhRadio v-model="demoRadioDisabled" value="1" disabled label="停用選項" />
   <!-- 停用且選中 -->
-  <LhRadio v-model="demoRadioDisabled2" value="1" disabled label="禁用且选中" />
+  <LhRadio v-model="demoRadioDisabled2" value="1" disabled label="停用且選中" />
   <!-- small 尺寸 -->
   <LhRadio v-model="demoRadioSmall" value="1" size="small" label="small" />
   <!-- large 尺寸 -->
   <LhRadio v-model="demoRadioLarge" value="1" size="large" label="large" />
   <!-- 整組停用 -->
   <LhRadioGroup v-model="demoRadioGroupDisabled" disabled>
-    <LhRadio value="a" label="选项 A" />
-    <LhRadio value="b" label="选项 B" />
+    <LhRadio value="a" label="選項 A" />
+    <LhRadio value="b" label="選項 B" />
   </LhRadioGroup>
   <!-- 組內統一 large 尺寸 -->
   <LhRadioGroup v-model="demoRadioGroupSize" size="large">
-    <LhRadio value="a" label="选项 A" />
-    <LhRadio value="b" label="选项 B" />
+    <LhRadio value="a" label="選項 A" />
+    <LhRadio value="b" label="選項 B" />
   </LhRadioGroup>
 </template>
 ```
@@ -311,22 +311,22 @@ export default {
 
 <template>
   <!-- 停用 -->
-  <LhRadio v-model="demoRadioDisabled" value="1" disabled label="禁用选项" />
+  <LhRadio v-model="demoRadioDisabled" value="1" disabled label="停用選項" />
   <!-- 停用且選中 -->
-  <LhRadio v-model="demoRadioDisabled2" value="1" disabled label="禁用且选中" />
+  <LhRadio v-model="demoRadioDisabled2" value="1" disabled label="停用且選中" />
   <!-- small 尺寸 -->
   <LhRadio v-model="demoRadioSmall" value="1" size="small" label="small" />
   <!-- large 尺寸 -->
   <LhRadio v-model="demoRadioLarge" value="1" size="large" label="large" />
   <!-- 整組停用 -->
   <LhRadioGroup v-model="demoRadioGroupDisabled" disabled>
-    <LhRadio value="a" label="选项 A" />
-    <LhRadio value="b" label="选项 B" />
+    <LhRadio value="a" label="選項 A" />
+    <LhRadio value="b" label="選項 B" />
   </LhRadioGroup>
   <!-- 組內統一 large 尺寸 -->
   <LhRadioGroup v-model="demoRadioGroupSize" size="large">
-    <LhRadio value="a" label="选项 A" />
-    <LhRadio value="b" label="选项 B" />
+    <LhRadio value="a" label="選項 A" />
+    <LhRadio value="b" label="選項 B" />
   </LhRadioGroup>
 </template>
 ```

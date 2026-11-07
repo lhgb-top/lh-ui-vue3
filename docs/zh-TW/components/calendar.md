@@ -157,7 +157,7 @@ const inputDate = ref(new Date())
     v-model="inputDate"
     mode="input"
     :panels="2"
-    placeholder="请选择日期"
+    placeholder="請選擇日期"
   />
 </template>
 ```
@@ -176,7 +176,7 @@ export default {
     v-model="inputDate"
     mode="input"
     :panels="2"
-    placeholder="请选择日期"
+    placeholder="請選擇日期"
   />
 </template>
 ```
@@ -201,7 +201,7 @@ const inputDate2 = ref(new Date())
     v-model="inputDate2"
     mode="input"
     :close-on-select="false"
-    placeholder="选中后保持面板展开"
+    placeholder="選中後保持面板展開"
   />
 </template>
 ```
@@ -220,7 +220,7 @@ export default {
     v-model="inputDate2"
     mode="input"
     :close-on-select="false"
-    placeholder="选中后保持面板展开"
+    placeholder="選中後保持面板展開"
   />
 </template>
 ```

@@ -95,7 +95,7 @@ export default {
 | Name | Description | Type | Default |
 | --- | --- | --- | --- |
 | modelValue | Tag list (`v-model`) | `string[]` | `() => []` |
-| trigger | Submit trigger key: `enter` / `space` / `comma` | `LhInputTagTrigger` | `'enter'` |
+| trigger | Submit trigger key: `enter` / `space` / `comma` | `"enter" \| "space" \| "comma"` | `'enter'` |
 | placeholder | Placeholder | `string` | `''` |
 | max | Max tag count (non-positive = unlimited) | `number` | `0` |
 | allowDuplicate | Allow duplicate tags | `boolean` | `false` |

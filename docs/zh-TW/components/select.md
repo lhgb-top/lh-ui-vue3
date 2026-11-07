@@ -23,7 +23,7 @@ const cityOptions = [
 
 <template>
   <!-- 基礎用法 -->
-  <LhSelect v-model="selectedCity" :options="cityOptions" placeholder="请选择城市" />
+  <LhSelect v-model="selectedCity" :options="cityOptions" placeholder="請選擇城市" />
 </template>
 ```
 
@@ -48,7 +48,7 @@ export default {
 
 <template>
   <!-- 基礎用法 -->
-  <LhSelect v-model="selectedCity" :options="cityOptions" placeholder="请选择城市" />
+  <LhSelect v-model="selectedCity" :options="cityOptions" placeholder="請選擇城市" />
 </template>
 ```
 
@@ -82,9 +82,9 @@ const disabledOptions = [
 
 <template>
   <!-- 可清空 -->
-  <LhSelect v-model="selectedRegion" :options="regionOptions" clearable placeholder="请选择地区" />
+  <LhSelect v-model="selectedRegion" :options="regionOptions" clearable placeholder="請選擇地區" />
   <!-- 已停用 -->
-  <LhSelect v-model="selectedDisabled" :options="disabledOptions" disabled placeholder="已禁用" />
+  <LhSelect v-model="selectedDisabled" :options="disabledOptions" disabled placeholder="已停用" />
 </template>
 ```
 
@@ -115,9 +115,9 @@ export default {
 
 <template>
   <!-- 可清空 -->
-  <LhSelect v-model="selectedRegion" :options="regionOptions" clearable placeholder="请选择地区" />
+  <LhSelect v-model="selectedRegion" :options="regionOptions" clearable placeholder="請選擇地區" />
   <!-- 已停用 -->
-  <LhSelect v-model="selectedDisabled" :options="disabledOptions" disabled placeholder="已禁用" />
+  <LhSelect v-model="selectedDisabled" :options="disabledOptions" disabled placeholder="已停用" />
 </template>
 ```
 
@@ -151,7 +151,7 @@ const cerblueTheme = {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <!-- 青花瓷主題 -->
-    <LhSelect v-model="selectedTheme" :options="cityOptions" placeholder="请选择" />
+    <LhSelect v-model="selectedTheme" :options="cityOptions" placeholder="請選擇" />
   </LhConfigProvider>
 </template>
 ```
@@ -182,7 +182,7 @@ export default {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <!-- 青花瓷主題 -->
-    <LhSelect v-model="selectedTheme" :options="cityOptions" placeholder="请选择" />
+    <LhSelect v-model="selectedTheme" :options="cityOptions" placeholder="請選擇" />
   </LhConfigProvider>
 </template>
 ```
@@ -228,11 +228,11 @@ const messages = computed(() => (locale.value === 'zh-CN' ? zhCN : enUS))
     <LhSelect
       v-model="selected"
       :options="cityOptions"
-      :placeholder="locale === 'zh-CN' ? '请选择城市' : 'Please select city'"
+      :placeholder="locale === 'zh-CN' ? '請選擇城市' : 'Please select city'"
     />
     <!-- 切換語言 -->
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换至英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換至英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -269,11 +269,11 @@ export default {
     <LhSelect
       v-model="selected"
       :options="cityOptions"
-      :placeholder="locale === 'zh-CN' ? '请选择城市' : 'Please select city'"
+      :placeholder="locale === 'zh-CN' ? '請選擇城市' : 'Please select city'"
     />
     <!-- 切換語言 -->
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换至英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換至英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -298,9 +298,9 @@ const demoSizeSmall = ref('a')
 const demoSizeMedium = ref('a')
 const demoSizeLarge = ref('a')
 const sizeOptions = [
-  { label: '选项一', value: 'a' },
-  { label: '选项二', value: 'b' },
-  { label: '选项三', value: 'c' },
+  { label: '選項一', value: 'a' },
+  { label: '選項二', value: 'b' },
+  { label: '選項三', value: 'c' },
 ]
 </script>
 
@@ -326,9 +326,9 @@ export default {
       demoSizeMedium: 'a',
       demoSizeLarge: 'a',
       sizeOptions: [
-        { label: '选项一', value: 'a' },
-        { label: '选项二', value: 'b' },
-        { label: '选项三', value: 'c' },
+        { label: '選項一', value: 'a' },
+        { label: '選項二', value: 'b' },
+        { label: '選項三', value: 'c' },
       ],
     }
   },
@@ -364,17 +364,17 @@ import { LhSelect } from '@lh-ui/vue3'
 const demoA11y = ref('')
 const demoContainer = ref('')
 const sizeOptions = [
-  { label: '选项一', value: 'a' },
-  { label: '选项二', value: 'b' },
-  { label: '选项三', value: 'c' },
+  { label: '選項一', value: 'a' },
+  { label: '選項二', value: 'b' },
+  { label: '選項三', value: 'c' },
 ]
 </script>
 
 <template>
   <!-- aria-label 與 name -->
-  <LhSelect v-model="demoA11y" :options="sizeOptions" aria-label="请选择城市" name="city" placeholder="aria-label 与 name" />
+  <LhSelect v-model="demoA11y" :options="sizeOptions" aria-label="請選擇城市" name="city" placeholder="aria-label 與 name" />
   <!-- 掛載到 body -->
-  <LhSelect v-model="demoContainer" :options="sizeOptions" popper-container="body" placeholder="挂载到 body" />
+  <LhSelect v-model="demoContainer" :options="sizeOptions" popper-container="body" placeholder="掛載到 body" />
 </template>
 ```
 
@@ -389,9 +389,9 @@ export default {
       demoA11y: '',
       demoContainer: '',
       sizeOptions: [
-        { label: '选项一', value: 'a' },
-        { label: '选项二', value: 'b' },
-        { label: '选项三', value: 'c' },
+        { label: '選項一', value: 'a' },
+        { label: '選項二', value: 'b' },
+        { label: '選項三', value: 'c' },
       ],
     }
   },
@@ -400,9 +400,9 @@ export default {
 
 <template>
   <!-- aria-label 與 name -->
-  <LhSelect v-model="demoA11y" :options="sizeOptions" aria-label="请选择城市" name="city" placeholder="aria-label 与 name" />
+  <LhSelect v-model="demoA11y" :options="sizeOptions" aria-label="請選擇城市" name="city" placeholder="aria-label 與 name" />
   <!-- 掛載到 body -->
-  <LhSelect v-model="demoContainer" :options="sizeOptions" popper-container="body" placeholder="挂载到 body" />
+  <LhSelect v-model="demoContainer" :options="sizeOptions" popper-container="body" placeholder="掛載到 body" />
 </template>
 ```
 

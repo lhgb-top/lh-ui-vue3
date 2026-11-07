@@ -59,9 +59,9 @@ export default {
 import { LhMessage } from '@lh-ui/vue3'
 
 const showInfo = () => LhMessage.info('提示信息')
-const showSuccess = () => LhMessage.success('保存成功')
+const showSuccess = () => LhMessage.success('儲存成功')
 const showWarning = () => LhMessage.warning('请注意风险')
-const showDanger = () => LhMessage.danger('操作失败')
+const showDanger = () => LhMessage.danger('操作失敗')
 // loading 預設不自動關閉，用傳回的句柄手動收起
 const showLoading = () => {
   const handle = LhMessage.loading('正在同步…')
@@ -75,7 +75,7 @@ const showLoading = () => {
     <LhButton @click="showSuccess">成功</LhButton>
     <LhButton @click="showWarning">警告</LhButton>
     <LhButton @click="showDanger">危险</LhButton>
-    <LhButton @click="showLoading">加载中（手动关闭）</LhButton>
+    <LhButton @click="showLoading">載入中（手动關閉）</LhButton>
   </div>
 </template>
 ```
@@ -90,13 +90,13 @@ export default {
       LhMessage.info('提示信息')
     },
     showSuccess() {
-      LhMessage.success('保存成功')
+      LhMessage.success('儲存成功')
     },
     showWarning() {
       LhMessage.warning('请注意风险')
     },
     showDanger() {
-      LhMessage.danger('操作失败')
+      LhMessage.danger('操作失敗')
     },
     // loading 預設不自動關閉，用傳回的句柄手動收起
     showLoading() {
@@ -113,7 +113,7 @@ export default {
     <LhButton @click="showSuccess">成功</LhButton>
     <LhButton @click="showWarning">警告</LhButton>
     <LhButton @click="showDanger">危险</LhButton>
-    <LhButton @click="showLoading">加载中（手动关闭）</LhButton>
+    <LhButton @click="showLoading">載入中（手动關閉）</LhButton>
   </div>
 </template>
 ```
@@ -131,14 +131,14 @@ export default {
 <script setup lang="ts">
 import { LhMessage } from '@lh-ui/vue3'
 
-const showClosable = () => LhMessage.success('保存成功', { showClose: true })
+const showClosable = () => LhMessage.success('儲存成功', { showClose: true })
 // closeLabel 自訂關閉按鈕的無障礙名稱
-const showCloseLabel = () => LhMessage.info('请查收', { showClose: true, closeLabel: '知道了，关闭' })
+const showCloseLabel = () => LhMessage.info('请查收', { showClose: true, closeLabel: '知道了，關閉' })
 </script>
 
 <template>
-  <LhButton @click="showClosable">可手动关闭</LhButton>
-  <LhButton @click="showCloseLabel">自定义关闭文案</LhButton>
+  <LhButton @click="showClosable">可手动關閉</LhButton>
+  <LhButton @click="showCloseLabel">自訂關閉文案</LhButton>
 </template>
 ```
 
@@ -149,19 +149,19 @@ import { LhMessage } from '@lh-ui/vue3'
 export default {
   methods: {
     showClosable() {
-      LhMessage.success('保存成功', { showClose: true })
+      LhMessage.success('儲存成功', { showClose: true })
     },
     // closeLabel 自訂關閉按鈕的無障礙名稱
     showCloseLabel() {
-      LhMessage.info('请查收', { showClose: true, closeLabel: '知道了，关闭' })
+      LhMessage.info('请查收', { showClose: true, closeLabel: '知道了，關閉' })
     },
   },
 }
 </script>
 
 <template>
-  <LhButton @click="showClosable">可手动关闭</LhButton>
-  <LhButton @click="showCloseLabel">自定义关闭文案</LhButton>
+  <LhButton @click="showClosable">可手动關閉</LhButton>
+  <LhButton @click="showCloseLabel">自訂關閉文案</LhButton>
 </template>
 ```
 
@@ -381,14 +381,14 @@ import { LhMessage } from '@lh-ui/vue3'
 
 const showBasic = () => LhMessage('這是一條消息提示')
 const showInfo = () => LhMessage.info('提示信息')
-const showSuccess = () => LhMessage.success('保存成功')
+const showSuccess = () => LhMessage.success('儲存成功')
 const showWarning = () => LhMessage.warning('請注意風險')
 const showDanger = () => LhMessage.danger('操作失敗')
 const showLoading = () => {
   const handle = LhMessage.loading('正在同步…')
   setTimeout(() => handle.close(), 2000)
 }
-const showClosable = () => LhMessage.success('保存成功', { showClose: true })
+const showClosable = () => LhMessage.success('儲存成功', { showClose: true })
 // closeLabel 自訂關閉按鈕的無障礙名稱
 const showCloseLabel = () => LhMessage.info('請查收', { showClose: true, closeLabel: '知道了，關閉' })
 </script>

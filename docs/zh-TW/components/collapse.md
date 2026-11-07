@@ -21,8 +21,8 @@
 
 <template>
   <LhCollapse>
-    <LhCollapseItem name="a" title="一致性和多样性">内容</LhCollapseItem>
-    <LhCollapseItem name="b" title="反馈">内容</LhCollapseItem>
+    <LhCollapseItem name="a" title="一致性和多樣性">内容</LhCollapseItem>
+    <LhCollapseItem name="b" title="回饋">内容</LhCollapseItem>
   </LhCollapse>
 </template>
 ```
@@ -34,8 +34,8 @@ export default {}
 
 <template>
   <LhCollapse>
-    <LhCollapseItem name="a" title="一致性和多样性">内容</LhCollapseItem>
-    <LhCollapseItem name="b" title="反馈">内容</LhCollapseItem>
+    <LhCollapseItem name="a" title="一致性和多樣性">内容</LhCollapseItem>
+    <LhCollapseItem name="b" title="回饋">内容</LhCollapseItem>
   </LhCollapse>
 </template>
 ```
@@ -59,8 +59,8 @@ export default {}
 
 <template>
   <LhCollapse accordion>
-    <LhCollapseItem name="a" title="只开一个">内容</LhCollapseItem>
-    <LhCollapseItem name="b" title="再次点击收起">内容</LhCollapseItem>
+    <LhCollapseItem name="a" title="只開一個">内容</LhCollapseItem>
+    <LhCollapseItem name="b" title="再次點選收起">内容</LhCollapseItem>
   </LhCollapse>
 </template>
 ```
@@ -72,8 +72,8 @@ export default {}
 
 <template>
   <LhCollapse accordion>
-    <LhCollapseItem name="a" title="只开一个">内容</LhCollapseItem>
-    <LhCollapseItem name="b" title="再次点击收起">内容</LhCollapseItem>
+    <LhCollapseItem name="a" title="只開一個">内容</LhCollapseItem>
+    <LhCollapseItem name="b" title="再次點選收起">内容</LhCollapseItem>
   </LhCollapse>
 </template>
 ```
@@ -100,7 +100,7 @@ const activeNames = ref(['a'])
 <template>
   <LhCollapse v-model="activeNames">
     <LhCollapseItem name="a" title="面板 A">受控内容 A</LhCollapseItem>
-    <LhCollapseItem name="b" title="面板 B（禁用）" disabled>禁用内容</LhCollapseItem>
+    <LhCollapseItem name="b" title="面板 B（停用）" disabled>停用内容</LhCollapseItem>
     <LhCollapseItem name="c" title="面板 C">受控内容 C</LhCollapseItem>
   </LhCollapse>
 </template>
@@ -118,7 +118,7 @@ export default {
 <template>
   <LhCollapse v-model="activeNames">
     <LhCollapseItem name="a" title="面板 A">受控内容 A</LhCollapseItem>
-    <LhCollapseItem name="b" title="面板 B（禁用）" disabled>禁用内容</LhCollapseItem>
+    <LhCollapseItem name="b" title="面板 B（停用）" disabled>停用内容</LhCollapseItem>
     <LhCollapseItem name="c" title="面板 C">受控内容 C</LhCollapseItem>
   </LhCollapse>
 </template>

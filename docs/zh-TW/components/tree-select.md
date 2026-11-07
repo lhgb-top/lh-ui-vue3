@@ -63,7 +63,7 @@ const treeMulti = ref([])
 
 <template>
   <!-- 多選 -->
-  <LhTreeSelect :data="treeData" v-model="treeMulti" multiple placeholder="请选择技术栈" />
+  <LhTreeSelect :data="treeData" v-model="treeMulti" multiple placeholder="請選擇技術棧" />
 </template>
 ```
 
@@ -87,7 +87,7 @@ export default {
 
 <template>
   <!-- 多選 -->
-  <LhTreeSelect :data="treeData" v-model="treeMulti" multiple placeholder="请选择技术栈" />
+  <LhTreeSelect :data="treeData" v-model="treeMulti" multiple placeholder="請選擇技術棧" />
 </template>
 ```
 

@@ -135,7 +135,7 @@ export default {
 
 | Name | Description | Type | Default |
 | --- | --- | --- | --- |
-| status | Result status | `LhResultStatus` | `'info'` |
+| status | Result status | `"success" \| "warning" \| "info" \| "error"` | `'info'` |
 | icon | Custom icon name (empty string hides the icon) | `string` | — |
 | iconSize | Icon size | `string \| number` | `64` |
 | title | Title (or `title` slot) | `string` | `''` |

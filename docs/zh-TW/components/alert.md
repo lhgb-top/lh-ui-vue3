@@ -64,10 +64,10 @@ export default {}
 </script>
 
 <template>
-  <!-- 保存成功 -->
-  <LhAlert type="success" show-icon title="保存成功">文档已同步到云端。</LhAlert>
+  <!-- 儲存成功 -->
+  <LhAlert type="success" show-icon title="儲存成功">文件已同步到云端。</LhAlert>
   <!-- 刪除失敗 -->
-  <LhAlert type="danger" show-icon title="删除失败">该条目正被其他协作者编辑。</LhAlert>
+  <LhAlert type="danger" show-icon title="刪除失敗">该条目正被其他协作者编辑。</LhAlert>
 </template>
 ```
 
@@ -77,10 +77,10 @@ export default {}
 </script>
 
 <template>
-  <!-- 保存成功 -->
-  <LhAlert type="success" show-icon title="保存成功">文档已同步到云端。</LhAlert>
+  <!-- 儲存成功 -->
+  <LhAlert type="success" show-icon title="儲存成功">文件已同步到云端。</LhAlert>
   <!-- 刪除失敗 -->
-  <LhAlert type="danger" show-icon title="删除失败">该条目正被其他协作者编辑。</LhAlert>
+  <LhAlert type="danger" show-icon title="刪除失敗">该条目正被其他协作者编辑。</LhAlert>
 </template>
 ```
 
@@ -97,9 +97,9 @@ export default {}
 
 <template>
   <!-- 預設關閉文案 -->
-  <LhAlert closable>点击右侧按钮关闭我。</LhAlert>
+  <LhAlert closable>點選右侧按鈕關閉我。</LhAlert>
   <!-- 自定義關閉文案 -->
-  <LhAlert closable close-label="知道了">自定义关闭按钮文案。</LhAlert>
+  <LhAlert closable close-label="知道了">自訂關閉按鈕文案。</LhAlert>
 </template>
 ```
 
@@ -110,9 +110,9 @@ export default {}
 
 <template>
   <!-- 預設關閉文案 -->
-  <LhAlert closable>点击右侧按钮关闭我。</LhAlert>
+  <LhAlert closable>點選右侧按鈕關閉我。</LhAlert>
   <!-- 自定義關閉文案 -->
-  <LhAlert closable close-label="知道了">自定义关闭按钮文案。</LhAlert>
+  <LhAlert closable close-label="知道了">自訂關閉按鈕文案。</LhAlert>
 </template>
 ```
 

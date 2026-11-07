@@ -54,6 +54,7 @@ export default {}
 
 ## カスタム画像
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="カスタム画像">
   <LhEmpty :image="logoSrc" description="注文はまだありません" />
 </DemoBlock>

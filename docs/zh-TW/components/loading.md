@@ -63,7 +63,7 @@ import { LhLoading } from '@lh-ui/vue3'
 const boxRef = ref<HTMLElement>()
 
 const showBox = () => {
-  const handle = LhLoading.show({ target: boxRef.value, text: '拼命加载中', lock: true })
+  const handle = LhLoading.show({ target: boxRef.value, text: '拼命載入中', lock: true })
   setTimeout(() => handle.close(), 2000)
 }
 </script>
@@ -85,7 +85,7 @@ import { LhLoading } from '@lh-ui/vue3'
 export default {
   methods: {
     showBox() {
-      const handle = LhLoading.show({ target: this.$refs.boxRef, text: '拼命加载中', lock: true })
+      const handle = LhLoading.show({ target: this.$refs.boxRef, text: '拼命載入中', lock: true })
       setTimeout(() => handle.close(), 2000)
     },
   },
@@ -109,7 +109,7 @@ export default {
 ```vue composition
 <template>
   <div v-loading="busy" class="table-zone">…</div>
-  <div v-loading:text="'自定义文案'" :style="busy2 ? 'height:200px' : ''">…</div>
+  <div v-loading:text="'自訂文案'" :style="busy2 ? 'height:200px' : ''">…</div>
 </template>
 
 <script setup lang="ts">
@@ -123,7 +123,7 @@ const busy2 = ref(false)
 ```vue options
 <template>
   <div v-loading="busy" class="table-zone">…</div>
-  <div v-loading:text="'自定义文案'" :style="busy2 ? 'height:200px' : ''">…</div>
+  <div v-loading:text="'自訂文案'" :style="busy2 ? 'height:200px' : ''">…</div>
 </template>
 
 <script>
@@ -188,7 +188,7 @@ import { LhLoading } from '@lh-ui/vue3'
 
 const showStyled = () => {
   const handle = LhLoading.show({
-    text: '正在同步数据…',
+    text: '正在同步資料…',
     background: 'rgba(42, 37, 32, 0.6)',
     zIndex: 4000,
     spinner: false,
@@ -198,7 +198,7 @@ const showStyled = () => {
 </script>
 
 <template>
-  <LhButton @click="showStyled">自定义外观加载 2 秒</LhButton>
+  <LhButton @click="showStyled">自訂外观加载 2 秒</LhButton>
 </template>
 ```
 
@@ -210,7 +210,7 @@ export default {
   methods: {
     showStyled() {
       const handle = LhLoading.show({
-        text: '正在同步数据…',
+        text: '正在同步資料…',
         background: 'rgba(42, 37, 32, 0.6)',
         zIndex: 4000,
         spinner: false,
@@ -222,7 +222,7 @@ export default {
 </script>
 
 <template>
-  <LhButton @click="showStyled">自定义外观加载 2 秒</LhButton>
+  <LhButton @click="showStyled">自訂外观加载 2 秒</LhButton>
 </template>
 ```
 

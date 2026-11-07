@@ -95,7 +95,7 @@ export default {
 | 属性名 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | modelValue | 标签列表（`v-model`） | `string[]` | `() => []` |
-| trigger | 提交触发键：`enter` / `space` / `comma` | `LhInputTagTrigger` | `'enter'` |
+| trigger | 提交触发键：`enter` / `space` / `comma` | `"enter" \| "space" \| "comma"` | `'enter'` |
 | placeholder | 占位提示 | `string` | `''` |
 | max | 标签上限（非正数表示不限） | `number` | `0` |
 | allowDuplicate | 允许重复标签 | `boolean` | `false` |

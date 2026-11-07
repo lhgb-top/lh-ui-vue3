@@ -11,7 +11,7 @@
 ```vue composition
 <script setup>
 const cols = [
-  { prop: 'name', label: '名称', width: 140 },
+  { prop: 'name', label: '名稱', width: 140 },
   { prop: 'role', label: '职责' },
   { prop: 'city', label: '城市', width: 120 },
 ]
@@ -33,7 +33,7 @@ export default {
   data() {
     return {
       cols: [
-        { prop: 'name', label: '名称', width: 140 },
+        { prop: 'name', label: '名稱', width: 140 },
         { prop: 'role', label: '职责' },
         { prop: 'city', label: '城市', width: 120 },
       ],
@@ -61,7 +61,7 @@ export default {
 ```vue composition
 <script setup>
 const sortCols = [
-  { prop: 'name', label: '名称', width: 140, fixed: 'left' },
+  { prop: 'name', label: '名稱', width: 140, fixed: 'left' },
   { prop: 'age', label: '年龄', width: 100, sortable: true, align: 'center' },
   { prop: 'role', label: '职责' },
   { prop: 'city', label: '城市', width: 120 },
@@ -79,7 +79,7 @@ export default {
   data() {
     return {
       sortCols: [
-        { prop: 'name', label: '名称', width: 140, fixed: 'left' },
+        { prop: 'name', label: '名稱', width: 140, fixed: 'left' },
         { prop: 'age', label: '年龄', width: 100, sortable: true, align: 'center' },
         { prop: 'role', label: '职责' },
         { prop: 'city', label: '城市', width: 120 },
@@ -105,7 +105,7 @@ export default {
 ```vue composition
 <script setup lang="ts">
 const cols = [
-  { prop: 'name', label: '名称', width: 140 },
+  { prop: 'name', label: '名稱', width: 140 },
   { prop: 'role', label: '职责' },
   { prop: 'city', label: '城市', width: 120 },
 ]
@@ -129,7 +129,7 @@ export default {
   data() {
     return {
       cols: [
-        { prop: 'name', label: '名称', width: 140 },
+        { prop: 'name', label: '名稱', width: 140 },
         { prop: 'role', label: '职责' },
         { prop: 'city', label: '城市', width: 120 },
       ],
@@ -167,7 +167,7 @@ const rows = [
   { id: 3, name: '陆离', age: 31, role: '设计', city: '北京' },
 ]
 const slotCols = [
-  { prop: 'name', label: '名称', width: 140 },
+  { prop: 'name', label: '名稱', width: 140 },
   { prop: 'role', label: '职责', slot: 'role' },
 ]
 </script>
@@ -176,7 +176,7 @@ const slotCols = [
   <!-- 職責欄插槽自訂 -->
   <LhTable :data="rows" :columns="slotCols">
     <template #role="{ value }">
-      <LhTag :type="value === '架构' ? 'primary' : 'info'">{{ value }}</LhTag>
+      <LhTag :type="value === '架構' ? 'primary' : 'info'">{{ value }}</LhTag>
     </template>
   </LhTable>
 </template>
@@ -193,7 +193,7 @@ export default {
         { id: 3, name: '陆离', age: 31, role: '设计', city: '北京' },
       ],
       slotCols: [
-        { prop: 'name', label: '名称', width: 140 },
+        { prop: 'name', label: '名稱', width: 140 },
         { prop: 'role', label: '职责', slot: 'role' },
       ],
     }
@@ -205,7 +205,7 @@ export default {
   <!-- 職責欄插槽自訂 -->
   <LhTable :data="rows" :columns="slotCols">
     <template #role="{ value }">
-      <LhTag :type="value === '架构' ? 'primary' : 'info'">{{ value }}</LhTag>
+      <LhTag :type="value === '架構' ? 'primary' : 'info'">{{ value }}</LhTag>
     </template>
   </LhTable>
 </template>
@@ -222,7 +222,7 @@ export default {
 ```vue composition
 <script setup>
 const nestedCols = [
-  { prop: 'name', label: '名称', width: 140, fixed: 'left' },
+  { prop: 'name', label: '名稱', width: 140, fixed: 'left' },
   {
     label: '项目信息',
     children: [
@@ -245,7 +245,7 @@ export default {
   data() {
     return {
       nestedCols: [
-        { prop: 'name', label: '名称', width: 140, fixed: 'left' },
+        { prop: 'name', label: '名稱', width: 140, fixed: 'left' },
         {
           label: '项目信息',
           children: [
@@ -287,7 +287,7 @@ import { ref } from 'vue'
 const filteredValues = ref({})
 
 const filterCols = [
-  { prop: 'name', label: '名称', width: 140 },
+  { prop: 'name', label: '名稱', width: 140 },
   {
     prop: 'role', label: '职责', filters: [
       { text: '架构', value: '架构' },
@@ -320,7 +320,7 @@ export default {
     return {
       filteredValues: {},
       filterCols: [
-        { prop: 'name', label: '名称', width: 140 },
+        { prop: 'name', label: '名稱', width: 140 },
         {
           prop: 'role', label: '职责', filters: [
             { text: '架构', value: '架构' },
@@ -367,7 +367,7 @@ import { ref } from 'vue'
 const resizeLog = ref('（未调整）')
 
 const resizeCols = [
-  { prop: 'name', label: '名称', width: 140, resizable: true, fixed: 'left' },
+  { prop: 'name', label: '名稱', width: 140, resizable: true, fixed: 'left' },
   { prop: 'role', label: '职责' },
   { prop: 'city', label: '城市', width: 120, resizable: true },
 ]
@@ -390,7 +390,7 @@ export default {
     return {
       resizeLog: '（未调整）',
       resizeCols: [
-        { prop: 'name', label: '名称', width: 140, resizable: true, fixed: 'left' },
+        { prop: 'name', label: '名稱', width: 140, resizable: true, fixed: 'left' },
         { prop: 'role', label: '职责' },
         { prop: 'city', label: '城市', width: 120, resizable: true },
       ],
@@ -428,7 +428,7 @@ export default {
 ```vue composition
 <script setup>
 const sorterCols = [
-  { prop: 'name', label: '名称', width: 140 },
+  { prop: 'name', label: '名稱', width: 140 },
   { prop: 'age', label: '年龄', sortable: true, sorter: (a, b) => a.age - b.age },
   { prop: 'role', label: '职责' },
 ]
@@ -452,7 +452,7 @@ export default {
   data() {
     return {
       sorterCols: [
-        { prop: 'name', label: '名称', width: 140 },
+        { prop: 'name', label: '名稱', width: 140 },
         { prop: 'age', label: '年龄', sortable: true, sorter: (a, b) => a.age - b.age },
         { prop: 'role', label: '职责' },
       ],

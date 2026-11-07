@@ -21,17 +21,17 @@
 
 <template>
   <!-- 預設 -->
-  <LhButton>默认按钮</LhButton>
+  <LhButton>預設按鈕</LhButton>
   <!-- primary -->
-  <LhButton type="primary">主要按钮</LhButton>
+  <LhButton type="primary">主要按鈕</LhButton>
   <!-- success -->
-  <LhButton type="success">成功按钮</LhButton>
+  <LhButton type="success">成功按鈕</LhButton>
   <!-- warning -->
-  <LhButton type="warning">警告按钮</LhButton>
+  <LhButton type="warning">警告按鈕</LhButton>
   <!-- danger -->
-  <LhButton type="danger">危险按钮</LhButton>
+  <LhButton type="danger">危险按鈕</LhButton>
   <!-- info -->
-  <LhButton type="info">信息按钮</LhButton>
+  <LhButton type="info">信息按鈕</LhButton>
 </template>
 ```
 
@@ -42,17 +42,17 @@ export default {}
 
 <template>
   <!-- 預設 -->
-  <LhButton>默认按钮</LhButton>
+  <LhButton>預設按鈕</LhButton>
   <!-- primary -->
-  <LhButton type="primary">主要按钮</LhButton>
+  <LhButton type="primary">主要按鈕</LhButton>
   <!-- success -->
-  <LhButton type="success">成功按钮</LhButton>
+  <LhButton type="success">成功按鈕</LhButton>
   <!-- warning -->
-  <LhButton type="warning">警告按钮</LhButton>
+  <LhButton type="warning">警告按鈕</LhButton>
   <!-- danger -->
-  <LhButton type="danger">危险按钮</LhButton>
+  <LhButton type="danger">危险按鈕</LhButton>
   <!-- info -->
-  <LhButton type="info">信息按钮</LhButton>
+  <LhButton type="info">信息按鈕</LhButton>
 </template>
 ```
 
@@ -72,10 +72,10 @@ export default {}
 </script>
 
 <template>
-  <LhButton size="large">大型按钮</LhButton>
-  <LhButton>默认按钮</LhButton>
-  <LhButton size="small">小型按钮</LhButton>
-  <LhButton size="mini">迷你按钮</LhButton>
+  <LhButton size="large">大型按鈕</LhButton>
+  <LhButton>預設按鈕</LhButton>
+  <LhButton size="small">小型按鈕</LhButton>
+  <LhButton size="mini">迷你按鈕</LhButton>
 </template>
 ```
 
@@ -85,10 +85,10 @@ export default {}
 </script>
 
 <template>
-  <LhButton size="large">大型按钮</LhButton>
-  <LhButton>默认按钮</LhButton>
-  <LhButton size="small">小型按钮</LhButton>
-  <LhButton size="mini">迷你按钮</LhButton>
+  <LhButton size="large">大型按鈕</LhButton>
+  <LhButton>預設按鈕</LhButton>
+  <LhButton size="small">小型按鈕</LhButton>
+  <LhButton size="mini">迷你按鈕</LhButton>
 </template>
 ```
 
@@ -107,9 +107,9 @@ export default {}
 </script>
 
 <template>
-  <LhButton plain>朴素按钮</LhButton>
-  <LhButton type="primary" plain>主要按钮</LhButton>
-  <LhButton type="success" plain>成功按钮</LhButton>
+  <LhButton plain>朴素按鈕</LhButton>
+  <LhButton type="primary" plain>主要按鈕</LhButton>
+  <LhButton type="success" plain>成功按鈕</LhButton>
 </template>
 ```
 
@@ -119,9 +119,9 @@ export default {}
 </script>
 
 <template>
-  <LhButton plain>朴素按钮</LhButton>
-  <LhButton type="primary" plain>主要按钮</LhButton>
-  <LhButton type="success" plain>成功按钮</LhButton>
+  <LhButton plain>朴素按鈕</LhButton>
+  <LhButton type="primary" plain>主要按鈕</LhButton>
+  <LhButton type="success" plain>成功按鈕</LhButton>
 </template>
 ```
 
@@ -176,9 +176,9 @@ const loading1 = ref(false)
 
 <template>
   <!-- 點選載入 -->
-  <LhButton :loading="loading1" @click="loading1 = true">点击加载</LhButton>
+  <LhButton :loading="loading1" @click="loading1 = true">點選加载</LhButton>
   <!-- 載入中 -->
-  <LhButton type="primary" loading>加载中</LhButton>
+  <LhButton type="primary" loading>載入中</LhButton>
 </template>
 ```
 
@@ -193,9 +193,9 @@ export default {
 
 <template>
   <!-- 點選載入 -->
-  <LhButton :loading="loading1" @click="loading1 = true">点击加载</LhButton>
+  <LhButton :loading="loading1" @click="loading1 = true">點選加载</LhButton>
   <!-- 載入中 -->
-  <LhButton type="primary" loading>加载中</LhButton>
+  <LhButton type="primary" loading>載入中</LhButton>
 </template>
 ```
 
@@ -213,8 +213,8 @@ export default {
 </script>
 
 <template>
-  <LhButton disabled>禁用按钮</LhButton>
-  <LhButton type="primary" disabled>主要按钮</LhButton>
+  <LhButton disabled>停用按鈕</LhButton>
+  <LhButton type="primary" disabled>主要按鈕</LhButton>
 </template>
 ```
 
@@ -224,8 +224,8 @@ export default {}
 </script>
 
 <template>
-  <LhButton disabled>禁用按钮</LhButton>
-  <LhButton type="primary" disabled>主要按钮</LhButton>
+  <LhButton disabled>停用按鈕</LhButton>
+  <LhButton type="primary" disabled>主要按鈕</LhButton>
 </template>
 ```
 
@@ -244,7 +244,7 @@ export default {}
 
 <template>
   <!-- 區塊級按鈕 -->
-  <LhButton block>块级按钮</LhButton>
+  <LhButton block>块级按鈕</LhButton>
   <!-- 主要區塊級 -->
   <LhButton type="primary" block>主要块级</LhButton>
 </template>
@@ -257,7 +257,7 @@ export default {}
 
 <template>
   <!-- 區塊級按鈕 -->
-  <LhButton block>块级按钮</LhButton>
+  <LhButton block>块级按鈕</LhButton>
   <!-- 主要區塊級 -->
   <LhButton type="primary" block>主要块级</LhButton>
 </template>
@@ -279,8 +279,8 @@ export default {}
 </script>
 
 <template>
-  <LhButton round>圆角按钮</LhButton>
-  <LhButton type="primary" round>圆角主要</LhButton>
+  <LhButton round>圓角按鈕</LhButton>
+  <LhButton type="primary" round>圓角主要</LhButton>
 </template>
 ```
 
@@ -290,8 +290,8 @@ export default {}
 </script>
 
 <template>
-  <LhButton round>圆角按钮</LhButton>
-  <LhButton type="primary" round>圆角主要</LhButton>
+  <LhButton round>圓角按鈕</LhButton>
+  <LhButton type="primary" round>圓角主要</LhButton>
 </template>
 ```
 
@@ -315,7 +315,7 @@ export default {}
 
 <template>
   <!-- 搜尋 -->
-  <LhButton icon="search">搜索</LhButton>
+  <LhButton icon="search">搜尋</LhButton>
   <!-- 收藏 -->
   <LhButton type="primary" icon="star">收藏</LhButton>
   <!-- 自訂圖示插槽 -->
@@ -332,7 +332,7 @@ export default {}
 
 <template>
   <!-- 搜尋 -->
-  <LhButton icon="search">搜索</LhButton>
+  <LhButton icon="search">搜尋</LhButton>
   <!-- 收藏 -->
   <LhButton type="primary" icon="star">收藏</LhButton>
   <!-- 自訂圖示插槽 -->
@@ -431,7 +431,7 @@ const cerblueTheme = {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <!-- 青花瓷按鈕 -->
-    <LhButton type="primary">青花瓷按钮</LhButton>
+    <LhButton type="primary">青花瓷按鈕</LhButton>
     <!-- 成功 -->
     <LhButton type="success">成功</LhButton>
   </LhConfigProvider>
@@ -460,7 +460,7 @@ export default {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <!-- 青花瓷按鈕 -->
-    <LhButton type="primary">青花瓷按钮</LhButton>
+    <LhButton type="primary">青花瓷按鈕</LhButton>
     <!-- 成功 -->
     <LhButton type="success">成功</LhButton>
   </LhConfigProvider>
@@ -493,7 +493,7 @@ const messages = computed(() => locale.value === 'zh-CN' ? zhCN : enUS)
 <template>
   <LhConfigProvider :locale="messages">
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换至英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換至英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -519,7 +519,7 @@ export default {
 <template>
   <LhConfigProvider :locale="messages">
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换至英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換至英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -565,7 +565,7 @@ export default {
 - **鍵盤焦點環**：根元素統一提供 `:focus-visible` 焦點環（鍵盤導覽時顯示，滑鼠點選不顯示），用 `--lh-primary-color` 主題變數著色，明暗模式自動跟隨，無需額外設定
 - **圖示按鈕命名**：按鈕只有圖示沒有文字時（如圓形圖示按鈕），螢幕閱讀器無法獲知用途，必須傳 `aria-label`，該屬性會自動透傳到根元素。`icon` prop 直接傳內建圖示名稱（如 `icon="search"`）；需要圖示以外的自訂繪製時用 `icon` 插槽：
   ```vue
-  <LhButton circle aria-label="搜索">
+  <LhButton circle aria-label="搜尋">
     <template #icon>
       <LhIcon name="search" />
     </template>

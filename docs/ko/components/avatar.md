@@ -159,6 +159,7 @@ export default {}
 
 ## 이미지 로드 실패
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="실패 후 text로 폴백하고 error 이벤트 발생">
   <LhAvatar
     :src="brokenAvatarSrc"

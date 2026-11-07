@@ -159,6 +159,7 @@ export default {}
 
 ## Ошибка загрузки изображения
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="После ошибки откат к text и событие error">
   <LhAvatar
     :src="brokenAvatarSrc"

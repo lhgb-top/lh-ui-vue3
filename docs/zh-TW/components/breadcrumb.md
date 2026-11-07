@@ -18,7 +18,7 @@
 
 <template>
   <LhBreadcrumb>
-    <LhBreadcrumbItem>首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem>首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem>组件</LhBreadcrumbItem>
     <LhBreadcrumbItem>Breadcrumb</LhBreadcrumbItem>
   </LhBreadcrumb>
@@ -32,7 +32,7 @@ export default {}
 
 <template>
   <LhBreadcrumb>
-    <LhBreadcrumbItem>首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem>首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem>组件</LhBreadcrumbItem>
     <LhBreadcrumbItem>Breadcrumb</LhBreadcrumbItem>
   </LhBreadcrumb>
@@ -63,7 +63,7 @@ export default {}
 <template>
   <!-- 連結導覽 -->
   <LhBreadcrumb>
-    <LhBreadcrumbItem to="/">首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem to="/">首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/guide">指南</LhBreadcrumbItem>
     <LhBreadcrumbItem>当前页</LhBreadcrumbItem>
   </LhBreadcrumb>
@@ -83,7 +83,7 @@ export default {}
 <template>
   <!-- 連結導覽 -->
   <LhBreadcrumb>
-    <LhBreadcrumbItem to="/">首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem to="/">首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/guide">指南</LhBreadcrumbItem>
     <LhBreadcrumbItem>当前页</LhBreadcrumbItem>
   </LhBreadcrumb>
@@ -116,7 +116,7 @@ export default {}
 
 <template>
   <LhBreadcrumb separator="·">
-    <LhBreadcrumbItem to="/">首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem to="/">首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/components">组件</LhBreadcrumbItem>
     <LhBreadcrumbItem>
       <template #separator>➜</template>
@@ -133,7 +133,7 @@ export default {}
 
 <template>
   <LhBreadcrumb separator="·">
-    <LhBreadcrumbItem to="/">首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem to="/">首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/components">组件</LhBreadcrumbItem>
     <LhBreadcrumbItem>
       <template #separator>➜</template>
@@ -161,7 +161,7 @@ export default {}
 
 <template>
   <LhBreadcrumb :max-items="3">
-    <LhBreadcrumbItem to="/">首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem to="/">首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/a">一级目录 A</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/a/b">二级目录 B</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/a/b/c">三级目录 C</LhBreadcrumbItem>
@@ -177,7 +177,7 @@ export default {}
 
 <template>
   <LhBreadcrumb :max-items="3">
-    <LhBreadcrumbItem to="/">首页</LhBreadcrumbItem>
+    <LhBreadcrumbItem to="/">首頁</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/a">一级目录 A</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/a/b">二级目录 B</LhBreadcrumbItem>
     <LhBreadcrumbItem to="/a/b/c">三级目录 C</LhBreadcrumbItem>

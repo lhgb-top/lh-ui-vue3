@@ -19,8 +19,8 @@
 <template>
   <LhSteps :current="1">
     <LhStep title="研墨" />
-    <LhStep title="落笔" />
-    <LhStep title="钤印" />
+    <LhStep title="落筆" />
+    <LhStep title="鈐印" />
   </LhSteps>
 </template>
 ```
@@ -33,8 +33,8 @@ export default {}
 <template>
   <LhSteps :current="1">
     <LhStep title="研墨" />
-    <LhStep title="落笔" />
-    <LhStep title="钤印" />
+    <LhStep title="落筆" />
+    <LhStep title="鈐印" />
   </LhSteps>
 </template>
 ```
@@ -55,9 +55,9 @@ export default {}
 
 <template>
   <LhSteps :current="1">
-    <LhStep title="注册" description="填写基本信息" />
-    <LhStep title="验证" description="邮箱与手机验证" />
-    <LhStep title="开通" description="开通账号权限" />
+    <LhStep title="註冊" description="填寫基本資料" />
+    <LhStep title="驗證" description="電子郵件信箱與手機驗證" />
+    <LhStep title="開通" description="開通帳號權限" />
   </LhSteps>
 </template>
 ```
@@ -69,9 +69,9 @@ export default {}
 
 <template>
   <LhSteps :current="1">
-    <LhStep title="注册" description="填写基本信息" />
-    <LhStep title="验证" description="邮箱与手机验证" />
-    <LhStep title="开通" description="开通账号权限" />
+    <LhStep title="註冊" description="填寫基本資料" />
+    <LhStep title="驗證" description="電子郵件信箱與手機驗證" />
+    <LhStep title="開通" description="開通帳號權限" />
   </LhSteps>
 </template>
 ```
@@ -92,9 +92,9 @@ export default {}
 
 <template>
   <LhSteps :current="1">
-    <LhStep icon="user" title="注册" />
-    <LhStep icon="check" title="验证" />
-    <LhStep icon="star" title="开通" />
+    <LhStep icon="user" title="註冊" />
+    <LhStep icon="check" title="驗證" />
+    <LhStep icon="star" title="開通" />
   </LhSteps>
 </template>
 ```
@@ -106,9 +106,9 @@ export default {}
 
 <template>
   <LhSteps :current="1">
-    <LhStep icon="user" title="注册" />
-    <LhStep icon="check" title="验证" />
-    <LhStep icon="star" title="开通" />
+    <LhStep icon="user" title="註冊" />
+    <LhStep icon="check" title="驗證" />
+    <LhStep icon="star" title="開通" />
   </LhSteps>
 </template>
 ```
@@ -129,8 +129,8 @@ export default {}
 
 <template>
   <LhSteps :current="1" status="error">
-    <LhStep title="上传" />
-    <LhStep title="校验" />
+    <LhStep title="上傳" />
+    <LhStep title="校驗" />
     <LhStep title="完成" />
   </LhSteps>
 </template>
@@ -143,8 +143,8 @@ export default {}
 
 <template>
   <LhSteps :current="1" status="error">
-    <LhStep title="上传" />
-    <LhStep title="校验" />
+    <LhStep title="上傳" />
+    <LhStep title="校驗" />
     <LhStep title="完成" />
   </LhSteps>
 </template>
@@ -171,9 +171,9 @@ const current = ref(1)
 
 <template>
   <LhSteps v-model:current="current" clickable>
-    <LhStep title="选稿" description="挑选底本" />
-    <LhStep title="临摹" description="对临或背临" />
-    <LhStep title="装裱" description="上墙装裱" />
+    <LhStep title="選稿" description="挑選底本" />
+    <LhStep title="臨摹" description="對臨或背臨" />
+    <LhStep title="裝裱" description="上牆裝裱" />
   </LhSteps>
 </template>
 ```
@@ -189,9 +189,9 @@ export default {
 
 <template>
   <LhSteps v-model:current="current" clickable>
-    <LhStep title="选稿" description="挑选底本" />
-    <LhStep title="临摹" description="对临或背临" />
-    <LhStep title="装裱" description="上墙装裱" />
+    <LhStep title="選稿" description="挑選底本" />
+    <LhStep title="臨摹" description="對臨或背臨" />
+    <LhStep title="裝裱" description="上牆裝裱" />
   </LhSteps>
 </template>
 ```
@@ -212,9 +212,9 @@ export default {
 
 <template>
   <LhSteps :current="1" direction="vertical">
-    <LhStep title="起" description="起势藏锋" />
-    <LhStep title="行" description="行笔中锋" />
-    <LhStep title="收" description="收笔回锋" />
+    <LhStep title="起" description="起勢藏鋒" />
+    <LhStep title="行" description="行筆中鋒" />
+    <LhStep title="收" description="收筆迴鋒" />
   </LhSteps>
 </template>
 ```
@@ -226,9 +226,9 @@ export default {}
 
 <template>
   <LhSteps :current="1" direction="vertical">
-    <LhStep title="起" description="起势藏锋" />
-    <LhStep title="行" description="行笔中锋" />
-    <LhStep title="收" description="收笔回锋" />
+    <LhStep title="起" description="起勢藏鋒" />
+    <LhStep title="行" description="行筆中鋒" />
+    <LhStep title="收" description="收筆迴鋒" />
   </LhSteps>
 </template>
 ```
@@ -254,10 +254,10 @@ export default {}
 
 <template>
   <LhSteps :current="1">
-    <LhStep title="选稿" description="挑选底本" />
-    <LhStep title="临摹" description="对临或背临" />
-    <LhStep title="题跋" description="题款盖章" />
-    <LhStep title="装裱" description="上墙装裱" />
+    <LhStep title="選稿" description="挑選底本" />
+    <LhStep title="臨摹" description="對臨或背臨" />
+    <LhStep title="題跋" description="題款蓋章" />
+    <LhStep title="裝裱" description="上牆裝裱" />
   </LhSteps>
 </template>
 ```
@@ -269,10 +269,10 @@ export default {}
 
 <template>
   <LhSteps :current="1">
-    <LhStep title="选稿" description="挑选底本" />
-    <LhStep title="临摹" description="对临或背临" />
-    <LhStep title="题跋" description="题款盖章" />
-    <LhStep title="装裱" description="上墙装裱" />
+    <LhStep title="選稿" description="挑選底本" />
+    <LhStep title="臨摹" description="對臨或背臨" />
+    <LhStep title="題跋" description="題款蓋章" />
+    <LhStep title="裝裱" description="上牆裝裱" />
   </LhSteps>
 </template>
 ```

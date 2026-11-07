@@ -19,8 +19,8 @@
 <template>
   <LhTabs>
     <LhTabPane name="prose" label="散文">水墨散文内容。</LhTabPane>
-    <LhTabPane name="poem" label="诗词">诗词格律内容。</LhTabPane>
-    <LhTabPane name="calligraphy" label="书法">书法碑帖内容。</LhTabPane>
+    <LhTabPane name="poem" label="詩詞">诗词格律内容。</LhTabPane>
+    <LhTabPane name="calligraphy" label="書法">书法碑帖内容。</LhTabPane>
   </LhTabs>
 </template>
 ```
@@ -33,8 +33,8 @@ export default {}
 <template>
   <LhTabs>
     <LhTabPane name="prose" label="散文">水墨散文内容。</LhTabPane>
-    <LhTabPane name="poem" label="诗词">诗词格律内容。</LhTabPane>
-    <LhTabPane name="calligraphy" label="书法">书法碑帖内容。</LhTabPane>
+    <LhTabPane name="poem" label="詩詞">诗词格律内容。</LhTabPane>
+    <LhTabPane name="calligraphy" label="書法">书法碑帖内容。</LhTabPane>
   </LhTabs>
 </template>
 ```
@@ -216,7 +216,7 @@ const active = ref('mo')
 
 <template>
   <LhTabs v-model="active" type="card">
-    <LhTabPane name="zh" label="国风">国风内容。</LhTabPane>
+    <LhTabPane name="zh" label="國風">国风内容。</LhTabPane>
     <LhTabPane name="mo" label="水墨">水墨内容。</LhTabPane>
   </LhTabs>
 </template>
@@ -233,7 +233,7 @@ export default {
 
 <template>
   <LhTabs v-model="active" type="card">
-    <LhTabPane name="zh" label="国风">国风内容。</LhTabPane>
+    <LhTabPane name="zh" label="國風">国风内容。</LhTabPane>
     <LhTabPane name="mo" label="水墨">水墨内容。</LhTabPane>
   </LhTabs>
 </template>

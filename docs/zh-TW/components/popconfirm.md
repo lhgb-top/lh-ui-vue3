@@ -13,7 +13,7 @@
 
 ```vue composition
 <template>
-  <LhPopconfirm title="确定删除这条记录吗？" @confirm="onConfirm" @cancel="onCancel">
+  <LhPopconfirm title="確定刪除這筆記錄嗎？" @confirm="onConfirm" @cancel="onCancel">
     <LhButton type="danger">删除</LhButton>
   </LhPopconfirm>
 </template>
@@ -49,7 +49,7 @@ export default {
 </script>
 
 <template>
-  <LhPopconfirm title="确定删除这条记录吗？" @confirm="onConfirm" @cancel="onCancel">
+  <LhPopconfirm title="確定刪除這筆記錄嗎？" @confirm="onConfirm" @cancel="onCancel">
     <LhButton type="danger">删除</LhButton>
   </LhPopconfirm>
 </template>
@@ -77,15 +77,15 @@ export default {
 
 <template>
   <!-- 資訊語氣 -->
-  <LhPopconfirm type="info" title="查看该记录的访问日志？">
+  <LhPopconfirm type="info" title="查看該筆記錄的存取日誌？">
     <LhButton>信息</LhButton>
   </LhPopconfirm>
   <!-- 警告語氣 -->
-  <LhPopconfirm type="warning" title="该操作会通知所有成员。">
+  <LhPopconfirm type="warning" title="此操作會通知所有成員。">
     <LhButton type="warning">警告</LhButton>
   </LhPopconfirm>
   <!-- 危險語氣 -->
-  <LhPopconfirm type="danger" title="删除后不可恢复。">
+  <LhPopconfirm type="danger" title="刪除後無法復原。">
     <LhButton type="danger">危险</LhButton>
   </LhPopconfirm>
 </template>
@@ -98,15 +98,15 @@ export default {}
 
 <template>
   <!-- 資訊語氣 -->
-  <LhPopconfirm type="info" title="查看该记录的访问日志？">
+  <LhPopconfirm type="info" title="查看該筆記錄的存取日誌？">
     <LhButton>信息</LhButton>
   </LhPopconfirm>
   <!-- 警告語氣 -->
-  <LhPopconfirm type="warning" title="该操作会通知所有成员。">
+  <LhPopconfirm type="warning" title="此操作會通知所有成員。">
     <LhButton type="warning">警告</LhButton>
   </LhPopconfirm>
   <!-- 危險語氣 -->
-  <LhPopconfirm type="danger" title="删除后不可恢复。">
+  <LhPopconfirm type="danger" title="刪除後無法復原。">
     <LhButton type="danger">危险</LhButton>
   </LhPopconfirm>
 </template>
@@ -137,16 +137,16 @@ export default {}
 <template>
   <!-- 自訂文案與方位 -->
   <LhPopconfirm
-    title="归档后可在回收站恢复。"
-    confirm-text="归档"
+    title="封存後可在回收站還原。"
+    confirm-text="封存"
     cancel-text="再想想"
     placement="right"
   >
-    <LhButton>自定义文案</LhButton>
+    <LhButton>自訂文案</LhButton>
   </LhPopconfirm>
   <!-- 懸停觸發 -->
-  <LhPopconfirm title="悬停即可确认。" trigger="hover" :show-after="0" placement="bottom">
-    <LhButton>悬停触发</LhButton>
+  <LhPopconfirm title="懸停即可確認。" trigger="hover" :show-after="0" placement="bottom">
+    <LhButton>懸停觸發</LhButton>
   </LhPopconfirm>
 </template>
 ```
@@ -159,16 +159,16 @@ export default {}
 <template>
   <!-- 自訂文案與方位 -->
   <LhPopconfirm
-    title="归档后可在回收站恢复。"
-    confirm-text="归档"
+    title="封存後可在回收站還原。"
+    confirm-text="封存"
     cancel-text="再想想"
     placement="right"
   >
-    <LhButton>自定义文案</LhButton>
+    <LhButton>自訂文案</LhButton>
   </LhPopconfirm>
   <!-- 懸停觸發 -->
-  <LhPopconfirm title="悬停即可确认。" trigger="hover" :show-after="0" placement="bottom">
-    <LhButton>悬停触发</LhButton>
+  <LhPopconfirm title="懸停即可確認。" trigger="hover" :show-after="0" placement="bottom">
+    <LhButton>懸停觸發</LhButton>
   </LhPopconfirm>
 </template>
 ```
@@ -199,16 +199,16 @@ const pcVisible = ref(false)
 
 <template>
   <!-- 圖示與確認按鈕類型 -->
-  <LhPopconfirm title="确定删除这条记录吗？" show-icon confirm-button-type="primary">
+  <LhPopconfirm title="確定刪除這筆記錄嗎？" show-icon confirm-button-type="primary">
     <LhButton type="danger">带图标</LhButton>
   </LhPopconfirm>
   <!-- 停用觸發 -->
-  <LhPopconfirm title="该操作不可用。" disabled>
-    <LhButton disabled>禁用</LhButton>
+  <LhPopconfirm title="該操作不可用。" disabled>
+    <LhButton disabled>停用</LhButton>
   </LhPopconfirm>
   <!-- 受控顯隱與延遲收起 -->
-  <LhPopconfirm v-model:visible="pcVisible" title="受控气泡" :hide-after="1000">
-    <LhButton>{{ pcVisible ? '收起' : '展开' }}</LhButton>
+  <LhPopconfirm v-model:visible="pcVisible" title="受控氣泡" :hide-after="1000">
+    <LhButton>{{ pcVisible ? '收起' : '展開' }}</LhButton>
   </LhPopconfirm>
 </template>
 ```
@@ -224,16 +224,16 @@ export default {
 
 <template>
   <!-- 圖示與確認按鈕類型 -->
-  <LhPopconfirm title="确定删除这条记录吗？" show-icon confirm-button-type="primary">
+  <LhPopconfirm title="確定刪除這筆記錄嗎？" show-icon confirm-button-type="primary">
     <LhButton type="danger">带图标</LhButton>
   </LhPopconfirm>
   <!-- 停用觸發 -->
-  <LhPopconfirm title="该操作不可用。" disabled>
-    <LhButton disabled>禁用</LhButton>
+  <LhPopconfirm title="該操作不可用。" disabled>
+    <LhButton disabled>停用</LhButton>
   </LhPopconfirm>
   <!-- 受控顯隱與延遲收起 -->
-  <LhPopconfirm v-model:visible="pcVisible" title="受控气泡" :hide-after="1000">
-    <LhButton>{{ pcVisible ? '收起' : '展开' }}</LhButton>
+  <LhPopconfirm v-model:visible="pcVisible" title="受控氣泡" :hide-after="1000">
+    <LhButton>{{ pcVisible ? '收起' : '展開' }}</LhButton>
   </LhPopconfirm>
 </template>
 ```

@@ -186,7 +186,7 @@ const locale = ref('zh-CN')
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <LhIcon name="star" />
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -215,7 +215,7 @@ export default {
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <LhIcon name="star" />
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>

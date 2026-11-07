@@ -105,7 +105,7 @@ export default {
 | Name | Description | Type | Default |
 | --- | --- | --- | --- |
 | modelValue | Text content (`v-model`) | `string` | `''` |
-| options | Member options | `LhMentionOption[]` | `() => []` |
+| options | Member options | `[LhMentionOption](#type-LhMentionOption)`[] | `() => []` |
 | prefix | Trigger character | `string` | `'@'` |
 | placeholder | Placeholder | `string` | `''` |
 | disabled | Disabled | `boolean` | `false` |

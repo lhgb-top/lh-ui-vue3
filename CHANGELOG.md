@@ -80,6 +80,12 @@
 
   弹层组件（Dialog / Drawer / Loading service 等）的滚动锁定改用 `@lh-ui/share` 新模块 `lockScrollTarget` / `unlockScrollTarget`（本仓由此依赖 share ^0.5.0）：统一收口锁定目标与计数清理，修复多弹层叠加时滚动锁定残留 / 误解锁的问题。
 
+- # 文档一致性治理（第三十一轮）
+
+  - **zh-TW 繁体对齐**：29 个组件页的 DemoBlock 实例与围栏代码文案对齐（约 91 处属性差异），并将 20 个文件共 517 处残余简体按 UI 简繁对照表统一规范化，docs 站 zh-TW 页面文案与地区语言一致。
+  - **演示一致性门禁**：`pnpm docs:check-demos` 新增 `<!-- check-demos:ignore 原因 -->` 人工豁免机制（注记节的漂移不计入但汇总可见）；avatar/empty 的 `withBase` 演示（9 语言 × 2 组件）加注记——实例走站点子路径部署专属 API，围栏有意写字面量路径供消费者直接拷贝。全站漂移 188 → **0**。
+  - **API 表对齐**：Wave G 组件的 Props 表类型列从别名展开为字面量联合，`pnpm api:check` 恢复 0 漂移。
+
 - b80ee4b: 优化文档站的移动端阅读布局及长表格、代码块的横向溢出处理。
 
 ## 1.1.0

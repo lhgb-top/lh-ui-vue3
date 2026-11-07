@@ -26,8 +26,8 @@ const options1 = [
         value: 'sheji',
         label: '设计指南',
         children: [
-          { value: 'yuansze', label: '颜色' },
-          { value: 'fuziyuanze', label: '字体' },
+          { value: 'yuansze', label: '顏色' },
+          { value: 'fuziyuanze', label: '字體' },
         ],
       },
       {
@@ -41,7 +41,7 @@ const options1 = [
     label: '组件',
     children: [
       { value: 'jiben', label: '基础' },
-      { value: 'fankui', label: '反馈' },
+      { value: 'fankui', label: '回饋' },
     ],
   },
 ]
@@ -68,8 +68,8 @@ export default {
               value: 'sheji',
               label: '设计指南',
               children: [
-                { value: 'yuansze', label: '颜色' },
-                { value: 'fuziyuanze', label: '字体' },
+                { value: 'yuansze', label: '顏色' },
+                { value: 'fuziyuanze', label: '字體' },
               ],
             },
             {
@@ -83,7 +83,7 @@ export default {
           label: '组件',
           children: [
             { value: 'jiben', label: '基础' },
-            { value: 'fankui', label: '反馈' },
+            { value: 'fankui', label: '回饋' },
           ],
         },
       ],
@@ -126,7 +126,7 @@ const options2 = [
     label: '组件',
     children: [
       { value: 'jiben', label: '基础组件' },
-      { value: 'fankui', label: '反馈组件' },
+      { value: 'fankui', label: '回饋组件' },
     ],
   },
 ]
@@ -158,7 +158,7 @@ export default {
           label: '组件',
           children: [
             { value: 'jiben', label: '基础组件' },
-            { value: 'fankui', label: '反馈组件' },
+            { value: 'fankui', label: '回饋组件' },
           ],
         },
       ],
@@ -201,7 +201,7 @@ const options3 = [
     label: '组件',
     children: [
       { value: 'jiben', label: '基础组件' },
-      { value: 'fankui', label: '反馈组件', disabled: true },
+      { value: 'fankui', label: '回饋组件', disabled: true },
     ],
   },
 ]
@@ -233,7 +233,7 @@ export default {
           label: '组件',
           children: [
             { value: 'jiben', label: '基础组件' },
-            { value: 'fankui', label: '反馈组件', disabled: true },
+            { value: 'fankui', label: '回饋组件', disabled: true },
           ],
         },
       ],
@@ -291,7 +291,7 @@ const options = [
     label: '组件',
     children: [
       { value: 'jiben', label: '基础组件' },
-      { value: 'fankui', label: '反馈组件' },
+      { value: 'fankui', label: '回饋组件' },
     ],
   },
 ]
@@ -303,11 +303,11 @@ const options = [
   <!-- large -->
   <lh-cascader v-model="demoCascSize2" :options="options" size="large" placeholder="large" />
   <!-- 停用狀態 -->
-  <lh-cascader v-model="demoCascDisabled" :options="options" disabled placeholder="禁用状态" />
+  <lh-cascader v-model="demoCascDisabled" :options="options" disabled placeholder="停用狀態" />
   <!-- 唯讀狀態 -->
-  <lh-cascader v-model="demoCascReadonly" :options="options" readonly placeholder="只读状态" />
+  <lh-cascader v-model="demoCascReadonly" :options="options" readonly placeholder="只读狀態" />
   <!-- 自訂佔位符 -->
-  <lh-cascader v-model="demoCascPlaceholder" :options="options" placeholder="自定义占位符" />
+  <lh-cascader v-model="demoCascPlaceholder" :options="options" placeholder="自訂佔位符" />
   <!-- 不可清除 -->
   <lh-cascader v-model="demoCascNoClear" :options="options" :clearable="false" placeholder="不可清除" />
 </template>
@@ -338,7 +338,7 @@ export default {
           label: '组件',
           children: [
             { value: 'jiben', label: '基础组件' },
-            { value: 'fankui', label: '反馈组件' },
+            { value: 'fankui', label: '回饋组件' },
           ],
         },
       ],
@@ -353,11 +353,11 @@ export default {
   <!-- large -->
   <lh-cascader v-model="demoCascSize2" :options="options" size="large" placeholder="large" />
   <!-- 停用狀態 -->
-  <lh-cascader v-model="demoCascDisabled" :options="options" disabled placeholder="禁用状态" />
+  <lh-cascader v-model="demoCascDisabled" :options="options" disabled placeholder="停用狀態" />
   <!-- 唯讀狀態 -->
-  <lh-cascader v-model="demoCascReadonly" :options="options" readonly placeholder="只读状态" />
+  <lh-cascader v-model="demoCascReadonly" :options="options" readonly placeholder="只读狀態" />
   <!-- 自訂佔位符 -->
-  <lh-cascader v-model="demoCascPlaceholder" :options="options" placeholder="自定义占位符" />
+  <lh-cascader v-model="demoCascPlaceholder" :options="options" placeholder="自訂佔位符" />
   <!-- 不可清除 -->
   <lh-cascader v-model="demoCascNoClear" :options="options" :clearable="false" placeholder="不可清除" />
 </template>
@@ -468,7 +468,7 @@ const aliasedOptions = [
 
 <template>
   <!-- 完整路徑（預設） -->
-  <lh-cascader v-model="demoCascFullPath" :options="pathOptions" placeholder="完整路径（默认）" />
+  <lh-cascader v-model="demoCascFullPath" :options="pathOptions" placeholder="完整路径（預設）" />
   <!-- 只顯示末級 -->
   <lh-cascader v-model="demoCascAllLevels" :options="pathOptions" :show-all-levels="false" placeholder="只显示末级" />
   <!-- 分隔符號 > -->
@@ -476,11 +476,11 @@ const aliasedOptions = [
   <!-- 僅返回末級值 -->
   <lh-cascader v-model="demoCascEmit" :options="pathOptions" :emit-path="false" placeholder="仅返回末级值" />
   <!-- 任意層級可選 -->
-  <lh-cascader v-model="demoCascStrict" :options="pathOptions" check-strictly placeholder="任意层级可选" />
+  <lh-cascader v-model="demoCascStrict" :options="pathOptions" check-strictly placeholder="任意層級可选" />
   <!-- 可搜尋 -->
-  <lh-cascader v-model="demoCascFilter" :options="pathOptions" filterable placeholder="可搜索" />
+  <lh-cascader v-model="demoCascFilter" :options="pathOptions" filterable placeholder="可搜尋" />
   <!-- 多選折疊標籤 -->
-  <lh-cascader v-model="demoCascCollapse" :options="pathOptions" multiple collapse-tags placeholder="多选折叠标签" />
+  <lh-cascader v-model="demoCascCollapse" :options="pathOptions" multiple collapse-tags placeholder="多选折叠標籤" />
   <!-- 父子不連動 -->
   <lh-cascader v-model="demoCascLoose" :options="pathOptions" multiple :cascading="false" placeholder="父子不联动" />
   <!-- 欄位別名 -->
@@ -562,7 +562,7 @@ export default {
 
 <template>
   <!-- 完整路徑（預設） -->
-  <lh-cascader v-model="demoCascFullPath" :options="pathOptions" placeholder="完整路径（默认）" />
+  <lh-cascader v-model="demoCascFullPath" :options="pathOptions" placeholder="完整路径（預設）" />
   <!-- 只顯示末級 -->
   <lh-cascader v-model="demoCascAllLevels" :options="pathOptions" :show-all-levels="false" placeholder="只显示末级" />
   <!-- 分隔符號 > -->
@@ -570,11 +570,11 @@ export default {
   <!-- 僅返回末級值 -->
   <lh-cascader v-model="demoCascEmit" :options="pathOptions" :emit-path="false" placeholder="仅返回末级值" />
   <!-- 任意層級可選 -->
-  <lh-cascader v-model="demoCascStrict" :options="pathOptions" check-strictly placeholder="任意层级可选" />
+  <lh-cascader v-model="demoCascStrict" :options="pathOptions" check-strictly placeholder="任意層級可选" />
   <!-- 可搜尋 -->
-  <lh-cascader v-model="demoCascFilter" :options="pathOptions" filterable placeholder="可搜索" />
+  <lh-cascader v-model="demoCascFilter" :options="pathOptions" filterable placeholder="可搜尋" />
   <!-- 多選折疊標籤 -->
-  <lh-cascader v-model="demoCascCollapse" :options="pathOptions" multiple collapse-tags placeholder="多选折叠标签" />
+  <lh-cascader v-model="demoCascCollapse" :options="pathOptions" multiple collapse-tags placeholder="多选折叠標籤" />
   <!-- 父子不連動 -->
   <lh-cascader v-model="demoCascLoose" :options="pathOptions" multiple :cascading="false" placeholder="父子不联动" />
   <!-- 欄位別名 -->

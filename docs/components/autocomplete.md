@@ -115,7 +115,7 @@ export default {
 | 属性名 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | modelValue | 输入值（`v-model`） | `string` | `''` |
-| options | 建议选项（`label` 展示与回填，`value` 为提交值） | `LhAutocompleteOption[]` | `() => []` |
+| options | 建议选项（`label` 展示与回填，`value` 为提交值） | `[LhAutocompleteOption](#type-LhAutocompleteOption)`[] | `() => []` |
 | caseSensitive | 大小写敏感匹配 | `boolean` | `false` |
 | trim | 去除查询串首尾空白后再匹配 | `boolean` | `true` |
 | placeholder | 占位提示 | `string` | `''` |

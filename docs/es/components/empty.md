@@ -54,6 +54,7 @@ export default {}
 
 ## Imagen personalizada
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="Imagen personalizada">
   <LhEmpty :image="logoSrc" description="Aún no hay pedidos" />
 </DemoBlock>

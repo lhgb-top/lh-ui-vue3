@@ -156,7 +156,7 @@ const count = ref(0)
   <!-- 語言包設定 -->
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <!-- 佔位文字隨語言切換 -->
-    <LhInputNumber v-model="count" :placeholder="locale === 'zh-CN' ? '请输入数字' : 'Enter number'" />
+    <LhInputNumber v-model="count" :placeholder="locale === 'zh-CN' ? '請輸入數字' : 'Enter number'" />
   </LhConfigProvider>
 </template>
 ```
@@ -183,7 +183,7 @@ export default {
   <!-- 語言包設定 -->
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <!-- 佔位文字隨語言切換 -->
-    <LhInputNumber v-model="count" :placeholder="locale === 'zh-CN' ? '请输入数字' : 'Enter number'" />
+    <LhInputNumber v-model="count" :placeholder="locale === 'zh-CN' ? '請輸入數字' : 'Enter number'" />
   </LhConfigProvider>
 </template>
 ```
@@ -205,8 +205,8 @@ const value = ref<number | null>(1)
 
 <template>
   <LhInputNumber v-model="value" :step="2" />
-  <LhInputNumber v-model="value" :precision="2" placeholder="保留2位小数" />
-  <LhInputNumber v-model="value" :step="10" step-strictly placeholder="只能是10的倍数" />
+  <LhInputNumber v-model="value" :precision="2" placeholder="保留 2 位小數" />
+  <LhInputNumber v-model="value" :step="10" step-strictly placeholder="只能是 10 的倍數" />
 </template>
 ```
 
@@ -221,8 +221,8 @@ export default {
 
 <template>
   <LhInputNumber v-model="value" :step="2" />
-  <LhInputNumber v-model="value" :precision="2" placeholder="保留2位小数" />
-  <LhInputNumber v-model="value" :step="10" step-strictly placeholder="只能是10的倍数" />
+  <LhInputNumber v-model="value" :precision="2" placeholder="保留 2 位小數" />
+  <LhInputNumber v-model="value" :step="10" step-strictly placeholder="只能是 10 的倍數" />
 </template>
 ```
 
@@ -246,7 +246,7 @@ const value = ref<number | null>(1)
   <LhInputNumber v-model="value" size="small" />
   <LhInputNumber v-model="value" size="medium" />
   <LhInputNumber v-model="value" size="large" />
-  <LhInputNumber v-model="value" :controls="false" placeholder="无控制按钮" />
+  <LhInputNumber v-model="value" :controls="false" placeholder="無控制按鈕" />
 </template>
 ```
 
@@ -263,7 +263,7 @@ export default {
   <LhInputNumber v-model="value" size="small" />
   <LhInputNumber v-model="value" size="medium" />
   <LhInputNumber v-model="value" size="large" />
-  <LhInputNumber v-model="value" :controls="false" placeholder="无控制按钮" />
+  <LhInputNumber v-model="value" :controls="false" placeholder="無控制按鈕" />
 </template>
 ```
 

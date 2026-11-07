@@ -24,7 +24,7 @@
   <LhTimeline>
     <LhTimelineItem timestamp="2026-09-01">立项评审</LhTimelineItem>
     <LhTimelineItem timestamp="2026-09-15" type="success">一期交付</LhTimelineItem>
-    <LhTimelineItem timestamp="2026-09-25" type="warning">验收进行中</LhTimelineItem>
+    <LhTimelineItem timestamp="2026-09-25" type="warning">验收進行中</LhTimelineItem>
   </LhTimeline>
 </template>
 ```
@@ -38,7 +38,7 @@ export default {}
   <LhTimeline>
     <LhTimelineItem timestamp="2026-09-01">立项评审</LhTimelineItem>
     <LhTimelineItem timestamp="2026-09-15" type="success">一期交付</LhTimelineItem>
-    <LhTimelineItem timestamp="2026-09-25" type="warning">验收进行中</LhTimelineItem>
+    <LhTimelineItem timestamp="2026-09-25" type="warning">验收進行中</LhTimelineItem>
   </LhTimeline>
 </template>
 ```
@@ -77,7 +77,7 @@ export default {}
   <!-- 空心節點 -->
   <LhTimeline>
     <LhTimelineItem timestamp="Q1" hollow>未开始</LhTimelineItem>
-    <LhTimelineItem timestamp="Q2">进行中</LhTimelineItem>
+    <LhTimelineItem timestamp="Q2">進行中</LhTimelineItem>
     <LhTimelineItem timestamp="Q3" type="success">已完成</LhTimelineItem>
   </LhTimeline>
 </template>
@@ -98,7 +98,7 @@ export default {}
   <!-- 空心節點 -->
   <LhTimeline>
     <LhTimelineItem timestamp="Q1" hollow>未开始</LhTimelineItem>
-    <LhTimelineItem timestamp="Q2">进行中</LhTimelineItem>
+    <LhTimelineItem timestamp="Q2">進行中</LhTimelineItem>
     <LhTimelineItem timestamp="Q3" type="success">已完成</LhTimelineItem>
   </LhTimeline>
 </template>

@@ -120,8 +120,8 @@ export default {
 | --- | --- | --- | --- |
 | href | Link URL (omitted when disabled) | `string` | — |
 | target | Target window (e.g. `_blank`) | `string` | — |
-| type | Semantic type | `LhLinkType` | — |
-| underline | Underline variant: `always` / `hover` / `none` | `LhLinkUnderline` | `'hover'` |
+| type | Semantic type | `"default" \| "primary" \| "success" \| "warning" \| "danger" \| "info"` | — |
+| underline | Underline variant: `always` / `hover` / `none` | `"always" \| "hover" \| "none"` | `'hover'` |
 | disabled | Disabled: renders as `span` without `href` | `boolean` | `false` |
 | current | Current marker (emits `aria-current`) | `true \| "page" \| "location"` | — |
 | sx | Quick layout props | `LhSxProps` | — |

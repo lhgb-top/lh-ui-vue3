@@ -115,7 +115,7 @@ export default {
 | Name | Description | Type | Default |
 | --- | --- | --- | --- |
 | modelValue | Input value (`v-model`) | `string` | `''` |
-| options | Suggestion options | `LhAutocompleteOption[]` | `() => []` |
+| options | Suggestion options | `[LhAutocompleteOption](#type-LhAutocompleteOption)`[] | `() => []` |
 | caseSensitive | Case-sensitive matching | `boolean` | `false` |
 | trim | Trim the query before matching | `boolean` | `true` |
 | placeholder | Placeholder | `string` | `''` |

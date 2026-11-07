@@ -120,8 +120,8 @@ export default {
 | --- | --- | --- | --- |
 | href | 链接地址（`disabled` 时不渲染 `href`） | `string` | — |
 | target | 目标窗口（如 `_blank`） | `string` | — |
-| type | 语义类型 | `LhLinkType` | — |
-| underline | 下划线形态：`always` / `hover` / `none` | `LhLinkUnderline` | `'hover'` |
+| type | 语义类型 | `"default" \| "primary" \| "success" \| "warning" \| "danger" \| "info"` | — |
+| underline | 下划线形态：`always` / `hover` / `none` | `"always" \| "hover" \| "none"` | `'hover'` |
 | disabled | 禁用：渲染为 `span` 且不跳转 | `boolean` | `false` |
 | current | 当前页 / 当前位置标记（输出 `aria-current`） | `true \| "page" \| "location"` | — |
 | sx | 快速布局属性，转内联样式作用于根元素 | `LhSxProps` | — |

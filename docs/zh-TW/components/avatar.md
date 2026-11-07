@@ -26,7 +26,7 @@
   <LhAvatar
     src="https://api.dicebear.com/9.x/notionists/svg?seed=f"
     fit="cover"
-    alt="用户头像"
+    alt="使用者頭像"
   />
 </template>
 ```
@@ -43,7 +43,7 @@ export default {}
   <LhAvatar
     src="https://api.dicebear.com/9.x/notionists/svg?seed=f"
     fit="cover"
-    alt="用户头像"
+    alt="使用者頭像"
   />
 </template>
 ```
@@ -82,7 +82,7 @@ export default {}
     />
     <LhAvatar
       size="large"
-      text="圆"
+      text="圓"
     />
   </div>
 </template>
@@ -112,7 +112,7 @@ export default {}
     />
     <LhAvatar
       size="large"
-      text="圆"
+      text="圓"
     />
   </div>
 </template>
@@ -159,6 +159,7 @@ export default {}
 
 ## 圖片載入失敗
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="失敗後回退到 text 並觸發 error 事件">
   <LhAvatar
     :src="brokenAvatarSrc"
@@ -171,7 +172,7 @@ export default {}
 <template>
   <LhAvatar
     src="/broken-avatar.png"
-    text="备"
+    text="備"
     @error="onError"
   />
 </template>
@@ -187,7 +188,7 @@ function onError(e: Event) {
 <template>
   <LhAvatar
     src="/broken-avatar.png"
-    text="备"
+    text="備"
     @error="onError"
   />
 </template>

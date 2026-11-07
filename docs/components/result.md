@@ -135,7 +135,7 @@ export default {
 
 | 属性名 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| status | 结果状态：`success` / `warning` / `info` / `error` | `LhResultStatus` | `'info'` |
+| status | 结果状态：`success` / `warning` / `info` / `error` | `"success" \| "warning" \| "info" \| "error"` | `'info'` |
 | icon | 自定义图标名（覆盖状态默认图标，传空串表示不显示图标） | `string` | — |
 | iconSize | 图标尺寸 | `string \| number` | `64` |
 | title | 标题（也可用 `title` 插槽） | `string` | `''` |

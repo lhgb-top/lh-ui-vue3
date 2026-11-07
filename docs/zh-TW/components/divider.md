@@ -50,7 +50,7 @@ export default {}
 <template>
   <!-- 垂直分隔線 -->
   <div>
-    <span>首页</span>
+    <span>首頁</span>
     <LhDivider direction="vertical" />
     <span>列表</span>
     <LhDivider direction="vertical" />
@@ -67,7 +67,7 @@ export default {}
 <template>
   <!-- 垂直分隔線 -->
   <div>
-    <span>首页</span>
+    <span>首頁</span>
     <LhDivider direction="vertical" />
     <span>列表</span>
     <LhDivider direction="vertical" />
@@ -124,7 +124,7 @@ export default {}
 <template>
   <LhDivider dashed />
   <LhDivider dashed>虚线与文案可组合</LhDivider>
-  <LhDivider border-style="dotted">自定义边框样式（dotted）</LhDivider>
+  <LhDivider border-style="dotted">自訂邊框样式（dotted）</LhDivider>
 </template>
 ```
 
@@ -136,7 +136,7 @@ export default {}
 <template>
   <LhDivider dashed />
   <LhDivider dashed>虚线与文案可组合</LhDivider>
-  <LhDivider border-style="dotted">自定义边框样式（dotted）</LhDivider>
+  <LhDivider border-style="dotted">自訂邊框样式（dotted）</LhDivider>
 </template>
 ```
 

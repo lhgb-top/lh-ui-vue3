@@ -152,6 +152,7 @@ Text avatars automatically show the first character (first Chinese character, or
 
 ## Image Load Error
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="Fallback to text on error and trigger error event">
   <LhAvatar
     :src="brokenAvatarSrc"

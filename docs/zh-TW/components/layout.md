@@ -18,8 +18,8 @@
 
 <template>
   <LhLayout>
-    <LhLayoutHeader>页头</LhLayoutHeader>
-    <LhLayoutMain>内容区</LhLayoutMain>
+    <LhLayoutHeader>頁首</LhLayoutHeader>
+    <LhLayoutMain>內容區</LhLayoutMain>
     <LhLayoutFooter>页脚</LhLayoutFooter>
   </LhLayout>
 </template>
@@ -32,8 +32,8 @@ export default {}
 
 <template>
   <LhLayout>
-    <LhLayoutHeader>页头</LhLayoutHeader>
-    <LhLayoutMain>内容区</LhLayoutMain>
+    <LhLayoutHeader>頁首</LhLayoutHeader>
+    <LhLayoutMain>內容區</LhLayoutMain>
     <LhLayoutFooter>页脚</LhLayoutFooter>
   </LhLayout>
 </template>
@@ -59,13 +59,13 @@ export default {}
 </script>
 
 <template>
-  <LhLayout direction="horizontal">
-    <LhLayoutMain>水平并排</LhLayoutMain>
-    <LhLayoutMain>水平并排</LhLayoutMain>
+  <LhLayout direction="horizontal" style="height: 80px">
+    <LhLayoutMain>水平並排</LhLayoutMain>
+    <LhLayoutMain>水平並排</LhLayoutMain>
   </LhLayout>
-  <LhLayout direction="vertical">
-    <LhLayoutMain>垂直堆叠</LhLayoutMain>
-    <LhLayoutMain>垂直堆叠</LhLayoutMain>
+  <LhLayout direction="vertical" style="height: 140px">
+    <LhLayoutMain>垂直堆疊</LhLayoutMain>
+    <LhLayoutMain>垂直堆疊</LhLayoutMain>
   </LhLayout>
 </template>
 ```
@@ -76,13 +76,13 @@ export default {}
 </script>
 
 <template>
-  <LhLayout direction="horizontal">
-    <LhLayoutMain>水平并排</LhLayoutMain>
-    <LhLayoutMain>水平并排</LhLayoutMain>
+  <LhLayout direction="horizontal" style="height: 80px">
+    <LhLayoutMain>水平並排</LhLayoutMain>
+    <LhLayoutMain>水平並排</LhLayoutMain>
   </LhLayout>
-  <LhLayout direction="vertical">
-    <LhLayoutMain>垂直堆叠</LhLayoutMain>
-    <LhLayoutMain>垂直堆叠</LhLayoutMain>
+  <LhLayout direction="vertical" style="height: 140px">
+    <LhLayoutMain>垂直堆疊</LhLayoutMain>
+    <LhLayoutMain>垂直堆疊</LhLayoutMain>
   </LhLayout>
 </template>
 ```
@@ -105,10 +105,10 @@ export default {}
 
 <template>
   <LhLayout>
-    <LhLayoutHeader>页头</LhLayoutHeader>
+    <LhLayoutHeader>頁首</LhLayoutHeader>
     <LhLayout>
-      <LhLayoutAside :width="140" aria-label="侧边导航">侧栏</LhLayoutAside>
-      <LhLayoutMain>内容区</LhLayoutMain>
+      <LhLayoutAside :width="140" aria-label="側邊導覽">側欄</LhLayoutAside>
+      <LhLayoutMain>內容區</LhLayoutMain>
     </LhLayout>
   </LhLayout>
 </template>
@@ -121,10 +121,10 @@ export default {}
 
 <template>
   <LhLayout>
-    <LhLayoutHeader>页头</LhLayoutHeader>
+    <LhLayoutHeader>頁首</LhLayoutHeader>
     <LhLayout>
-      <LhLayoutAside :width="140" aria-label="侧边导航">侧栏</LhLayoutAside>
-      <LhLayoutMain>内容区</LhLayoutMain>
+      <LhLayoutAside :width="140" aria-label="側邊導覽">側欄</LhLayoutAside>
+      <LhLayoutMain>內容區</LhLayoutMain>
     </LhLayout>
   </LhLayout>
 </template>

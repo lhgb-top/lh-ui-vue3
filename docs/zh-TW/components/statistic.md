@@ -16,7 +16,7 @@
 </script>
 
 <template>
-  <LhStatistic title="年访问量" :value="2384712" />
+  <LhStatistic title="年造訪量" :value="2384712" />
 </template>
 ```
 
@@ -26,7 +26,7 @@ export default {}
 </script>
 
 <template>
-  <LhStatistic title="年访问量" :value="2384712" />
+  <LhStatistic title="年造訪量" :value="2384712" />
 </template>
 ```
 
@@ -53,8 +53,8 @@ export default {}
 
 <template>
   <div style="display: flex; gap: 48px">
-    <LhStatistic title="评分" :value="4.8471" :precision="2" />
-    <LhStatistic title="编号" :value="8899001" separator="" />
+    <LhStatistic title="評分" :value="4.8471" :precision="2" />
+    <LhStatistic title="編號" :value="8899001" separator="" />
   </div>
 </template>
 ```
@@ -66,8 +66,8 @@ export default {}
 
 <template>
   <div style="display: flex; gap: 48px">
-    <LhStatistic title="评分" :value="4.8471" :precision="2" />
-    <LhStatistic title="编号" :value="8899001" separator="" />
+    <LhStatistic title="評分" :value="4.8471" :precision="2" />
+    <LhStatistic title="編號" :value="8899001" separator="" />
   </div>
 </template>
 ```
@@ -97,8 +97,8 @@ export default {}
 
 <template>
   <div style="display: flex; gap: 48px">
-    <LhStatistic title="成交额" :value="128600" prefix="¥" suffix="元" />
-    <LhStatistic title="增长率" :value="12.6" :precision="1" suffix="%" />
+    <LhStatistic title="成交額" :value="128600" prefix="¥" suffix="元" />
+    <LhStatistic title="成長率" :value="12.6" :precision="1" suffix="%" />
   </div>
 </template>
 ```
@@ -110,8 +110,8 @@ export default {}
 
 <template>
   <div style="display: flex; gap: 48px">
-    <LhStatistic title="成交额" :value="128600" prefix="¥" suffix="元" />
-    <LhStatistic title="增长率" :value="12.6" :precision="1" suffix="%" />
+    <LhStatistic title="成交額" :value="128600" prefix="¥" suffix="元" />
+    <LhStatistic title="成長率" :value="12.6" :precision="1" suffix="%" />
   </div>
 </template>
 ```
@@ -132,7 +132,7 @@ value 傳入無法解析的字串時按原文展示，可用於超大數或特�
 </script>
 
 <template>
-  <LhStatistic title="星辰" value="不可计数" />
+  <LhStatistic title="星辰" value="不可計數" />
 </template>
 ```
 
@@ -142,7 +142,7 @@ export default {}
 </script>
 
 <template>
-  <LhStatistic title="星辰" value="不可计数" />
+  <LhStatistic title="星辰" value="不可計數" />
 </template>
 ```
 

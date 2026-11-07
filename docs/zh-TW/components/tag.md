@@ -18,9 +18,9 @@ import { LhTag } from '@lh-ui/vue3'
 </script>
 
 <template>
-  <LhTag>标签一</LhTag>
-  <LhTag>标签二</LhTag>
-  <LhTag>标签三</LhTag>
+  <LhTag>標籤一</LhTag>
+  <LhTag>標籤二</LhTag>
+  <LhTag>標籤三</LhTag>
 </template>
 ```
 
@@ -34,9 +34,9 @@ export default {
 </script>
 
 <template>
-  <LhTag>标签一</LhTag>
-  <LhTag>标签二</LhTag>
-  <LhTag>标签三</LhTag>
+  <LhTag>標籤一</LhTag>
+  <LhTag>標籤二</LhTag>
+  <LhTag>標籤三</LhTag>
 </template>
 ```
 
@@ -55,11 +55,11 @@ export default {
 </script>
 
 <template>
-  <LhTag type="primary">主要标签</LhTag>
-  <LhTag type="success">成功标签</LhTag>
-  <LhTag type="warning">警告标签</LhTag>
-  <LhTag type="danger">危险标签</LhTag>
-  <LhTag type="info">信息标签</LhTag>
+  <LhTag type="primary">主要標籤</LhTag>
+  <LhTag type="success">成功標籤</LhTag>
+  <LhTag type="warning">警告標籤</LhTag>
+  <LhTag type="danger">危险標籤</LhTag>
+  <LhTag type="info">信息標籤</LhTag>
 </template>
 ```
 
@@ -69,11 +69,11 @@ export default {}
 </script>
 
 <template>
-  <LhTag type="primary">主要标签</LhTag>
-  <LhTag type="success">成功标签</LhTag>
-  <LhTag type="warning">警告标签</LhTag>
-  <LhTag type="danger">危险标签</LhTag>
-  <LhTag type="info">信息标签</LhTag>
+  <LhTag type="primary">主要標籤</LhTag>
+  <LhTag type="success">成功標籤</LhTag>
+  <LhTag type="warning">警告標籤</LhTag>
+  <LhTag type="danger">危险標籤</LhTag>
+  <LhTag type="info">信息標籤</LhTag>
 </template>
 ```
 
@@ -90,9 +90,9 @@ export default {}
 </script>
 
 <template>
-  <LhTag size="small">小标签</LhTag>
-  <LhTag size="medium">中标签</LhTag>
-  <LhTag size="large">大标签</LhTag>
+  <LhTag size="small">小標籤</LhTag>
+  <LhTag size="medium">中標籤</LhTag>
+  <LhTag size="large">大標籤</LhTag>
 </template>
 ```
 
@@ -102,9 +102,9 @@ export default {}
 </script>
 
 <template>
-  <LhTag size="small">小标签</LhTag>
-  <LhTag size="medium">中标签</LhTag>
-  <LhTag size="large">大标签</LhTag>
+  <LhTag size="small">小標籤</LhTag>
+  <LhTag size="medium">中標籤</LhTag>
+  <LhTag size="large">大標籤</LhTag>
 </template>
 ```
 
@@ -125,9 +125,9 @@ const show2 = ref(true)
 </script>
 
 <template>
-  <LhTag v-if="show1" closable @close="show1 = false">标签一</LhTag>
-  <LhTag v-if="show2" type="primary" closable @close="show2 = false">标签二</LhTag>
-  <LhTag disabled>禁用标签</LhTag>
+  <LhTag v-if="show1" closable @close="show1 = false">標籤一</LhTag>
+  <LhTag v-if="show2" type="primary" closable @close="show2 = false">標籤二</LhTag>
+  <LhTag disabled>停用標籤</LhTag>
 </template>
 ```
 
@@ -144,8 +144,8 @@ export default {
 </script>
 
 <template>
-  <LhTag v-if="show1" closable @close="show1 = false">标签一</LhTag>
-  <LhTag v-if="show2" type="primary" closable @close="show2 = false">标签二</LhTag>
+  <LhTag v-if="show1" closable @close="show1 = false">標籤一</LhTag>
+  <LhTag v-if="show2" type="primary" closable @close="show2 = false">標籤二</LhTag>
 </template>
 ```
 
@@ -162,9 +162,9 @@ export default {
 </script>
 
 <template>
-  <LhTag round>圆角标签</LhTag>
-  <LhTag hit>标记标签</LhTag>
-  <LhTag round hit>圆角标记</LhTag>
+  <LhTag round>圓角標籤</LhTag>
+  <LhTag hit>标记標籤</LhTag>
+  <LhTag round hit>圓角标记</LhTag>
 </template>
 ```
 
@@ -174,9 +174,9 @@ export default {}
 </script>
 
 <template>
-  <LhTag round>圆角标签</LhTag>
-  <LhTag hit>标记标签</LhTag>
-  <LhTag round hit>圆角标记</LhTag>
+  <LhTag round>圓角標籤</LhTag>
+  <LhTag hit>标记標籤</LhTag>
+  <LhTag round hit>圓角标记</LhTag>
 </template>
 ```
 
@@ -207,7 +207,7 @@ const songhuaTheme = {
 <template>
   <!-- 局部主題：松花綠 -->
   <LhConfigProvider :theme-vars="songhuaTheme">
-    <LhTag type="primary">松花绿标签</LhTag>
+    <LhTag type="primary">松花绿標籤</LhTag>
     <LhTag type="success">成功</LhTag>
   </LhConfigProvider>
 </template>
@@ -234,7 +234,7 @@ export default {
 <template>
   <!-- 局部主題：松花綠 -->
   <LhConfigProvider :theme-vars="songhuaTheme">
-    <LhTag type="primary">松花绿标签</LhTag>
+    <LhTag type="primary">松花绿標籤</LhTag>
     <LhTag type="success">成功</LhTag>
   </LhConfigProvider>
 </template>
@@ -268,9 +268,9 @@ const locale = ref('zh-CN')
 <template>
   <!-- 透過 ConfigProvider 切換語言包 -->
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
-    <LhTag>{{ locale === 'zh-CN' ? '标签' : 'Tag' }}</LhTag>
+    <LhTag>{{ locale === 'zh-CN' ? '標籤' : 'Tag' }}</LhTag>
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -297,9 +297,9 @@ export default {
 <template>
   <!-- 透過 ConfigProvider 切換語言包 -->
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
-    <LhTag>{{ locale === 'zh-CN' ? '标签' : 'Tag' }}</LhTag>
+    <LhTag>{{ locale === 'zh-CN' ? '標籤' : 'Tag' }}</LhTag>
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>

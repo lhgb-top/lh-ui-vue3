@@ -159,6 +159,7 @@ L'avatar textuel affiche automatiquement le premier caractère (premier caractè
 
 ## Échec de chargement de l'image
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="En cas d'échec, repli vers text et émission de l'événement error">
   <LhAvatar
     :src="brokenAvatarSrc"

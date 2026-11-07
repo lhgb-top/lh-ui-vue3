@@ -112,15 +112,15 @@ function onContextCommand(command: string | number | undefined) {
 <template>
   <!-- 懸停觸發 -->
   <LhDropdown trigger="hover" @command="onHoverCommand">
-    <LhButton>{{ hoverLabel || '悬停触发' }} ▾</LhButton>
+    <LhButton>{{ hoverLabel || '懸停觸發' }} ▾</LhButton>
     <template #dropdown>
-      <LhDropdownItem command="hover-1">选项一</LhDropdownItem>
-      <LhDropdownItem command="hover-2">选项二</LhDropdownItem>
+      <LhDropdownItem command="hover-1">選項一</LhDropdownItem>
+      <LhDropdownItem command="hover-2">選項二</LhDropdownItem>
     </template>
   </LhDropdown>
   <!-- 右鍵觸發 -->
   <LhDropdown trigger="contextmenu" @command="onContextCommand">
-    <LhButton>{{ contextLabel || '右键触发' }} ▾</LhButton>
+    <LhButton>{{ contextLabel || '右键觸發' }} ▾</LhButton>
     <template #dropdown>
       <LhDropdownItem command="ctx-1">刷新</LhDropdownItem>
       <LhDropdownItem command="ctx-2">复制</LhDropdownItem>
@@ -149,15 +149,15 @@ export default {
 <template>
   <!-- 懸停觸發 -->
   <LhDropdown trigger="hover" @command="onHoverCommand">
-    <LhButton>{{ hoverLabel || '悬停触发' }} ▾</LhButton>
+    <LhButton>{{ hoverLabel || '懸停觸發' }} ▾</LhButton>
     <template #dropdown>
-      <LhDropdownItem command="hover-1">选项一</LhDropdownItem>
-      <LhDropdownItem command="hover-2">选项二</LhDropdownItem>
+      <LhDropdownItem command="hover-1">選項一</LhDropdownItem>
+      <LhDropdownItem command="hover-2">選項二</LhDropdownItem>
     </template>
   </LhDropdown>
   <!-- 右鍵觸發 -->
   <LhDropdown trigger="contextmenu" @command="onContextCommand">
-    <LhButton>{{ contextLabel || '右键触发' }} ▾</LhButton>
+    <LhButton>{{ contextLabel || '右键觸發' }} ▾</LhButton>
     <template #dropdown>
       <LhDropdownItem command="ctx-1">刷新</LhDropdownItem>
       <LhDropdownItem command="ctx-2">复制</LhDropdownItem>
@@ -199,7 +199,7 @@ function onActionCommand(command: string | number | undefined) {
       <LhDropdownItem command="export">导出</LhDropdownItem>
       <LhDropdownItem command="import">导入</LhDropdownItem>
       <LhDropdownItem divided command="audit">审计日志</LhDropdownItem>
-      <LhDropdownItem disabled command="purge">清空数据</LhDropdownItem>
+      <LhDropdownItem disabled command="purge">清空資料</LhDropdownItem>
     </template>
   </LhDropdown>
 </template>
@@ -227,7 +227,7 @@ export default {
       <LhDropdownItem command="export">导出</LhDropdownItem>
       <LhDropdownItem command="import">导入</LhDropdownItem>
       <LhDropdownItem divided command="audit">审计日志</LhDropdownItem>
-      <LhDropdownItem disabled command="purge">清空数据</LhDropdownItem>
+      <LhDropdownItem disabled command="purge">清空資料</LhDropdownItem>
     </template>
   </LhDropdown>
 </template>
@@ -318,9 +318,9 @@ const menuVisible = ref(false)
     :hide-on-click="false"
     popper-class="demo-dropdown-popper"
   >
-    <LhButton>{{ menuVisible ? '收起' : '展开' }} ▾</LhButton>
+    <LhButton>{{ menuVisible ? '收起' : '展開' }} ▾</LhButton>
     <template #dropdown>
-      <LhDropdownItem command="copy">复制（选中后不收起）</LhDropdownItem>
+      <LhDropdownItem command="copy">复制（選中后不收起）</LhDropdownItem>
       <LhDropdownItem command="paste">粘贴</LhDropdownItem>
     </template>
   </LhDropdown>
@@ -343,9 +343,9 @@ export default {
     :hide-on-click="false"
     popper-class="demo-dropdown-popper"
   >
-    <LhButton>{{ menuVisible ? '收起' : '展开' }} ▾</LhButton>
+    <LhButton>{{ menuVisible ? '收起' : '展開' }} ▾</LhButton>
     <template #dropdown>
-      <LhDropdownItem command="copy">复制（选中后不收起）</LhDropdownItem>
+      <LhDropdownItem command="copy">复制（選中后不收起）</LhDropdownItem>
       <LhDropdownItem command="paste">粘贴</LhDropdownItem>
     </template>
   </LhDropdown>
@@ -371,7 +371,7 @@ export default {
   <LhDropdown teleport-target="#dropdown-zone">
     <LhButton>更多 ▾</LhButton>
     <template #dropdown>
-      <LhDropdownItem command="a">选项</LhDropdownItem>
+      <LhDropdownItem command="a">選項</LhDropdownItem>
     </template>
   </LhDropdown>
 </template>
@@ -387,7 +387,7 @@ export default {}
   <LhDropdown teleport-target="#dropdown-zone">
     <LhButton>更多 ▾</LhButton>
     <template #dropdown>
-      <LhDropdownItem command="a">选项</LhDropdownItem>
+      <LhDropdownItem command="a">選項</LhDropdownItem>
     </template>
   </LhDropdown>
 </template>

@@ -95,7 +95,7 @@ export default {
 | Name | Description | Type | Default |
 | --- | --- | --- | --- |
 | modelValue | Color value (`v-model`, hex or `rgb()`, emitted per `format`) | `string` | `''` |
-| format | Output format: `hex` / `rgb` | `LhColorFormat` | `'hex'` |
+| format | Output format: `hex` / `rgb` | `"hex" \| "rgb"` | `'hex'` |
 | showAlpha | Alpha channel (8-digit hex / `rgba()` output) | `boolean` | `false` |
 | predefine | Predefined swatches | `string[]` | `() => []` |
 | size | Size | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | `'medium'` |

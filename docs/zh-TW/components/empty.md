@@ -38,7 +38,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty description="搜索结果为空" />
+  <LhEmpty description="搜尋結果為空" />
 </template>
 ```
 
@@ -48,12 +48,13 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty description="搜索结果为空" />
+  <LhEmpty description="搜尋結果為空" />
 </template>
 ```
 
 ## 自訂圖片
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="自訂圖片">
   <LhEmpty :image="logoSrc" description="暫無訂單" />
 </DemoBlock>
@@ -63,7 +64,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.png" description="暂无订单" />
+  <LhEmpty image="/logo.png" description="暫無訂單" />
 </template>
 ```
 
@@ -73,7 +74,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty image="/logo.png" description="暂无订单" />
+  <LhEmpty image="/logo.png" description="暫無訂單" />
 </template>
 ```
 
@@ -93,7 +94,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty description="还没有收藏任何内容">
+  <LhEmpty description="還沒有收藏任何內容">
     <template #actions>
       <LhButton type="primary" size="small">去逛逛</LhButton>
       <LhButton size="small">刷新</LhButton>
@@ -108,7 +109,7 @@ export default {}
 </script>
 
 <template>
-  <LhEmpty description="还没有收藏任何内容">
+  <LhEmpty description="還沒有收藏任何內容">
     <template #actions>
       <LhButton type="primary" size="small">去逛逛</LhButton>
       <LhButton size="small">刷新</LhButton>

@@ -32,8 +32,8 @@ const formModel = reactive({
 })
 
 const formRules = {
-  name: [{ required: true, message: '请输入姓名' }],
-  email: [{ required: true, message: '请输入邮箱' }],
+  name: [{ required: true, message: '请輸入姓名' }],
+  email: [{ required: true, message: '请輸入邮箱' }],
 }
 
 async function submitForm() {
@@ -52,10 +52,10 @@ function resetForm() {
 <template>
   <LhForm ref="formRef" :model="formModel" :rules="formRules" label-width="80px">
     <LhFormItem prop="name" label="姓名" required>
-      <LhInput v-model="formModel.name" placeholder="请输入姓名" />
+      <LhInput v-model="formModel.name" placeholder="請輸入姓名" />
     </LhFormItem>
-    <LhFormItem prop="email" label="邮箱" required>
-      <LhInput v-model="formModel.email" placeholder="请输入邮箱" />
+    <LhFormItem prop="email" label="電子郵件信箱" required>
+      <LhInput v-model="formModel.email" placeholder="請輸入電子郵件信箱" />
     </LhFormItem>
     <LhFormItem>
       <LhButton type="primary" @click="submitForm">提交</LhButton>
@@ -75,8 +75,8 @@ export default {
     return {
       formModel: { name: '', email: '' },
       formRules: {
-        name: [{ required: true, message: '请输入姓名' }],
-        email: [{ required: true, message: '请输入邮箱' }],
+        name: [{ required: true, message: '请輸入姓名' }],
+        email: [{ required: true, message: '请輸入邮箱' }],
       },
     }
   },
@@ -96,10 +96,10 @@ export default {
 <template>
   <LhForm ref="formRef" :model="formModel" :rules="formRules" label-width="80px">
     <LhFormItem prop="name" label="姓名" required>
-      <LhInput v-model="formModel.name" placeholder="请输入姓名" />
+      <LhInput v-model="formModel.name" placeholder="请輸入姓名" />
     </LhFormItem>
     <LhFormItem prop="email" label="邮箱" required>
-      <LhInput v-model="formModel.email" placeholder="请输入邮箱" />
+      <LhInput v-model="formModel.email" placeholder="请輸入邮箱" />
     </LhFormItem>
     <LhFormItem>
       <LhButton type="primary" @click="submitForm">提交</LhButton>
@@ -218,7 +218,7 @@ const formModel = reactive({ name: '' })
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <LhForm :model="formModel" label-width="80px">
       <LhFormItem :label="locale === 'zh-CN' ? '姓名' : 'Name'">
-        <LhInput v-model="formModel.name" :placeholder="locale === 'zh-CN' ? '请输入姓名' : 'Enter name'" />
+        <LhInput v-model="formModel.name" :placeholder="locale === 'zh-CN' ? '請輸入姓名' : 'Enter name'" />
       </LhFormItem>
       <LhFormItem>
         <LhButton type="primary">{{ locale === 'zh-CN' ? '提交' : 'Submit' }}</LhButton>
@@ -251,7 +251,7 @@ export default {
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <LhForm :model="formModel" label-width="80px">
       <LhFormItem :label="locale === 'zh-CN' ? '姓名' : 'Name'">
-        <LhInput v-model="formModel.name" :placeholder="locale === 'zh-CN' ? '请输入姓名' : 'Enter name'" />
+        <LhInput v-model="formModel.name" :placeholder="locale === 'zh-CN' ? '請輸入姓名' : 'Enter name'" />
       </LhFormItem>
       <LhFormItem>
         <LhButton type="primary">{{ locale === 'zh-CN' ? '提交' : 'Submit' }}</LhButton>
@@ -284,7 +284,7 @@ const fpModel = reactive({ name: '', city: '' })
 
 <template>
   <LhForm :model="fpModel" label-position="top" inline>
-    <LhFormItem prop="name" label="名称" required>
+    <LhFormItem prop="name" label="名稱" required>
       <LhInput v-model="fpModel.name" />
     </LhFormItem>
     <LhFormItem prop="city" label="城市">
@@ -307,7 +307,7 @@ export default {
 
 <template>
   <LhForm :model="fpModel" label-position="top" inline>
-    <LhFormItem prop="name" label="名称" required>
+    <LhFormItem prop="name" label="名稱" required>
       <LhInput v-model="fpModel.name" />
     </LhFormItem>
     <LhFormItem prop="city" label="城市">

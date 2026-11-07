@@ -1,6 +1,6 @@
 # 文档站点全面优化执行计划 / Docs Site Overhaul Plan
 
-> **状态**: 已完成（全链路交付完成，验证清单见节点 8，**待用户手动验证**）
+> **状态**: 已完成（全链路交付完成，验证清单见节点 8；第二十九/三十/三十一轮已由 AI 经用户授权代跑全链路门禁实测全绿，见 `ai/项目分析.md` §5.4 / §5.5 / §5.6）
 > **创建日期**: 2026-09-18
 > **最后更新**: 2026-09-18
 
@@ -257,22 +257,21 @@ pnpm docs:build
 ### 检查结果
 #### sx 接入（2026-09-25 复核）
 
-接入范围已从试点四件扩展到 **34 个组件，顶层样式组件全覆盖**（2026-09-25 第十七轮收官）：高频五件 + Wave A/B/C 全部新组件 + 存量 16 件（Avatar、Badge、Cascader、Checkbox、DatePicker、Descriptions、Form、InputNumber、Progress、Radio、Select、Slider、Statistic、Switch、Tag、TimePicker）。`config-provider` / `icon` 无样式根，按设计不接入。完整明细表（含 composable / SFC 内联两种接入位置）见 `ai/pt-sx-research.md` §八。
+接入范围已从试点四件扩展到 **63 个组件，顶层样式组件全覆盖**（2026-11-06 第三十轮核实口径：65 目录中 config-provider / icon 按设计不接入，明细与复核命令见 `ai/pt-sx-research.md` §八）：高频五件 + Wave A/B/C 全部新组件 + 存量 16 件 + Wave D~G 新组件按交付规范默认接入。
 
-`packages/core/shared/sx.ts` 的 `sxToStyle()` 函数始终就绪。决策背景见 `ai/pt-sx-research.md`；后续新组件按交付清单默认接入，不再有存量欠账。四个 popper 组件（Cascader / Select / DatePicker / TimePicker）与 Tooltip 一致，sx 作用于触发器根元素，文档已注明。
+`@lh-ui/share/core/shared` 的 `sxToStyle()` 函数始终就绪。决策背景见 `ai/pt-sx-research.md`；sx 无存量欠账。四个 popper 组件（Cascader / Select / DatePicker / TimePicker）与 Tooltip 一致，sx 作用于触发器根元素，文档已注明。
 
 #### ConfigProvider themeVars 文档
 - `packages/components/config-provider/src/types.ts`：已有完整的 `themeVars`, `componentTheme`, `patternComponents` 定义 ✅
 - 文档 `docs/components/config-provider.md`：已有 themeVars 示例 ✅
 
 #### Dark mode 适配
-- `packages/theme/src/common/var-dark.scss`：暗色变量完整（95行） ✅
-- 所有 CSS 变量通过 `[data-theme='dark']` 选择器覆盖 ✅
+- 暗色变量在 `@lh-ui/share/styles/theme/common/var-dark.scss`（**118 个变量**，覆盖 var.scss 190 项中全部颜色类语义变量；第三十轮 docs 站暗色实测 input/button 边框/文字/背景 token 全命中） ✅
+- 暗色经 `[data-theme='dark'], .dark` 选择器覆盖 ✅
 
 #### i18n 组件文案
-- `packages/locales/lang/zh-CN.ts`：覆盖 select、cascader、datepicker、timepicker 等组件 ✅
-- `packages/locales/lang/en-US.ts`：英文翻译完整 ✅
-- 预留语言包（ja-JP, ko-KR, de-DE, fr-FR）：使用英文作为兜底翻译 ✅
+- 十语言包真源在 `@lh-ui/share/locales/lang/`（zh-CN / en-US / ja / ko / de-DE / fr-FR / es / ru / ar / zh-TW），本仓 `packages/locale` 提供 Vue 响应式壳 ✅
+- docs 站九语言（除 de-DE 外）目录组织；第三十一轮 zh-TW 全部组件页简体残余（517 处）已规范化为繁体 ✅
 
 ### 验证命令
 ```bash
@@ -281,7 +280,7 @@ pnpm typecheck
 pnpm build
 ```
 
-### 状态: [x] 已完成（sx 18 组件接入 + i18n/dark mode 检查；sx 部分待用户验证）
+### 状态: [x] 已完成（sx 63 组件接入 + i18n/dark mode 检查）
 
 > 历史记录：本节点最初写成「检查型节点 — 无需代码改动」，与修正清单第 1 项（sx 接入）自相矛盾，且当时对 Input/Dialog 状态的描述已过时。2026-09-18 按实测修正：Button/Input/Dialog 于 09-17 接入，Tooltip 于 09-18 接入；2026-09-20 复核时接入范围已扩至 18 个组件（随 Wave A/B/C 组件落地同步接入），明细见上方「sx 接入」小节。
 
@@ -334,7 +333,7 @@ pnpm docs:build
 | 节点 5 | [x] 完成 | LhHome 增强、中国风动画、数据统计、Gallery |
 | 节点 6 | [x] 完成 | meta 标签、sitemap、robots.txt、404 页面 |
 | 节点 7 | [x] 完成 | sx/i18n/dark mode 检查 |
-| 节点 8 | [ ] 待用户验证 | lint/typecheck/build/docs:build |
+| 节点 8 | [x] 完成（第二十九/三十/三十一轮 AI 代跑实测全绿） | lint/typecheck/build/docs:build |
 
 ### 新增文件清单
 

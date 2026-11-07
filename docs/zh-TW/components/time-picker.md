@@ -256,7 +256,7 @@ const tp2 = ref(new Date())
 
 <template>
   <!-- 佔位文字 -->
-  <LhTimePicker v-model="tp1" placeholder="选择提醒时间" />
+  <LhTimePicker v-model="tp1" placeholder="選擇提醒時間" />
   <!-- 唯讀 -->
   <LhTimePicker :model-value="tp2" readonly />
 </template>
@@ -276,7 +276,7 @@ export default {
 
 <template>
   <!-- 佔位文字 -->
-  <LhTimePicker v-model="tp1" placeholder="选择提醒时间" />
+  <LhTimePicker v-model="tp1" placeholder="選擇提醒時間" />
   <!-- 唯讀 -->
   <LhTimePicker :model-value="tp2" readonly />
 </template>

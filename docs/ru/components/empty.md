@@ -54,6 +54,7 @@ export default {}
 
 ## Пользовательское изображение
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="Пользовательское изображение">
   <LhEmpty :image="logoSrc" description="Заказов пока нет" />
 </DemoBlock>

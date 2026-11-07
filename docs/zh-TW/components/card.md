@@ -46,8 +46,8 @@ export default {}
 </script>
 
 <template>
-  <LhCard shadow="hover" title="hover 阴影">悬停时出现阴影。</LhCard>
-  <LhCard shadow="never" title="无阴影">始终无阴影。</LhCard>
+  <LhCard shadow="hover" title="hover 陰影">懸停时出现陰影。</LhCard>
+  <LhCard shadow="never" title="無陰影">始终无陰影。</LhCard>
 </template>
 ```
 
@@ -57,8 +57,8 @@ export default {}
 </script>
 
 <template>
-  <LhCard shadow="hover" title="hover 阴影">悬停时出现阴影。</LhCard>
-  <LhCard shadow="never" title="无阴影">始终无阴影。</LhCard>
+  <LhCard shadow="hover" title="hover 陰影">懸停时出现陰影。</LhCard>
+  <LhCard shadow="never" title="無陰影">始终无陰影。</LhCard>
 </template>
 ```
 
@@ -80,7 +80,7 @@ export default {}
 
 <template>
   <LhCard>
-    <template #header><span>自定义头部</span></template>
+    <template #header><span>自訂头部</span></template>
     <template #extra>操作</template>
     …
   </LhCard>
@@ -94,7 +94,7 @@ export default {}
 
 <template>
   <LhCard>
-    <template #header><span>自定义头部</span></template>
+    <template #header><span>自訂头部</span></template>
     <template #extra>操作</template>
     …
   </LhCard>
@@ -167,7 +167,7 @@ function onCardClick() {
 
 <template>
   <!-- 可點選卡片 -->
-  <LhCard clickable title="点击我" @click="onCardClick">…</LhCard>
+  <LhCard clickable title="點選我" @click="onCardClick">…</LhCard>
 </template>
 ```
 
@@ -184,7 +184,7 @@ export default {
 
 <template>
   <!-- 可點選卡片 -->
-  <LhCard clickable title="点击我" @click="onCardClick">…</LhCard>
+  <LhCard clickable title="點選我" @click="onCardClick">…</LhCard>
 </template>
 ```
 
@@ -199,7 +199,7 @@ export default {
 </script>
 
 <template>
-  <LhCard title="加载中" loading />
+  <LhCard title="載入中" loading />
 </template>
 ```
 
@@ -209,7 +209,7 @@ export default {}
 </script>
 
 <template>
-  <LhCard title="加载中" loading />
+  <LhCard title="載入中" loading />
 </template>
 ```
 

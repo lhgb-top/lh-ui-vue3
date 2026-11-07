@@ -566,7 +566,7 @@ export default {
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
 | label | 标签文本（浮动标签，与 placeholder 互斥） | `string` | — |
-| labelPosition | 标签位置：float（默认，浮动标签——聚焦/有值浮到左上缺口缩小，有值失焦不回落）/ top / bottom（静态上下）/ left / right（同行内联） | `LhInputLabelPosition` | `'float'` |
+| labelPosition | 标签位置：float（默认，浮动标签——聚焦/有值浮到左上缺口缩小，有值失焦不回落）/ top / bottom（静态上下）/ left / right（同行内联） | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
 | labelWidth | 标签定宽，仅 left / right 位置生效（数字按 px，字符串原样） | `string \| number` | — |
 | themeVars | 组件级主题变量，覆盖 ConfigProvider 配置 | `{ [x: string]: string; }` | — |
 | bgPattern | 组件级背景花纹，覆盖 ConfigProvider 配置 | `string` | — |

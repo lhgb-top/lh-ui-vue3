@@ -18,7 +18,7 @@ const showBasic = () => {
 </script>
 
 <template>
-  <LhButton @click="showBasic">打开通知</LhButton>
+  <LhButton @click="showBasic">打開通知</LhButton>
 </template>
 ```
 
@@ -36,7 +36,7 @@ export default {
 </script>
 
 <template>
-  <LhButton @click="showBasic">打开通知</LhButton>
+  <LhButton @click="showBasic">打開通知</LhButton>
 </template>
 ```
 
@@ -58,7 +58,7 @@ import { LhNotification } from '@lh-ui/vue3'
 const showInfo = () => LhNotification.info({ title: '提示', content: '内容' })
 const showSuccess = () => LhNotification.success({ title: '成功', content: '备份已完成' })
 const showWarning = () => LhNotification.warning({ title: '警告', content: '存储空间不足' })
-const showDanger = () => LhNotification.danger({ title: '失败', content: '网络连接中断' })
+const showDanger = () => LhNotification.danger({ title: '失敗', content: '网络连接中断' })
 </script>
 
 <template>
@@ -87,7 +87,7 @@ export default {
       LhNotification.warning({ title: '警告', content: '存储空间不足' })
     },
     showDanger() {
-      LhNotification.danger({ title: '失败', content: '网络连接中断' })
+      LhNotification.danger({ title: '失敗', content: '网络连接中断' })
     },
   },
 }
@@ -173,7 +173,7 @@ import { LhNotification } from '@lh-ui/vue3'
 const showClickable = () => {
   LhNotification.info({
     title: '发现新版本',
-    content: '点击查看更新日志',
+    content: '點選查看更新日志',
     duration: 0,
     onClick: () => window.open('#', '_blank'),
   })
@@ -194,7 +194,7 @@ export default {
     showClickable() {
       LhNotification.info({
         title: '发现新版本',
-        content: '点击查看更新日志',
+        content: '點選查看更新日志',
         duration: 0,
         onClick: () => window.open('#', '_blank'),
       })
@@ -221,13 +221,13 @@ export default {
 <script setup lang="ts">
 import { LhNotification } from '@lh-ui/vue3'
 
-const notifyClosable = () => LhNotification.info({ title: '提示', content: '可手动关闭', showClose: true, closeLabel: '知道了，关闭' })
-const notifyNoClose = () => LhNotification.info({ title: '提示', content: '只能等待自动关闭', showClose: false })
+const notifyClosable = () => LhNotification.info({ title: '提示', content: '可手动關閉', showClose: true, closeLabel: '知道了，關閉' })
+const notifyNoClose = () => LhNotification.info({ title: '提示', content: '只能等待自动關閉', showClose: false })
 </script>
 
 <template>
-  <LhButton @click="notifyClosable">显示关闭按钮</LhButton>
-  <LhButton @click="notifyNoClose">无关闭按钮</LhButton>
+  <LhButton @click="notifyClosable">显示關閉按鈕</LhButton>
+  <LhButton @click="notifyNoClose">无關閉按鈕</LhButton>
 </template>
 ```
 
@@ -238,18 +238,18 @@ import { LhNotification } from '@lh-ui/vue3'
 export default {
   methods: {
     notifyClosable() {
-      LhNotification.info({ title: '提示', content: '可手动关闭', showClose: true, closeLabel: '知道了，关闭' })
+      LhNotification.info({ title: '提示', content: '可手动關閉', showClose: true, closeLabel: '知道了，關閉' })
     },
     notifyNoClose() {
-      LhNotification.info({ title: '提示', content: '只能等待自动关闭', showClose: false })
+      LhNotification.info({ title: '提示', content: '只能等待自动關閉', showClose: false })
     },
   },
 }
 </script>
 
 <template>
-  <LhButton @click="notifyClosable">显示关闭按钮</LhButton>
-  <LhButton @click="notifyNoClose">无关闭按钮</LhButton>
+  <LhButton @click="notifyClosable">显示關閉按鈕</LhButton>
+  <LhButton @click="notifyNoClose">无關閉按鈕</LhButton>
 </template>
 ```
 

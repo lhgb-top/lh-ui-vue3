@@ -19,7 +19,7 @@
 
 <template>
   <!-- 基礎用法 -->
-  <LhImage src="https://picsum.photos/240/140" alt="示例图片" width="240" style="width: 240px" />
+  <LhImage src="https://picsum.photos/240/140" alt="範例圖片" width="240" style="width: 240px" />
 </template>
 ```
 
@@ -30,7 +30,7 @@ export default {}
 
 <template>
   <!-- 基礎用法 -->
-  <LhImage src="https://picsum.photos/240/140" alt="示例图片" width="240" style="width: 240px" />
+  <LhImage src="https://picsum.photos/240/140" alt="範例圖片" width="240" style="width: 240px" />
 </template>
 ```
 
@@ -54,7 +54,7 @@ export default {}
   <!-- 點選預覽 -->
   <LhImage
     src="https://picsum.photos/240/140?random=2"
-    alt="可预览图片"
+    alt="可預覽圖片"
     preview
     :preview-src-list="['https://picsum.photos/600/400?random=2', 'https://picsum.photos/600/400?random=3']"
     style="width: 240px"
@@ -71,7 +71,7 @@ export default {}
   <!-- 點選預覽 -->
   <LhImage
     src="https://picsum.photos/240/140?random=2"
-    alt="可预览图片"
+    alt="可預覽圖片"
     preview
     :preview-src-list="['https://picsum.photos/600/400?random=2', 'https://picsum.photos/600/400?random=3']"
     style="width: 240px"
@@ -127,7 +127,7 @@ export default {}
       v-for="i in 4"
       :key="i"
       :src="`https://picsum.photos/240/120?random=${i}`"
-      :alt="`懒加载图片 ${i}`"
+      :alt="`Lazy 載入圖片 ${i}`"
       lazy
       style="width: 240px; display: block; margin-bottom: 8px"
     />
@@ -156,7 +156,7 @@ export default {}
       v-for="i in 4"
       :key="i"
       :src="`https://picsum.photos/240/120?random=${i}`"
-      :alt="`懒加载图片 ${i}`"
+      :alt="`Lazy 載入圖片 ${i}`"
       lazy
       style="width: 240px; display: block; margin-bottom: 8px"
     />

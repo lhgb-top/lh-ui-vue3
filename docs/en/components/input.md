@@ -599,7 +599,7 @@ export default {
 | form | — | `string` | — |
 | inputStyle | — | `{ [x: string]: string; }` | — |
 | label | Label text (floating label, mutually exclusive with placeholder) | `string` | — |
-| labelPosition | Label position: float (default, floating label——floats to the top-left notch on focus or when it has a value, stays floated after blur while a value remains) / top / bottom (statically above / below) / left / right (inline on the same row) | `LhInputLabelPosition` | `'float'` |
+| labelPosition | Label position: float (default, floating label——floats to the top-left notch on focus or when it has a value, stays floated after blur while a value remains) / top / bottom (statically above / below) / left / right (inline on the same row) | `"float" \| "top" \| "left" \| "right" \| "bottom"` | `'float'` |
 | labelWidth | Fixed label width, only effective for the left / right positions (numbers are treated as px, strings are used as-is) | `string \| number` | — |
 | themeVars | Component-level theme variables, overrides ConfigProvider | `{ [x: string]: string; }` | — |
 | bgPattern | Component-level background pattern, overrides ConfigProvider | `string` | — |

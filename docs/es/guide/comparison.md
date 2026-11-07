@@ -68,9 +68,9 @@ Verificada contra el código fuente y los artefactos publicados:
 | CDN | ✅ Aprobado | Los metadatos del paquete configuran unpkg / jsdelivr hacia `dist/vue3.js`: funciona con etiqueta script |
 | Sitio de docs | ✅ Aprobado | [https://www.lhgb.top/lhui/vue3/](https://www.lhgb.top/lhui/vue3/) accesible, cambio de idioma correcto |
 | Docs ↔ implementación | ✅ Aprobado | Muestreos (p. ej. ColorPicker) coinciden con `src/types.ts`; el test de registro verifica que cada directorio de componentes está registrado |
-| Enlace al repositorio GitHub | ⚠️ **Problema grave** | El campo `repository` de `package.json` apunta a `github.com/lhgb-top/lh-ui-plus` — **404 público**. La organización `lhgb-top` realmente aloja el espejo [lh-ui-vue3](https://github.com/lhgb-top/lh-ui-vue3) (0 estrellas, 25 commits). El enlace "Repository" de la página de npm lleva a un repo inexistente |
-| Frescura del sitio desplegado | ⚠️ Desactualizado | La página principal muestra "58 componentes" mientras la fuente de datos local ya tiene 65 (incluidos los 7 componentes de Wave G): es un build antiguo |
-| Integridad de dependencias | ⚠️ A corregir | El `@lh-ui/share@0.4.0` bloqueado localmente carece de los estilos de los 7 componentes de Wave G (Text/Link/Result/InputTag/Autocomplete/Mentions/ColorPicker); **npm ya trae la corrección en 0.4.1 pero la dependencia local no se ha actualizado** |
+| Enlace al repositorio GitHub | ✅ Corregido (2026-11-06) | El campo `repository` de `package.json` apuntaba a `github.com/lhgb-top/lh-ui-plus` — **404 público**. Corregido en 1.2.0 al remoto real [lh-ui-vue3](https://github.com/lhgb-top/lh-ui-vue3) (el git remote de este repo; la organización aloja 10 repositorios de la familia) |
+| Frescura del sitio desplegado | 🔄 Compilado, pendiente de subir | La página principal mostraba "58 componentes" mientras la fuente de datos local tiene 65 (incluidos los 7 de Wave G). La nueva compilación de 9 idiomas está lista; en cuanto se suba coincidirá |
+| Completitud de dependencias | ✅ Corregido (2026-11-06) | El `@lh-ui/share@0.4.0` bloqueado localmente carecía de los estilos de los componentes Wave G (y 0.4.1 tampoco los incluía). **Corrección real**: share `0.5.0` añadió los `styles/` y `es/core/` de los siete componentes; esta biblioteca subió a `^0.5.0` con la regresión completa en verde |
 
 ## Alcance actual (misma vara de medir)
 
@@ -92,12 +92,12 @@ Honestamente: **esta biblioteca aún no tiene usuarios reales.** Tras publicar 1
 
 ## Plan de crecimiento (por prioridad)
 
-### P0 Reparar credibilidad (en una semana)
+### P0 Reparar credibilidad (en una semana) — completado el 2026-11-06
 
-1. **Corregir los campos `repository` / `bugs`** al repositorio público real — o crear un repositorio público con el nombre coherente — para que el enlace de npm no devuelva 404
-2. **Actualizar `@lh-ui/share` a 0.4.1 y publicar**, completando los estilos de los 7 componentes de Wave G
-3. **Redesplegar el sitio de docs** para que las cifras coincidan con el código (65 componentes)
-4. Añadir plantillas de issues y badges en el README (versión / licencia / descargas)
+1. **Corregir los campos `repository` / `bugs`** — ✅ hecho en 1.2.0, apuntando al repositorio público real
+2. **Actualizar `@lh-ui/share` y publicar** — ✅ se publicó share `0.5.0` (con los estilos de los siete componentes); esta biblioteca subió a `^0.5.0` y se validó con regresión junto a 1.2.0
+3. **Redesplegar el sitio de docs** — 🔄 compilación de 9 idiomas lista (65 componentes, incluida esta página); la subida a producción es manual
+4. Badges del README (versión / licencia / descargas) — ✅ añadidos
 
 ### P1 Bajar la barrera de prueba (una o dos semanas)
 

@@ -26,13 +26,13 @@ import { LhConfigProvider, LhButton } from '@lh-ui/vue3'
 
 <template>
   <!-- 預設尺寸 -->
-  <LhButton>默认按钮</LhButton>
+  <LhButton>預設按鈕</LhButton>
   <!-- 主要按鈕（停用） -->
-  <LhButton type="primary" disabled>主要按钮</LhButton>
+  <LhButton type="primary" disabled>主要按鈕</LhButton>
   <!-- 小型尺寸 -->
   <LhConfigProvider :size="'small'">
     <!-- 小按鈕 -->
-    <LhButton>小按钮</LhButton>
+    <LhButton>小按鈕</LhButton>
     <!-- 小主要 -->
     <LhButton type="primary">小主要</LhButton>
   </LhConfigProvider>
@@ -50,13 +50,13 @@ export default {
 
 <template>
   <!-- 預設尺寸 -->
-  <LhButton>默认按钮</LhButton>
+  <LhButton>預設按鈕</LhButton>
   <!-- 主要按鈕（停用） -->
-  <LhButton type="primary" disabled>主要按钮</LhButton>
+  <LhButton type="primary" disabled>主要按鈕</LhButton>
   <!-- 小型尺寸 -->
   <LhConfigProvider :size="'small'">
     <!-- 小按鈕 -->
-    <LhButton>小按钮</LhButton>
+    <LhButton>小按鈕</LhButton>
     <!-- 小主要 -->
     <LhButton type="primary">小主要</LhButton>
   </LhConfigProvider>
@@ -81,8 +81,8 @@ import { LhConfigProvider, LhButton } from '@lh-ui/vue3'
 
 <template>
   <LhConfigProvider :theme-vars="{ 'primary-color': '#e6a23c' }">
-    <LhButton>默认</LhButton>
-    <LhButton type="primary">金色主题</LhButton>
+    <LhButton>預設</LhButton>
+    <LhButton type="primary">金色主題</LhButton>
   </LhConfigProvider>
 </template>
 ```
@@ -98,8 +98,8 @@ export default {
 
 <template>
   <LhConfigProvider :theme-vars="{ 'primary-color': '#e6a23c' }">
-    <LhButton>默认</LhButton>
-    <LhButton type="primary">金色主题</LhButton>
+    <LhButton>預設</LhButton>
+    <LhButton type="primary">金色主題</LhButton>
   </LhConfigProvider>
 </template>
 ```
@@ -127,7 +127,7 @@ import { LhConfigProvider, LhButton } from '@lh-ui/vue3'
     :component-theme="{ button: { 'primary-color': '#e6a23c' } }"
   >
     <!-- Button 金黃主題 -->
-    <LhButton type="primary">Button 金黄主题</LhButton>
+    <LhButton type="primary">Button 金黄主題</LhButton>
     <!-- Success 不受影響 -->
     <LhButton type="success">Success 不受影响</LhButton>
   </LhConfigProvider>
@@ -148,7 +148,7 @@ export default {
     :component-theme="{ button: { 'primary-color': '#e6a23c' } }"
   >
     <!-- Button 金黃主題 -->
-    <LhButton type="primary">Button 金黄主题</LhButton>
+    <LhButton type="primary">Button 金黄主題</LhButton>
     <!-- Success 不受影響 -->
     <LhButton type="success">Success 不受影响</LhButton>
   </LhConfigProvider>
@@ -229,7 +229,7 @@ function toggleLocale() {
 <template>
   <LhConfigProvider :locale="currentLocale">
     <LhButton @click="toggleLocale">
-      {{ locale === 'zh-CN' ? 'Switch to English' : '切换中文' }}
+      {{ locale === 'zh-CN' ? 'Switch to English' : '切換中文' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -260,7 +260,7 @@ export default {
 <template>
   <LhConfigProvider :locale="currentLocale">
     <LhButton @click="toggleLocale">
-      {{ locale === 'zh-CN' ? 'Switch to English' : '切换中文' }}
+      {{ locale === 'zh-CN' ? 'Switch to English' : '切換中文' }}
     </LhButton>
   </LhConfigProvider>
 </template>

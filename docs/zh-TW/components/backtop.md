@@ -73,7 +73,7 @@ export default {}
 <script setup>
 import { ref } from 'vue'
 
-const lastStop = ref('（未滚动）')
+const lastStop = ref('（未滾動）')
 
 function onScrollEnd(scrollTop) {
   lastStop.value = `${scrollTop}px`
@@ -89,7 +89,7 @@ function onScrollEnd(scrollTop) {
 <script>
 export default {
   data() {
-    return { lastStop: '（未滚动）' }
+    return { lastStop: '（未滾動）' }
   },
   methods: {
     onScrollEnd(scrollTop) {

@@ -15,7 +15,7 @@
 ```vue composition
 <template>
   <LhButton @click="basic = true">打开抽屉</LhButton>
-  <LhDrawer v-model="basic" title="订单详情">
+  <LhDrawer v-model="basic" title="訂單詳情">
     <p>这里放置抽屉主体内容。</p>
   </LhDrawer>
 </template>
@@ -37,7 +37,7 @@ export default {
 
 <template>
   <LhButton @click="basic = true">打开抽屉</LhButton>
-  <LhDrawer v-model="basic" title="订单详情">
+  <LhDrawer v-model="basic" title="訂單詳情">
     <p>这里放置抽屉主体内容。</p>
   </LhDrawer>
 </template>
@@ -79,7 +79,7 @@ function openDir(d: 'right' | 'left' | 'top' | 'bottom') {
   <!-- 打開底部抽屜 -->
   <LhButton @click="openDir('bottom')">bottom</LhButton>
   <!-- 依指定方向滑出 -->
-  <LhDrawer v-model="dirVisible" :title="`${direction} 抽屉`" :direction="direction" :size="size">
+  <LhDrawer v-model="dirVisible" :title="`${direction} 抽屜`" :direction="direction" :size="size">
     <p>当前方向：{{ direction }}</p>
   </LhDrawer>
 </template>
@@ -110,7 +110,7 @@ export default {
   <!-- 打開底部抽屜 -->
   <LhButton @click="openDir('bottom')">bottom</LhButton>
   <!-- 依指定方向滑出 -->
-  <LhDrawer v-model="dirVisible" :title="`${direction} 抽屉`" :direction="direction" :size="size">
+  <LhDrawer v-model="dirVisible" :title="`${direction} 抽屜`" :direction="direction" :size="size">
     <p>当前方向：{{ direction }}</p>
   </LhDrawer>
 </template>
@@ -143,12 +143,12 @@ const sized = ref(false)
   <!-- 打開 480px 寬抽屜 -->
   <LhButton @click="sized = true">480px 宽抽屉</LhButton>
   <!-- 固定尺寸的抽屜，底部為操作區 -->
-  <LhDrawer v-model="sized" title="筛选条件" :size="480">
-    <LhInput placeholder="按名称筛选" />
-    <LhInput placeholder="按标签筛选" />
+  <LhDrawer v-model="sized" title="篩選條件" :size="480">
+    <LhInput placeholder="依名稱篩選" />
+    <LhInput placeholder="依標籤篩選" />
     <template #footer>
       <LhButton @click="sized = false">取消</LhButton>
-      <LhButton type="primary" @click="sized = false">应用筛选</LhButton>
+      <LhButton type="primary" @click="sized = false">应用篩選</LhButton>
     </template>
   </LhDrawer>
 </template>
@@ -167,12 +167,12 @@ export default {
   <!-- 打開 480px 寬抽屜 -->
   <LhButton @click="sized = true">480px 宽抽屉</LhButton>
   <!-- 固定尺寸的抽屜，底部為操作區 -->
-  <LhDrawer v-model="sized" title="筛选条件" :size="480">
-    <LhInput placeholder="按名称筛选" />
-    <LhInput placeholder="按标签筛选" />
+  <LhDrawer v-model="sized" title="篩選條件" :size="480">
+    <LhInput placeholder="依名稱篩選" />
+    <LhInput placeholder="依標籤篩選" />
     <template #footer>
       <LhButton @click="sized = false">取消</LhButton>
-      <LhButton type="primary" @click="sized = false">应用筛选</LhButton>
+      <LhButton type="primary" @click="sized = false">应用篩選</LhButton>
     </template>
   </LhDrawer>
 </template>
@@ -219,28 +219,28 @@ const adv3 = ref(false)
 
 <template>
   <!-- 打開「僅按鈕關閉」抽屜 -->
-  <LhButton @click="adv1 = true">仅按钮关闭</LhButton>
+  <LhButton @click="adv1 = true">仅按鈕關閉</LhButton>
   <!-- 打開「不鎖定捲動」抽屜 -->
-  <LhButton @click="adv2 = true">不锁定滚动</LhButton>
+  <LhButton @click="adv2 = true">不鎖定捲動</LhButton>
   <!-- 遮罩點選與 Esc 均不關閉 -->
   <LhDrawer
     v-model="adv1"
-    title="仅按钮关闭"
+    title="僅按鈕關閉"
     :mask-closable="false"
     :show-close="false"
     :close-on-esc="false"
   >
-    <p>遮罩点击与 Esc 均不关闭，只能通过按钮关闭。</p>
+    <p>遮罩點選与 Esc 均不關閉，只能通过按鈕關閉。</p>
     <template #footer>
-      <LhButton type="primary" @click="adv1 = false">关闭</LhButton>
+      <LhButton type="primary" @click="adv1 = false">關閉</LhButton>
     </template>
   </LhDrawer>
   <!-- 開啟時頁面仍可捲動 -->
-  <LhDrawer v-model="adv2" title="不锁定滚动" :lock-scroll="false">
-    <p>抽屉打开时页面仍可滚动。</p>
+  <LhDrawer v-model="adv2" title="不鎖定捲動" :lock-scroll="false">
+    <p>抽屉打开时页面仍可滾動。</p>
   </LhDrawer>
   <!-- 掛載到指定容器 -->
-  <LhDrawer v-model="adv3" title="指定挂载容器" teleport-target="#drawer-host">
+  <LhDrawer v-model="adv3" title="指定掛載容器" teleport-target="#drawer-host">
     <p>面板被传送到 id 为 drawer-host 的容器内。</p>
   </LhDrawer>
 </template>
@@ -257,28 +257,28 @@ export default {
 
 <template>
   <!-- 打開「僅按鈕關閉」抽屜 -->
-  <LhButton @click="adv1 = true">仅按钮关闭</LhButton>
+  <LhButton @click="adv1 = true">仅按鈕關閉</LhButton>
   <!-- 打開「不鎖定捲動」抽屜 -->
-  <LhButton @click="adv2 = true">不锁定滚动</LhButton>
+  <LhButton @click="adv2 = true">不鎖定捲動</LhButton>
   <!-- 遮罩點選與 Esc 均不關閉 -->
   <LhDrawer
     v-model="adv1"
-    title="仅按钮关闭"
+    title="僅按鈕關閉"
     :mask-closable="false"
     :show-close="false"
     :close-on-esc="false"
   >
-    <p>遮罩点击与 Esc 均不关闭，只能通过按钮关闭。</p>
+    <p>遮罩點選与 Esc 均不關閉，只能通过按鈕關閉。</p>
     <template #footer>
-      <LhButton type="primary" @click="adv1 = false">关闭</LhButton>
+      <LhButton type="primary" @click="adv1 = false">關閉</LhButton>
     </template>
   </LhDrawer>
   <!-- 開啟時頁面仍可捲動 -->
-  <LhDrawer v-model="adv2" title="不锁定滚动" :lock-scroll="false">
-    <p>抽屉打开时页面仍可滚动。</p>
+  <LhDrawer v-model="adv2" title="不鎖定捲動" :lock-scroll="false">
+    <p>抽屉打开时页面仍可滾動。</p>
   </LhDrawer>
   <!-- 掛載到指定容器 -->
-  <LhDrawer v-model="adv3" title="指定挂载容器" teleport-target="#drawer-host">
+  <LhDrawer v-model="adv3" title="指定掛載容器" teleport-target="#drawer-host">
     <p>面板被传送到 id 为 drawer-host 的容器内。</p>
   </LhDrawer>
 </template>

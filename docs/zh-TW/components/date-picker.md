@@ -243,7 +243,7 @@ const dp2 = ref(new Date())
 
 <template>
   <!-- 佔位文字 -->
-  <LhDatePicker v-model="dp1" placeholder="请选择入住日期" />
+  <LhDatePicker v-model="dp1" placeholder="請選擇入住日期" />
   <!-- 唯讀 -->
   <LhDatePicker :model-value="dp2" readonly />
 </template>
@@ -263,7 +263,7 @@ export default {
 
 <template>
   <!-- 佔位文字 -->
-  <LhDatePicker v-model="dp1" placeholder="请选择入住日期" />
+  <LhDatePicker v-model="dp1" placeholder="請選擇入住日期" />
   <!-- 唯讀 -->
   <LhDatePicker :model-value="dp2" readonly />
 </template>

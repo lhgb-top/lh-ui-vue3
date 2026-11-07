@@ -159,6 +159,7 @@ El avatar de texto toma automáticamente el primer carácter (en chino, el prime
 
 ## Fallo de carga de la imagen
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="Tras el fallo, retrocede a text y dispara el evento error">
   <LhAvatar
     :src="brokenAvatarSrc"

@@ -19,8 +19,8 @@ import { LhTooltip, LhButton } from '@lh-ui/vue3'
 
 <template>
   <!-- 基礎用法 -->
-  <LhTooltip content="这是一个提示信息">
-    <LhButton>悬停显示提示</LhButton>
+  <LhTooltip content="這是一個提示資訊">
+    <LhButton>懸停显示提示</LhButton>
   </LhTooltip>
 </template>
 ```
@@ -36,8 +36,8 @@ export default {
 
 <template>
   <!-- 基礎用法 -->
-  <LhTooltip content="这是一个提示信息">
-    <LhButton>悬停显示提示</LhButton>
+  <LhTooltip content="這是一個提示資訊">
+    <LhButton>懸停显示提示</LhButton>
   </LhTooltip>
 </template>
 ```
@@ -75,11 +75,11 @@ export default {
     <LhButton>下</LhButton>
   </LhTooltip>
   <!-- 左 -->
-  <LhTooltip content="左侧提示" placement="left">
+  <LhTooltip content="左側提示" placement="left">
     <LhButton>左</LhButton>
   </LhTooltip>
   <!-- 右 -->
-  <LhTooltip content="右侧提示" placement="right">
+  <LhTooltip content="右側提示" placement="right">
     <LhButton>右</LhButton>
   </LhTooltip>
 </template>
@@ -100,11 +100,11 @@ export default {}
     <LhButton>下</LhButton>
   </LhTooltip>
   <!-- 左 -->
-  <LhTooltip content="左侧提示" placement="left">
+  <LhTooltip content="左側提示" placement="left">
     <LhButton>左</LhButton>
   </LhTooltip>
   <!-- 右 -->
-  <LhTooltip content="右侧提示" placement="right">
+  <LhTooltip content="右側提示" placement="right">
     <LhButton>右</LhButton>
   </LhTooltip>
 </template>
@@ -128,11 +128,11 @@ import { LhTooltip, LhButton } from '@lh-ui/vue3'
 
 <template>
   <!-- 延遲 1s 顯示 -->
-  <LhTooltip content="延迟1秒显示" :show-after="1000">
+  <LhTooltip content="延遲 1 秒顯示" :show-after="1000">
     <LhButton>延迟提示</LhButton>
   </LhTooltip>
   <!-- open-delay / close-delay -->
-  <LhTooltip content="进入 300ms 后显示，移出 500ms 后隐藏" :open-delay="300" :close-delay="500">
+  <LhTooltip content="進入 300ms 後顯示，移出 500ms 後隱藏" :open-delay="300" :close-delay="500">
     <LhButton>open-delay / close-delay</LhButton>
   </LhTooltip>
 </template>
@@ -149,11 +149,11 @@ export default {
 
 <template>
   <!-- 延遲 1s 顯示 -->
-  <LhTooltip content="延迟1秒显示" :show-after="1000">
+  <LhTooltip content="延遲 1 秒顯示" :show-after="1000">
     <LhButton>延迟提示</LhButton>
   </LhTooltip>
   <!-- open-delay / close-delay -->
-  <LhTooltip content="进入 300ms 后显示，移出 500ms 后隐藏" :open-delay="300" :close-delay="500">
+  <LhTooltip content="進入 300ms 後顯示，移出 500ms 後隱藏" :open-delay="300" :close-delay="500">
     <LhButton>open-delay / close-delay</LhButton>
   </LhTooltip>
 </template>
@@ -191,7 +191,7 @@ const locale = ref('zh-CN')
       <LhButton>Tooltip</LhButton>
     </LhTooltip>
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -222,7 +222,7 @@ export default {
       <LhButton>Tooltip</LhButton>
     </LhTooltip>
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -245,7 +245,7 @@ import { LhTooltip, LhButton } from '@lh-ui/vue3'
 
 <template>
   <!-- sx 間距版面配置 -->
-  <LhTooltip content="sx 作用于触发器根元素" :sx="{ mt: 2, ml: 2 }">
+  <LhTooltip content="sx 作用於觸發器根元素" :sx="{ mt: 2, ml: 2 }">
     <LhButton type="primary">上方间距 2，左侧间距 2</LhButton>
   </LhTooltip>
 </template>
@@ -262,7 +262,7 @@ export default {
 
 <template>
   <!-- sx 間距版面配置 -->
-  <LhTooltip content="sx 作用于触发器根元素" :sx="{ mt: 2, ml: 2 }">
+  <LhTooltip content="sx 作用於觸發器根元素" :sx="{ mt: 2, ml: 2 }">
     <LhButton type="primary">上方间距 2，左侧间距 2</LhButton>
   </LhTooltip>
 </template>
@@ -304,23 +304,23 @@ const manualVisible = ref(false)
 
 <template>
   <!-- 點選觸發 -->
-  <LhTooltip content="点击触发" trigger="click">
-    <LhButton>点击触发</LhButton>
+  <LhTooltip content="點選觸發" trigger="click">
+    <LhButton>點選觸發</LhButton>
   </LhTooltip>
   <!-- 聚焦觸發 -->
-  <LhTooltip content="聚焦触发" trigger="focus">
-    <LhButton>聚焦触发</LhButton>
+  <LhTooltip content="聚焦觸發" trigger="focus">
+    <LhButton>聚焦觸發</LhButton>
   </LhTooltip>
   <!-- 停用提示 -->
-  <LhTooltip content="已禁用的提示" disabled>
-    <LhButton type="info" disabled>禁用提示</LhButton>
+  <LhTooltip content="已停用的提示" disabled>
+    <LhButton type="info" disabled>停用提示</LhButton>
   </LhTooltip>
   <!-- 手動控制 -->
-  <LhTooltip content="手动控制" manual :visible="manualVisible">
-    <LhButton @click="manualVisible = !manualVisible">手动切换</LhButton>
+  <LhTooltip content="手動控制" manual :visible="manualVisible">
+    <LhButton @click="manualVisible = !manualVisible">手动切換</LhButton>
   </LhTooltip>
   <!-- 延遲隱藏 -->
-  <LhTooltip content="延迟 1 秒隐藏" :hide-after="1000">
+  <LhTooltip content="延遲 1 秒隱藏" :hide-after="1000">
     <LhButton>延迟隐藏</LhButton>
   </LhTooltip>
 </template>
@@ -342,23 +342,23 @@ export default {
 
 <template>
   <!-- 點選觸發 -->
-  <LhTooltip content="点击触发" trigger="click">
-    <LhButton>点击触发</LhButton>
+  <LhTooltip content="點選觸發" trigger="click">
+    <LhButton>點選觸發</LhButton>
   </LhTooltip>
   <!-- 聚焦觸發 -->
-  <LhTooltip content="聚焦触发" trigger="focus">
-    <LhButton>聚焦触发</LhButton>
+  <LhTooltip content="聚焦觸發" trigger="focus">
+    <LhButton>聚焦觸發</LhButton>
   </LhTooltip>
   <!-- 停用提示 -->
-  <LhTooltip content="已禁用的提示" disabled>
-    <LhButton type="info" disabled>禁用提示</LhButton>
+  <LhTooltip content="已停用的提示" disabled>
+    <LhButton type="info" disabled>停用提示</LhButton>
   </LhTooltip>
   <!-- 手動控制 -->
-  <LhTooltip content="手动控制" manual :visible="manualVisible">
-    <LhButton @click="manualVisible = !manualVisible">手动切换</LhButton>
+  <LhTooltip content="手動控制" manual :visible="manualVisible">
+    <LhButton @click="manualVisible = !manualVisible">手动切換</LhButton>
   </LhTooltip>
   <!-- 延遲隱藏 -->
-  <LhTooltip content="延迟 1 秒隐藏" :hide-after="1000">
+  <LhTooltip content="延遲 1 秒隱藏" :hide-after="1000">
     <LhButton>延迟隐藏</LhButton>
   </LhTooltip>
 </template>
@@ -397,24 +397,24 @@ import { LhTooltip, LhButton } from '@lh-ui/vue3'
 
 <template>
   <!-- 深色主題 -->
-  <LhTooltip content="深色主题" effect="dark">
-    <LhButton>深色主题</LhButton>
+  <LhTooltip content="深色主題" effect="dark">
+    <LhButton>深色主題</LhButton>
   </LhTooltip>
   <!-- 淺色主題 -->
-  <LhTooltip content="浅色主题" effect="light">
-    <LhButton>浅色主题</LhButton>
+  <LhTooltip content="淺色主題" effect="light">
+    <LhButton>淺色主題</LhButton>
   </LhTooltip>
   <!-- 自訂背景色 -->
-  <LhTooltip content="自定义背景色" bg-color="#5a3fa8">
-    <LhButton>自定义背景色</LhButton>
+  <LhTooltip content="自訂背景色" bg-color="#5a3fa8">
+    <LhButton>自訂背景色</LhButton>
   </LhTooltip>
   <!-- 最大寬度 -->
-  <LhTooltip content="这段文字较长，会被 maxWidth 限制在 160px 内自动换行显示" :max-width="160">
-    <LhButton>最大宽度 160px</LhButton>
+  <LhTooltip content="這段文字較長，會被 maxWidth 限制在 160px 內自動換行顯示" :max-width="160">
+    <LhButton>最大寬度 160px</LhButton>
   </LhTooltip>
   <!-- 自訂掛載點 -->
-  <LhTooltip content="挂载到 #app 的弹出层" teleport-target="#app">
-    <LhButton>自定义挂载点</LhButton>
+  <LhTooltip content="掛載到 #app 的彈出層" teleport-target="#app">
+    <LhButton>自訂掛載点</LhButton>
   </LhTooltip>
 </template>
 ```
@@ -430,24 +430,24 @@ export default {
 
 <template>
   <!-- 深色主題 -->
-  <LhTooltip content="深色主题" effect="dark">
-    <LhButton>深色主题</LhButton>
+  <LhTooltip content="深色主題" effect="dark">
+    <LhButton>深色主題</LhButton>
   </LhTooltip>
   <!-- 淺色主題 -->
-  <LhTooltip content="浅色主题" effect="light">
-    <LhButton>浅色主题</LhButton>
+  <LhTooltip content="淺色主題" effect="light">
+    <LhButton>淺色主題</LhButton>
   </LhTooltip>
   <!-- 自訂背景色 -->
-  <LhTooltip content="自定义背景色" bg-color="#5a3fa8">
-    <LhButton>自定义背景色</LhButton>
+  <LhTooltip content="自訂背景色" bg-color="#5a3fa8">
+    <LhButton>自訂背景色</LhButton>
   </LhTooltip>
   <!-- 最大寬度 -->
-  <LhTooltip content="这段文字较长，会被 maxWidth 限制在 160px 内自动换行显示" :max-width="160">
-    <LhButton>最大宽度 160px</LhButton>
+  <LhTooltip content="這段文字較長，會被 maxWidth 限制在 160px 內自動換行顯示" :max-width="160">
+    <LhButton>最大寬度 160px</LhButton>
   </LhTooltip>
   <!-- 自訂掛載點 -->
-  <LhTooltip content="挂载到 #app 的弹出层" teleport-target="#app">
-    <LhButton>自定义挂载点</LhButton>
+  <LhTooltip content="掛載到 #app 的彈出層" teleport-target="#app">
+    <LhButton>自訂掛載点</LhButton>
   </LhTooltip>
 </template>
 ```

@@ -159,6 +159,7 @@ export default {}
 
 ## 图片加载失败
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="失败后回退到 text 并触发 error 事件">
   <LhAvatar
     :src="brokenAvatarSrc"

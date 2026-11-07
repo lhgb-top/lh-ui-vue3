@@ -18,9 +18,9 @@
 
 <template>
   <LhSpace>
-    <LhButton>按钮一</LhButton>
-    <LhButton>按钮二</LhButton>
-    <LhButton>按钮三</LhButton>
+    <LhButton>按鈕一</LhButton>
+    <LhButton>按鈕二</LhButton>
+    <LhButton>按鈕三</LhButton>
   </LhSpace>
 </template>
 ```
@@ -32,9 +32,9 @@ export default {}
 
 <template>
   <LhSpace>
-    <LhButton>按钮一</LhButton>
-    <LhButton>按钮二</LhButton>
-    <LhButton>按钮三</LhButton>
+    <LhButton>按鈕一</LhButton>
+    <LhButton>按鈕二</LhButton>
+    <LhButton>按鈕三</LhButton>
   </LhSpace>
 </template>
 ```
@@ -54,8 +54,8 @@ export default {}
 
 <template>
   <LhSpace direction="vertical">
-    <LhButton>按钮一</LhButton>
-    <LhButton>按钮二</LhButton>
+    <LhButton>按鈕一</LhButton>
+    <LhButton>按鈕二</LhButton>
   </LhSpace>
 </template>
 ```
@@ -67,8 +67,8 @@ export default {}
 
 <template>
   <LhSpace direction="vertical">
-    <LhButton>按钮一</LhButton>
-    <LhButton>按钮二</LhButton>
+    <LhButton>按鈕一</LhButton>
+    <LhButton>按鈕二</LhButton>
   </LhSpace>
 </template>
 ```
@@ -171,7 +171,7 @@ export default {}
 <template>
   <!-- 允許換行 -->
   <LhSpace wrap>
-    <LhTag v-for="n in 12" :key="n">标签 {{ n }}</LhTag>
+    <LhTag v-for="n in 12" :key="n">標籤 {{ n }}</LhTag>
   </LhSpace>
   <!-- start 對齊 -->
   <LhSpace alignment="start">
@@ -194,7 +194,7 @@ export default {}
 <template>
   <!-- 允許換行 -->
   <LhSpace wrap>
-    <LhTag v-for="n in 12" :key="n">标签 {{ n }}</LhTag>
+    <LhTag v-for="n in 12" :key="n">標籤 {{ n }}</LhTag>
   </LhSpace>
   <!-- start 對齊 -->
   <LhSpace alignment="start">

@@ -20,7 +20,7 @@ const value = ref('')
 
 <template>
   <!-- 基礎輸入框 -->
-  <LhInput v-model="value" placeholder="请输入内容" />
+  <LhInput v-model="value" placeholder="請輸入內容" />
 </template>
 ```
 
@@ -35,7 +35,7 @@ export default {
 
 <template>
   <!-- 基礎輸入框 -->
-  <LhInput v-model="value" placeholder="请输入内容" />
+  <LhInput v-model="value" placeholder="請輸入內容" />
 </template>
 ```
 
@@ -63,9 +63,9 @@ const clearable = ref('已填充')
 </script>
 
 <template>
-  <LhInput v-model="text" placeholder="文本输入" />
-  <LhInput v-model="password" type="password" placeholder="密码输入" show-password />
-  <LhInput v-model="clearable" placeholder="可清空输入" clearable />
+  <LhInput v-model="text" placeholder="文字輸入" />
+  <LhInput v-model="password" type="password" placeholder="密碼輸入" show-password />
+  <LhInput v-model="clearable" placeholder="可清空輸入" clearable />
 </template>
 ```
 
@@ -83,9 +83,9 @@ export default {
 </script>
 
 <template>
-  <LhInput v-model="text" placeholder="文本输入" />
-  <LhInput v-model="password" type="password" placeholder="密码输入" show-password />
-  <LhInput v-model="clearable" placeholder="可清空输入" clearable />
+  <LhInput v-model="text" placeholder="文字輸入" />
+  <LhInput v-model="password" type="password" placeholder="密碼輸入" show-password />
+  <LhInput v-model="clearable" placeholder="可清空輸入" clearable />
 </template>
 ```
 
@@ -103,7 +103,7 @@ const value = ref('')
 </script>
 
 <template>
-  <LhInput v-model="value" disabled placeholder="禁用输入框" />
+  <LhInput v-model="value" disabled placeholder="停用輸入框" />
 </template>
 ```
 
@@ -117,7 +117,7 @@ export default {
 </script>
 
 <template>
-  <LhInput v-model="value" disabled placeholder="禁用输入框" />
+  <LhInput v-model="value" disabled placeholder="停用輸入框" />
 </template>
 ```
 
@@ -135,7 +135,7 @@ const value = ref('')
 </script>
 
 <template>
-  <LhInput v-model="value" :maxlength="10" show-word-limit placeholder="最多10个字" />
+  <LhInput v-model="value" :maxlength="10" show-word-limit placeholder="最多 10 個字" />
 </template>
 ```
 
@@ -149,7 +149,7 @@ export default {
 </script>
 
 <template>
-  <LhInput v-model="value" :maxlength="10" show-word-limit placeholder="最多10个字" />
+  <LhInput v-model="value" :maxlength="10" show-word-limit placeholder="最多 10 個字" />
 </template>
 ```
 
@@ -224,7 +224,7 @@ const cerblueTheme = {
 <template>
   <!-- 透過 theme-vars 自訂主題變數 -->
   <LhConfigProvider :theme-vars="cerblueTheme">
-    <LhInput placeholder="青花瓷输入框" />
+    <LhInput placeholder="青花瓷輸入框" />
   </LhConfigProvider>
 </template>
 ```
@@ -250,7 +250,7 @@ export default {
 <template>
   <!-- 透過 theme-vars 自訂主題變數 -->
   <LhConfigProvider :theme-vars="cerblueTheme">
-    <LhInput placeholder="青花瓷输入框" />
+    <LhInput placeholder="青花瓷輸入框" />
   </LhConfigProvider>
 </template>
 ```
@@ -270,9 +270,9 @@ export default {
 
 <template>
   <!-- 上方間距 2 -->
-  <LhInput placeholder="上方间距 2" :sx="{ mt: 2 }" />
+  <LhInput placeholder="上方間距 2" :sx="{ mt: 2 }" />
   <!-- 水平間距 1，下方間距 3 -->
-  <LhInput placeholder="水平间距 1，下方间距 3" :sx="{ mx: 1, mb: 3 }" />
+  <LhInput placeholder="水平間距 1，下方間距 3" :sx="{ mx: 1, mb: 3 }" />
 </template>
 ```
 
@@ -283,9 +283,9 @@ export default {}
 
 <template>
   <!-- 上方間距 2 -->
-  <LhInput placeholder="上方间距 2" :sx="{ mt: 2 }" />
+  <LhInput placeholder="上方間距 2" :sx="{ mt: 2 }" />
   <!-- 水平間距 1，下方間距 3 -->
-  <LhInput placeholder="水平间距 1，下方间距 3" :sx="{ mx: 1, mb: 3 }" />
+  <LhInput placeholder="水平間距 1，下方間距 3" :sx="{ mx: 1, mb: 3 }" />
 </template>
 ```
 
@@ -313,7 +313,7 @@ const messages = computed(() => locale.value === 'zh-CN' ? zhCN : enUS)
   <!-- 透過 ConfigProvider 注入語言包 -->
   <LhConfigProvider :locale="messages">
     <LhInput />
-    <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">切换语言</LhButton>
+    <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">切換語言</LhButton>
   </LhConfigProvider>
 </template>
 ```
@@ -344,7 +344,7 @@ export default {
   <!-- 透過 ConfigProvider 注入語言包 -->
   <LhConfigProvider :locale="messages">
     <LhInput />
-    <LhButton @click="toggleLocale">切换语言</LhButton>
+    <LhButton @click="toggleLocale">切換語言</LhButton>
   </LhConfigProvider>
 </template>
 ```
@@ -373,7 +373,7 @@ const value = ref('')
   <LhInput v-model="value" size="small" placeholder="small" />
   <LhInput v-model="value" size="medium" placeholder="medium" />
   <LhInput v-model="value" size="large" placeholder="large" />
-  <LhInput v-model="value" readonly placeholder="只读输入框" />
+  <LhInput v-model="value" readonly placeholder="唯讀輸入框" />
 </template>
 ```
 
@@ -390,7 +390,7 @@ export default {
   <LhInput v-model="value" size="small" placeholder="small" />
   <LhInput v-model="value" size="medium" placeholder="medium" />
   <LhInput v-model="value" size="large" placeholder="large" />
-  <LhInput v-model="value" readonly placeholder="只读输入框" />
+  <LhInput v-model="value" readonly placeholder="唯讀輸入框" />
 </template>
 ```
 
@@ -413,8 +413,8 @@ const value = ref('')
 </script>
 
 <template>
-  <LhInput v-model="value" prefix-icon="search" placeholder="前缀图标" />
-  <LhInput v-model="value" suffix-icon="date" placeholder="后缀图标" />
+  <LhInput v-model="value" prefix-icon="search" placeholder="前綴圖示" />
+  <LhInput v-model="value" suffix-icon="date" placeholder="後綴圖示" />
 </template>
 ```
 
@@ -428,8 +428,8 @@ export default {
 </script>
 
 <template>
-  <LhInput v-model="value" prefix-icon="search" placeholder="前缀图标" />
-  <LhInput v-model="value" suffix-icon="date" placeholder="后缀图标" />
+  <LhInput v-model="value" prefix-icon="search" placeholder="前綴圖示" />
+  <LhInput v-model="value" suffix-icon="date" placeholder="後綴圖示" />
 </template>
 ```
 
@@ -456,8 +456,8 @@ const value = ref('')
 
 <template>
   <LhInput v-model="value" autocomplete="off" native-type="text" :minlength="3" placeholder="autocomplete off" />
-  <LhInput v-model="value" autofocus placeholder="自动聚焦" />
-  <LhInput v-model="value" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" placeholder="自适应高度" />
+  <LhInput v-model="value" autofocus placeholder="自動聚焦" />
+  <LhInput v-model="value" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" placeholder="自適應高度" />
 </template>
 ```
 
@@ -472,8 +472,8 @@ export default {
 
 <template>
   <LhInput v-model="value" autocomplete="off" native-type="text" :minlength="3" placeholder="autocomplete off" />
-  <LhInput v-model="value" autofocus placeholder="自动聚焦" />
-  <LhInput v-model="value" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" placeholder="自适应高度" />
+  <LhInput v-model="value" autofocus placeholder="自動聚焦" />
+  <LhInput v-model="value" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" placeholder="自適應高度" />
 </template>
 ```
 
@@ -505,12 +505,12 @@ const value = ref('')
 </script>
 
 <template>
-  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <!-- 浮动標籤（預設 float）：聚焦或有值时浮到左上缺口 -->
   <LhInput v-model="value" label="姓名" />
-  <!-- 标签在上方 / 下方 -->
+  <!-- 標籤在上方 / 下方 -->
   <LhInput v-model="value" label="姓名" label-position="top" />
   <LhInput v-model="value" label="姓名" label-position="bottom" />
-  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <!-- 標籤在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
   <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
   <LhInput v-model="value" label="姓名" label-position="right" />
 </template>
@@ -526,12 +526,12 @@ export default {
 </script>
 
 <template>
-  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <!-- 浮动標籤（預設 float）：聚焦或有值时浮到左上缺口 -->
   <LhInput v-model="value" label="姓名" />
-  <!-- 标签在上方 / 下方 -->
+  <!-- 標籤在上方 / 下方 -->
   <LhInput v-model="value" label="姓名" label-position="top" />
   <LhInput v-model="value" label="姓名" label-position="bottom" />
-  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <!-- 標籤在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
   <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
   <LhInput v-model="value" label="姓名" label-position="right" />
 </template>

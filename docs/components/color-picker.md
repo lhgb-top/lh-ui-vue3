@@ -95,7 +95,7 @@ export default {
 | 属性名 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | modelValue | 颜色值（`v-model`，hex 或 `rgb()` 字符串，按 `format` 输出） | `string` | `''` |
-| format | 输出格式：`hex` / `rgb` | `LhColorFormat` | `'hex'` |
+| format | 输出格式：`hex` / `rgb` | `"hex" \| "rgb"` | `'hex'` |
 | showAlpha | 透明度通道（开启后输出 8 位 hex / `rgba()`） | `boolean` | `false` |
 | predefine | 预设色板 | `string[]` | `() => []` |
 | size | 尺寸 | `"small" \| "medium" \| "large" \| "mini" \| "x-large"` | `'medium'` |

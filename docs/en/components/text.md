@@ -118,8 +118,8 @@ export default {
 
 | Name | Description | Type | Default |
 | --- | --- | --- | --- |
-| level | Heading level / paragraph form: `h1`–`h6`, `p`, `caption` | `LhTextLevel` | — |
-| type | Semantic color: `default`, `secondary`, `success` / `warning` / `danger` | `LhTextType` | — |
+| level | Heading level / paragraph form: `h1`–`h6`, `p`, `caption` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "caption"` | — |
+| type | Semantic color: `default`, `secondary`, `success` / `warning` / `danger` | `"default" \| "secondary" \| "success" \| "warning" \| "danger"` | — |
 | strong | Bold | `boolean` | `false` |
 | italic | Italic | `boolean` | `false` |
 | underline | Underline | `boolean` | `false` |

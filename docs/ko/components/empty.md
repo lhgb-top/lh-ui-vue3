@@ -54,6 +54,7 @@ export default {}
 
 ## 이미지 커스터마이징
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="이미지 커스터마이징">
   <LhEmpty :image="logoSrc" description="주문이 없습니다" />
 </DemoBlock>

@@ -159,6 +159,7 @@ export default {}
 
 ## فشل تحميل الصورة
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="بعد الفشل يعود إلى text ويُطلق حدث error">
   <LhAvatar
     :src="brokenAvatarSrc"

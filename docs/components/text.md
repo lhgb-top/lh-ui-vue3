@@ -118,8 +118,8 @@ export default {
 
 | 属性名 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| level | 标题级别与段落形态：`h1`~`h6`、`p`、`caption` | `LhTextLevel` | — |
-| type | 语义色：`default` 常规、`secondary` 次要、`success` / `warning` / `danger` 状态色 | `LhTextType` | — |
+| level | 标题级别与段落形态：`h1`~`h6`、`p`、`caption` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "caption"` | — |
+| type | 语义色：`default` 常规、`secondary` 次要、`success` / `warning` / `danger` 状态色 | `"default" \| "secondary" \| "success" \| "warning" \| "danger"` | — |
 | strong | 加粗 | `boolean` | `false` |
 | italic | 斜体 | `boolean` | `false` |
 | underline | 下划线 | `boolean` | `false` |

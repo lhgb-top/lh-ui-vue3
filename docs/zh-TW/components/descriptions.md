@@ -24,13 +24,13 @@ import { LhDescriptions } from '@lh-ui/vue3'
 
 <template>
   <LhDescriptions
-    title="藏品档案"
+    title="藏品檔案"
     :column="2"
     :items="[
-      { label: '名称', value: '青花缠枝莲纹瓶' },
-      { label: '年代', value: '明永乐' },
-      { label: '类别', value: '瓷器' },
-      { label: '级别', value: '一级文物' },
+      { label: '名稱', value: '青花纏枝蓮紋瓶' },
+      { label: '年代', value: '明永樂' },
+      { label: '類別', value: '瓷器' },
+      { label: '級別', value: '一級文物' },
     ]"
   />
 </template>
@@ -47,13 +47,13 @@ export default {
 
 <template>
   <LhDescriptions
-    title="藏品档案"
+    title="藏品檔案"
     :column="2"
     :items="[
-      { label: '名称', value: '青花缠枝莲纹瓶' },
-      { label: '年代', value: '明永乐' },
-      { label: '类别', value: '瓷器' },
-      { label: '级别', value: '一级文物' },
+      { label: '名稱', value: '青花纏枝蓮紋瓶' },
+      { label: '年代', value: '明永樂' },
+      { label: '類別', value: '瓷器' },
+      { label: '級別', value: '一級文物' },
     ]"
   />
 </template>
@@ -82,11 +82,11 @@ export default {
   <LhDescriptions
     :column="3"
     :items="[
-      { label: '名称', value: '千里江山图', span: 2 },
+      { label: '名稱', value: '千里江山圖', span: 2 },
       { label: '年代', value: '北宋' },
       { label: '作者', value: '王希孟' },
-      { label: '材质', value: '绢本设色' },
-      { label: '藏地', value: '北京故宫博物院' },
+      { label: '材質', value: '絹本設色' },
+      { label: '藏地', value: '北京故宮博物院' },
     ]"
   />
 </template>
@@ -101,11 +101,11 @@ export default {}
   <LhDescriptions
     :column="3"
     :items="[
-      { label: '名称', value: '千里江山图', span: 2 },
+      { label: '名稱', value: '千里江山圖', span: 2 },
       { label: '年代', value: '北宋' },
       { label: '作者', value: '王希孟' },
-      { label: '材质', value: '绢本设色' },
-      { label: '藏地', value: '北京故宫博物院' },
+      { label: '材質', value: '絹本設色' },
+      { label: '藏地', value: '北京故宮博物院' },
     ]"
   />
 </template>
@@ -137,10 +137,10 @@ span 超出本列剩餘寬度時自動鉗制；最後一列不足會自動補位
     :column="2"
     border
     :items="[
-      { label: '名称', value: '兰亭序' },
+      { label: '名稱', value: '蘭亭序' },
       { label: '作者', value: '王羲之' },
-      { label: '年代', value: '东晋' },
-      { label: '书体', value: '行书' },
+      { label: '年代', value: '東晉' },
+      { label: '書體', value: '行書' },
     ]"
   />
 </template>
@@ -156,10 +156,10 @@ export default {}
     :column="2"
     border
     :items="[
-      { label: '名称', value: '兰亭序' },
+      { label: '名稱', value: '蘭亭序' },
       { label: '作者', value: '王羲之' },
-      { label: '年代', value: '东晋' },
-      { label: '书体', value: '行书' },
+      { label: '年代', value: '東晉' },
+      { label: '書體', value: '行書' },
     ]"
   />
 </template>
@@ -192,8 +192,8 @@ export default {}
   <LhDescriptions
     :column="1"
     :items="[
-      { label: '状态', value: '进行中' },
-      { label: '进度', value: '' },
+      { label: '狀態', value: '進行中' },
+      { label: '進度', value: '' },
     ]"
   >
     <template #item-1="{ item }">
@@ -213,8 +213,8 @@ export default {}
   <LhDescriptions
     :column="1"
     :items="[
-      { label: '状态', value: '进行中' },
-      { label: '进度', value: '' },
+      { label: '狀態', value: '進行中' },
+      { label: '進度', value: '' },
     ]"
   >
     <template #item-1="{ item }">
@@ -258,15 +258,15 @@ const locale = ref('zh-CN')
   <!-- 透過 ConfigProvider 切換語言包 -->
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <LhDescriptions
-      :title="locale === 'zh-CN' ? '藏品档案' : 'Collection Archive'"
+      :title="locale === 'zh-CN' ? '藏品檔案' : 'Collection Archive'"
       :column="2"
       :items="[
-        { label: locale === 'zh-CN' ? '名称' : 'Name', value: '青花缠枝莲纹瓶' },
-        { label: locale === 'zh-CN' ? '年代' : 'Period', value: '明永乐' },
+        { label: locale === 'zh-CN' ? '名稱' : 'Name', value: '青花纏枝蓮紋瓶' },
+        { label: locale === 'zh-CN' ? '年代' : 'Period', value: '明永樂' },
       ]"
     />
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -294,15 +294,15 @@ export default {
   <!-- 透過 ConfigProvider 切換語言包 -->
   <LhConfigProvider :locale="locale === 'zh-CN' ? zhCN : enUS">
     <LhDescriptions
-      :title="locale === 'zh-CN' ? '藏品档案' : 'Collection Archive'"
+      :title="locale === 'zh-CN' ? '藏品檔案' : 'Collection Archive'"
       :column="2"
       :items="[
-        { label: locale === 'zh-CN' ? '名称' : 'Name', value: '青花缠枝莲纹瓶' },
-        { label: locale === 'zh-CN' ? '年代' : 'Period', value: '明永乐' },
+        { label: locale === 'zh-CN' ? '名稱' : 'Name', value: '青花纏枝蓮紋瓶' },
+        { label: locale === 'zh-CN' ? '年代' : 'Period', value: '明永樂' },
       ]"
     />
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      {{ locale === 'zh-CN' ? '切换英文' : 'Switch to Chinese' }}
+      {{ locale === 'zh-CN' ? '切換英文' : 'Switch to Chinese' }}
     </LhButton>
   </LhConfigProvider>
 </template>

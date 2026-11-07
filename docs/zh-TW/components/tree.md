@@ -252,7 +252,7 @@ const chkKeys = ref(['x-1'])
 const ctrlData = [
   { key: 'x', label: '设计', children: [
     { key: 'x-1', label: '色彩' },
-    { key: 'x-2', label: '字体' },
+    { key: 'x-2', label: '字體' },
   ] },
   { key: 'y', label: '工程' },
 ]
@@ -270,7 +270,7 @@ const ctrlData = [
     :default-selected-keys="['x']"
     :default-checked-keys="['x-1']"
   />
-  <p class="demo-tree-log">选中：{{ selKeys }} ｜ 勾选：{{ chkKeys }}</p>
+  <p class="demo-tree-log">選中：{{ selKeys }} ｜ 勾选：{{ chkKeys }}</p>
   <!-- 停用整棵樹 -->
   <LhTree :data="ctrlData" disabled />
 </template>
@@ -286,7 +286,7 @@ export default {
       ctrlData: [
         { key: 'x', label: '设计', children: [
           { key: 'x-1', label: '色彩' },
-          { key: 'x-2', label: '字体' },
+          { key: 'x-2', label: '字體' },
         ] },
         { key: 'y', label: '工程' },
       ],
@@ -307,7 +307,7 @@ export default {
     :default-selected-keys="['x']"
     :default-checked-keys="['x-1']"
   />
-  <p class="demo-tree-log">选中：{{ selKeys }} ｜ 勾选：{{ chkKeys }}</p>
+  <p class="demo-tree-log">選中：{{ selKeys }} ｜ 勾选：{{ chkKeys }}</p>
   <!-- 停用整棵樹 -->
   <LhTree :data="ctrlData" disabled />
 </template>

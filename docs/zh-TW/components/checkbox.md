@@ -17,7 +17,7 @@ const accepted = ref(false)
 </script>
 
 <template>
-  <LhCheckbox v-model="accepted" label="我已阅读并同意" />
+  <LhCheckbox v-model="accepted" label="我已閱讀並同意" />
 </template>
 ```
 
@@ -36,7 +36,7 @@ export default {
 </script>
 
 <template>
-  <LhCheckbox v-model="accepted" label="我已阅读并同意" />
+  <LhCheckbox v-model="accepted" label="我已閱讀並同意" />
 </template>
 ```
 
@@ -121,8 +121,8 @@ const cerblueTheme = {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <LhCheckboxGroup v-model="selected">
-      <LhCheckbox value="option1" label="选项一" />
-      <LhCheckbox value="option2" label="选项二" />
+      <LhCheckbox value="option1" label="選項一" />
+      <LhCheckbox value="option2" label="選項二" />
     </LhCheckboxGroup>
   </LhConfigProvider>
 </template>
@@ -150,8 +150,8 @@ export default {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <LhCheckboxGroup v-model="selected">
-      <LhCheckbox value="option1" label="选项一" />
-      <LhCheckbox value="option2" label="选项二" />
+      <LhCheckbox value="option1" label="選項一" />
+      <LhCheckbox value="option2" label="選項二" />
     </LhCheckboxGroup>
   </LhConfigProvider>
 </template>
@@ -262,22 +262,22 @@ const demoCbGroupSize = ref<string[]>([])
 
 <template>
   <!-- 停用 -->
-  <LhCheckbox v-model="demoCbDisabled" disabled label="禁用状态" />
+  <LhCheckbox v-model="demoCbDisabled" disabled label="停用狀態" />
   <!-- 半選 -->
-  <LhCheckbox v-model="demoCbIndeterminate" :indeterminate="demoIndeterminate" label="半选状态" />
+  <LhCheckbox v-model="demoCbIndeterminate" :indeterminate="demoIndeterminate" label="半選狀態" />
   <!-- 小尺寸 -->
   <LhCheckbox v-model="demoCbSmall" size="small" label="small" />
   <!-- 大尺寸 -->
   <LhCheckbox v-model="demoCbLarge" size="large" label="large" />
   <!-- 停用整組 -->
   <LhCheckboxGroup v-model="demoCbGroupDisabled" disabled>
-    <LhCheckbox value="a" label="选项 A" />
-    <LhCheckbox value="b" label="选项 B" />
+    <LhCheckbox value="a" label="選項 A" />
+    <LhCheckbox value="b" label="選項 B" />
   </LhCheckboxGroup>
   <!-- 組內統一大尺寸 -->
   <LhCheckboxGroup v-model="demoCbGroupSize" size="large">
-    <LhCheckbox value="a" label="选项 A" />
-    <LhCheckbox value="b" label="选项 B" />
+    <LhCheckbox value="a" label="選項 A" />
+    <LhCheckbox value="b" label="選項 B" />
   </LhCheckboxGroup>
 </template>
 ```
@@ -301,22 +301,22 @@ export default {
 
 <template>
   <!-- 停用 -->
-  <LhCheckbox v-model="demoCbDisabled" disabled label="禁用状态" />
+  <LhCheckbox v-model="demoCbDisabled" disabled label="停用狀態" />
   <!-- 半選 -->
-  <LhCheckbox v-model="demoCbIndeterminate" :indeterminate="demoIndeterminate" label="半选状态" />
+  <LhCheckbox v-model="demoCbIndeterminate" :indeterminate="demoIndeterminate" label="半選狀態" />
   <!-- 小尺寸 -->
   <LhCheckbox v-model="demoCbSmall" size="small" label="small" />
   <!-- 大尺寸 -->
   <LhCheckbox v-model="demoCbLarge" size="large" label="large" />
   <!-- 停用整組 -->
   <LhCheckboxGroup v-model="demoCbGroupDisabled" disabled>
-    <LhCheckbox value="a" label="选项 A" />
-    <LhCheckbox value="b" label="选项 B" />
+    <LhCheckbox value="a" label="選項 A" />
+    <LhCheckbox value="b" label="選項 B" />
   </LhCheckboxGroup>
   <!-- 組內統一大尺寸 -->
   <LhCheckboxGroup v-model="demoCbGroupSize" size="large">
-    <LhCheckbox value="a" label="选项 A" />
-    <LhCheckbox value="b" label="选项 B" />
+    <LhCheckbox value="a" label="選項 A" />
+    <LhCheckbox value="b" label="選項 B" />
   </LhCheckboxGroup>
 </template>
 ```

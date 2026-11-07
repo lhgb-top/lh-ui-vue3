@@ -159,6 +159,7 @@ export default {}
 
 ## 画像の読み込み失敗
 
+<!-- check-demos:ignore demo uses withBase for sub-path deployments; fence intentionally shows the literal path for users to copy -->
 <DemoBlock title="失敗後に text へフォールバックし error イベントを発火">
   <LhAvatar
     :src="brokenAvatarSrc"

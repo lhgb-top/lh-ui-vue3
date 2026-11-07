@@ -19,7 +19,7 @@
 
 <template>
   <LhPopover title="水墨提示" placement="top">
-    <LhButton>点击弹出</LhButton>
+    <LhButton>點選弹出</LhButton>
     <template #content>
       <p>这是一段富内容，可以放置任意 markup。</p>
     </template>
@@ -34,7 +34,7 @@ export default {}
 
 <template>
   <LhPopover title="水墨提示" placement="top">
-    <LhButton>点击弹出</LhButton>
+    <LhButton>點選弹出</LhButton>
     <template #content>
       <p>这是一段富内容，可以放置任意 markup。</p>
     </template>
@@ -64,17 +64,17 @@ export default {}
 ```vue composition
 <template>
   <!-- 懸停觸發 -->
-  <LhPopover trigger="hover" title="悬停触发" :show-after="0">
-    <LhButton>悬停我</LhButton>
-    <template #content><p>指针移进弹出层不会触发关闭。</p></template>
+  <LhPopover trigger="hover" title="懸停觸發" :show-after="0">
+    <LhButton>懸停我</LhButton>
+    <template #content><p>指针移进彈出層不会觸發關閉。</p></template>
   </LhPopover>
   <!-- 聚焦觸發 -->
-  <LhPopover trigger="focus" title="聚焦触发" :show-after="0">
-    <LhInput placeholder="聚焦输入框" />
-    <template #content><p>输入框获得焦点时展示。</p></template>
+  <LhPopover trigger="focus" title="聚焦觸發" :show-after="0">
+    <LhInput placeholder="聚焦輸入框" />
+    <template #content><p>輸入框获得焦点时展示。</p></template>
   </LhPopover>
   <!-- 手動控制 -->
-  <LhPopover v-model:visible="manualVisible" trigger="manual" title="手动控制">
+  <LhPopover v-model:visible="manualVisible" trigger="manual" title="手動控制">
     <LhButton @click="manualVisible = !manualVisible">外部开关</LhButton>
     <template #content><p>显隐完全由外部 v-model 控制。</p></template>
   </LhPopover>
@@ -89,17 +89,17 @@ const manualVisible = ref(false)
 ```vue options
 <template>
   <!-- 懸停觸發 -->
-  <LhPopover trigger="hover" title="悬停触发" :show-after="0">
-    <LhButton>悬停我</LhButton>
-    <template #content><p>指针移进弹出层不会触发关闭。</p></template>
+  <LhPopover trigger="hover" title="懸停觸發" :show-after="0">
+    <LhButton>懸停我</LhButton>
+    <template #content><p>指针移进彈出層不会觸發關閉。</p></template>
   </LhPopover>
   <!-- 聚焦觸發 -->
-  <LhPopover trigger="focus" title="聚焦触发" :show-after="0">
-    <LhInput placeholder="聚焦输入框" />
-    <template #content><p>输入框获得焦点时展示。</p></template>
+  <LhPopover trigger="focus" title="聚焦觸發" :show-after="0">
+    <LhInput placeholder="聚焦輸入框" />
+    <template #content><p>輸入框获得焦点时展示。</p></template>
   </LhPopover>
   <!-- 手動控制 -->
-  <LhPopover v-model:visible="manualVisible" trigger="manual" title="手动控制">
+  <LhPopover v-model:visible="manualVisible" trigger="manual" title="手動控制">
     <LhButton @click="manualVisible = !manualVisible">外部开关</LhButton>
     <template #content><p>显隐完全由外部 v-model 控制。</p></template>
   </LhPopover>
@@ -207,11 +207,11 @@ export default {
 
 ```vue composition
 <template>
-  <LhPopover placement="right" title="快速备注">
+  <LhPopover placement="right" title="快速備註">
     <LhButton>添加备注</LhButton>
     <template #content>
       <div class="demo-popover-form">
-        <LhInput v-model="note" placeholder="填写备注内容" />
+        <LhInput v-model="note" placeholder="填寫備註內容" />
         <LhButton type="primary" @click="saveNote">保存</LhButton>
       </div>
     </template>
@@ -231,11 +231,11 @@ function saveNote() {
 
 ```vue options
 <template>
-  <LhPopover placement="right" title="快速备注">
+  <LhPopover placement="right" title="快速備註">
     <LhButton>添加备注</LhButton>
     <template #content>
       <div class="demo-popover-form">
-        <LhInput v-model="note" placeholder="填写备注内容" />
+        <LhInput v-model="note" placeholder="填寫備註內容" />
         <LhButton type="primary" @click="saveNote">保存</LhButton>
       </div>
     </template>
@@ -295,34 +295,34 @@ export default {
 
 <template>
   <!-- 已停用 -->
-  <LhPopover disabled title="已禁用">
-    <LhButton disabled>禁用触发器</LhButton>
-    <template #content><p>disabled 时触发器与弹出层均不响应。</p></template>
+  <LhPopover disabled title="已停用">
+    <LhButton disabled>停用觸發器</LhButton>
+    <template #content><p>disabled 时觸發器与彈出層均不响应。</p></template>
   </LhPopover>
   <!-- 無箭頭 -->
-  <LhPopover title="无箭头" :arrow="false" :show-after="0">
+  <LhPopover title="無箭頭" :arrow="false" :show-after="0">
     <LhButton>无箭头</LhButton>
     <template #content><p>arrow 为 false 时不渲染指向箭头。</p></template>
   </LhPopover>
   <!-- 固定寬度 -->
-  <LhPopover title="固定宽度" width="240" :show-after="0">
-    <LhButton>固定宽度</LhButton>
-    <template #content><p>通过 width 指定弹出层宽度，这里为 240px。</p></template>
+  <LhPopover title="固定寬度" width="240" :show-after="0">
+    <LhButton>固定寬度</LhButton>
+    <template #content><p>通过 width 指定彈出層寬度，这里为 240px。</p></template>
   </LhPopover>
   <!-- 延遲隱藏 -->
-  <LhPopover title="延迟隐藏" :hide-after="800" :show-after="0">
+  <LhPopover title="延遲隱藏" :hide-after="800" :show-after="0">
     <LhButton>延迟隐藏</LhButton>
-    <template #content><p>移出触发器后延迟 800ms 才收起。</p></template>
+    <template #content><p>移出觸發器后延迟 800ms 才收起。</p></template>
   </LhPopover>
   <!-- 自訂類別名 -->
-  <LhPopover title="自定义类名" popper-class="demo-popper-accent" :show-after="0">
-    <LhButton>自定义类名</LhButton>
-    <template #content><p>popperClass 会加在弹出层根元素上，可用于定制样式。</p></template>
+  <LhPopover title="自訂類別名" popper-class="demo-popper-accent" :show-after="0">
+    <LhButton>自訂类名</LhButton>
+    <template #content><p>popperClass 会加在彈出層根元素上，可用于定制样式。</p></template>
   </LhPopover>
   <!-- 指定傳送目標 -->
-  <LhPopover title="指定传送目标" teleport-target="#demo-popover-host" :show-after="0">
+  <LhPopover title="指定傳送目標" teleport-target="#demo-popover-host" :show-after="0">
     <LhButton>Teleport 容器</LhButton>
-    <template #content><p>弹出层被传送到下方容器而非 body。</p></template>
+    <template #content><p>彈出層被传送到下方容器而非 body。</p></template>
   </LhPopover>
 </template>
 ```
@@ -334,34 +334,34 @@ export default {}
 
 <template>
   <!-- 已停用 -->
-  <LhPopover disabled title="已禁用">
-    <LhButton disabled>禁用触发器</LhButton>
-    <template #content><p>disabled 时触发器与弹出层均不响应。</p></template>
+  <LhPopover disabled title="已停用">
+    <LhButton disabled>停用觸發器</LhButton>
+    <template #content><p>disabled 时觸發器与彈出層均不响应。</p></template>
   </LhPopover>
   <!-- 無箭頭 -->
-  <LhPopover title="无箭头" :arrow="false" :show-after="0">
+  <LhPopover title="無箭頭" :arrow="false" :show-after="0">
     <LhButton>无箭头</LhButton>
     <template #content><p>arrow 为 false 时不渲染指向箭头。</p></template>
   </LhPopover>
   <!-- 固定寬度 -->
-  <LhPopover title="固定宽度" width="240" :show-after="0">
-    <LhButton>固定宽度</LhButton>
-    <template #content><p>通过 width 指定弹出层宽度，这里为 240px。</p></template>
+  <LhPopover title="固定寬度" width="240" :show-after="0">
+    <LhButton>固定寬度</LhButton>
+    <template #content><p>通过 width 指定彈出層寬度，这里为 240px。</p></template>
   </LhPopover>
   <!-- 延遲隱藏 -->
-  <LhPopover title="延迟隐藏" :hide-after="800" :show-after="0">
+  <LhPopover title="延遲隱藏" :hide-after="800" :show-after="0">
     <LhButton>延迟隐藏</LhButton>
-    <template #content><p>移出触发器后延迟 800ms 才收起。</p></template>
+    <template #content><p>移出觸發器后延迟 800ms 才收起。</p></template>
   </LhPopover>
   <!-- 自訂類別名 -->
-  <LhPopover title="自定义类名" popper-class="demo-popper-accent" :show-after="0">
-    <LhButton>自定义类名</LhButton>
-    <template #content><p>popperClass 会加在弹出层根元素上，可用于定制样式。</p></template>
+  <LhPopover title="自訂類別名" popper-class="demo-popper-accent" :show-after="0">
+    <LhButton>自訂类名</LhButton>
+    <template #content><p>popperClass 会加在彈出層根元素上，可用于定制样式。</p></template>
   </LhPopover>
   <!-- 指定傳送目標 -->
-  <LhPopover title="指定传送目标" teleport-target="#demo-popover-host" :show-after="0">
+  <LhPopover title="指定傳送目標" teleport-target="#demo-popover-host" :show-after="0">
     <LhButton>Teleport 容器</LhButton>
-    <template #content><p>弹出层被传送到下方容器而非 body。</p></template>
+    <template #content><p>彈出層被传送到下方容器而非 body。</p></template>
   </LhPopover>
 </template>
 ```
@@ -390,8 +390,8 @@ const popVisible = ref(false)
 </script>
 
 <template>
-  <LhPopover v-model:visible="popVisible" title="受控弹出层" trigger="manual">
-    <LhButton>{{ popVisible ? '收起' : '展开' }}</LhButton>
+  <LhPopover v-model:visible="popVisible" title="受控彈出層" trigger="manual">
+    <LhButton>{{ popVisible ? '收起' : '展開' }}</LhButton>
   </LhPopover>
 </template>
 ```
@@ -406,8 +406,8 @@ export default {
 </script>
 
 <template>
-  <LhPopover v-model:visible="popVisible" title="受控弹出层" trigger="manual">
-    <LhButton>{{ popVisible ? '收起' : '展开' }}</LhButton>
+  <LhPopover v-model:visible="popVisible" title="受控彈出層" trigger="manual">
+    <LhButton>{{ popVisible ? '收起' : '展開' }}</LhButton>
   </LhPopover>
 </template>
 ```

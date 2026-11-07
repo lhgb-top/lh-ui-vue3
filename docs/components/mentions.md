@@ -105,7 +105,7 @@ export default {
 | 属性名 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | modelValue | 文本内容（`v-model`） | `string` | `''` |
-| options | 建议成员（`label` 展示，`value` 为提交值） | `LhMentionOption[]` | `() => []` |
+| options | 建议成员（`label` 展示，`value` 为提交值） | `[LhMentionOption](#type-LhMentionOption)`[] | `() => []` |
 | prefix | 触发字符 | `string` | `'@'` |
 | placeholder | 占位提示 | `string` | `''` |
 | disabled | 禁用 | `boolean` | `false` |

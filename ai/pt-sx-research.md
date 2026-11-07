@@ -157,65 +157,64 @@ PT/sx 是 Naive UI 的独有特性，其他主流库不采用此方案。
 2. 首页描述改为"sx 快速布局 + CSS 变量主题系统"
 3. PT 暂不实现，但保留代码以备未来决策
 
-## 八、实际进度核实（2026-09-18）
+## 八、实际进度核实（最近校对：2026-11-07）
 
 ### PT 状态
 
-- `packages/core/shared/pt.ts` 文件存在：是（46行，`mergePt` 函数）
-- `packages/core/shared/index.ts` 导出 pt：是
+- `pt.ts`（46 行 `mergePt`）随迁移落在 `@lh-ui/share/core/shared/pt.ts`，share 仓 core 桶导出
 - 组件调用 `mergePt`：0 个（搜索零匹配）
 - 结论：决策维持 - 不实现
 
-### sx 状态（2026-09-25 更新）
+### sx 状态（2026-11-07 校正）
 
-- `packages/core/shared/sx.ts` 文件存在：是（95行，`sxToStyle` 函数）
-- `packages/core/shared/index.ts` 导出 sx：是
-- 组件声明 `sx` prop：34 个（见下表）
-- 组件调用 `sxToStyle`：34 个（同上）
-- 首页宣传 sx：是（`docs/index.md` 改为"支持 sx 快速布局"，表述更谨慎）
+- `sxToStyle`（95 行）位于 `@lh-ui/share/core/shared/sx.ts`，share 仓 core 桶导出
+- **组件接入：63/63 全覆盖**（2026-11-06 实测）：`packages/components` 共 65 个目录，`config-provider`（无样式根、职责是下发上下文）与 `icon`（无根容器）按设计不接入，其余 63 个组件的 `src/types.ts` 全部声明 `sx?: LhSxProps` 且根元素绑定 `sxToStyle(props.sx)`（部分组件经 composable，多数 SFC 内联）。
+- 复核命令（明细不再逐行列举，以源码为准）：
+    - `grep -rln sxToStyle packages/components | tr '\\' '/' | cut -d/ -f3 | sort -u | wc -l` → **63**
+    - `grep -rln LhSxProps packages/components/*/src/types.ts | wc -l` → **63**
+- 首页宣传 sx：是（`docs/index.md`「CSS 变量主题系统 + sx 快速布局」）
+- Wave D 起新组件按交付规范默认接入，sx 无存量欠账
 
-**已接入组件明细（34 项，顶层样式组件全覆盖）**：
+**接入历程（历史快照）**：5 个高频演示组件（Button/Input/Dialog/Tooltip/Card，2026-09-17~18）→ Wave A/B/C 新组件随交付同步（18 项，2026-09-20）→ 第十七轮存量 16 件补齐（34/34，口径为当时 36 目录，2026-09-25）→ Wave D~G 新组件默认接入至今日 63/63。下表为 2026-09-25 的 34 项快照，保留作历史脉络（此后新增组件不再登记）：
 
-| 组件 | types.ts 声明 | 接入位置 | 完成度 |
-|------|----------|------------|--------|
-| Button | 是 | composable | 100% |
-| Input | 是 | composable | 100% |
-| Dialog | 是 | composable | 100% |
-| Tooltip | 是 | composable（触发器根元素） | 100%（待验证） |
-| Card | 是 | composable | 100%（待验证） |
-| Alert | 是 | SFC 内联 | 100%（待验证） |
-| Empty | 是 | SFC 内联 | 100%（待验证） |
-| Skeleton | 是 | SFC 内联 | 100%（待验证） |
-| Breadcrumb | 是 | SFC 内联 | 100%（待验证） |
-| Pagination | 是 | SFC 内联 | 100%（待验证） |
-| Tabs | 是 | SFC 内联 | 100%（待验证） |
-| Steps | 是 | SFC 内联 | 100%（待验证） |
-| Popover | 是 | composable | 100%（待验证） |
-| Popconfirm | 是 | composable | 100%（待验证） |
-| Drawer | 是 | composable | 100%（待验证） |
-| Dropdown | 是 | composable | 100%（待验证） |
-| Divider | 是（2026-09-20 第十五轮） | SFC 内联 | 100%（待验证） |
-| Space | 是（2026-09-20 第十五轮，合并进既有 `spaceStyle`） | SFC 内联 | 100%（待验证） |
-| Avatar | 是（2026-09-25 第十七轮，复用既有 `avatarStyle`） | SFC 内联 | 100%（待验证） |
-| Badge | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Cascader | 是（2026-09-25 第十七轮，作用于触发器根元素） | SFC 内联 | 100%（待验证） |
-| Checkbox | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| DatePicker | 是（2026-09-25 第十七轮，作用于触发器根元素） | SFC 内联 | 100%（待验证） |
-| Descriptions | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Form | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| InputNumber | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Progress | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Radio | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Select | 是（2026-09-25 第十七轮，作用于触发器根元素） | SFC 内联 | 100%（待验证） |
-| Slider | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Statistic | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Switch | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| Tag | 是（2026-09-25 第十七轮） | SFC 内联 | 100%（待验证） |
-| TimePicker | 是（2026-09-25 第十七轮，作用于触发器根元素） | SFC 内联 | 100%（待验证） |
+| 组件 | types.ts 声明 | 接入位置 |
+|------|----------|------------|
+| Button | 是 | composable |
+| Input | 是 | composable |
+| Dialog | 是 | composable |
+| Tooltip | 是 | composable（触发器根元素） |
+| Card | 是 | composable |
+| Alert | 是 | SFC 内联 |
+| Empty | 是 | SFC 内联 |
+| Skeleton | 是 | SFC 内联 |
+| Breadcrumb | 是 | SFC 内联 |
+| Pagination | 是 | SFC 内联 |
+| Tabs | 是 | SFC 内联 |
+| Steps | 是 | SFC 内联 |
+| Popover | 是 | composable |
+| Popconfirm | 是 | composable |
+| Drawer | 是 | composable |
+| Dropdown | 是 | composable |
+| Divider | 是 | SFC 内联 |
+| Space | 是 | SFC 内联（合并进既有 `spaceStyle`） |
+| Avatar | 是 | SFC 内联（复用既有 `avatarStyle`） |
+| Badge | 是 | SFC 内联 |
+| Cascader | 是 | SFC 内联（触发器根元素） |
+| Checkbox | 是 | SFC 内联 |
+| DatePicker | 是 | SFC 内联（触发器根元素） |
+| Descriptions | 是 | SFC 内联 |
+| Form | 是 | SFC 内联 |
+| InputNumber | 是 | SFC 内联 |
+| Progress | 是 | SFC 内联 |
+| Radio | 是 | SFC 内联 |
+| Select | 是 | SFC 内联（触发器根元素） |
+| Slider | 是 | SFC 内联 |
+| Statistic | 是 | SFC 内联 |
+| Switch | 是 | SFC 内联 |
+| Tag | 是 | SFC 内联 |
+| TimePicker | 是 | SFC 内联（触发器根元素） |
 
-**口径说明**：`packages/components` 共 36 个组件目录，`config-provider`（无样式根、职责是下发上下文）与 `icon`（无根容器）按设计不接入，故顶层样式组件口径为 34 个，**34/34 全覆盖**。checkbox-group / radio-group / form-item 等已注册子组件不纳入该口径（分组的布局职责由父级 gap/对齐承担，form-item 的间距由表单行样式控制）。
-
-**结论**：sx 已完成顶层样式组件全覆盖（34/34，2026-09-25 第十七轮收官），后续新组件按交付清单默认接入即可，不再有存量欠账。Card 于第九轮（组件扩充计划 Wave A）落地时同步接入 `useLhComponentTheme` + `sxToStyle`；第十七轮的 16 个存量组件均为 SFC 内联接入（均无 composable），avatar 复用既有空 `avatarStyle`。中英文档（32 个组件页 + `theme-customization` 指南）均已补 sx Props 行。
+**口径说明**：checkbox-group / radio-group / form-item 等已注册子组件不纳入该口径（分组的布局职责由父级 gap/对齐承担，form-item 的间距由表单行样式控制）。
 
 ### 风险
 

@@ -27,12 +27,12 @@ const active2 = ref('settings2-basic')
 <template>
   <!-- 垂直版面配置 -->
   <LhMenu v-model="active">
-    <LhMenuItem index="home">首页</LhMenuItem>
-    <LhSubMenu index="settings" title="设置">
-      <LhMenuItem index="settings-basic">基本设置</LhMenuItem>
-      <LhMenuItem index="settings-security">安全设置</LhMenuItem>
+    <LhMenuItem index="home">首頁</LhMenuItem>
+    <LhSubMenu index="settings" title="設定">
+      <LhMenuItem index="settings-basic">基本設定</LhMenuItem>
+      <LhMenuItem index="settings-security">安全設定</LhMenuItem>
     </LhSubMenu>
-    <LhMenuItem index="docs" disabled>禁用项</LhMenuItem>
+    <LhMenuItem index="docs" disabled>停用項</LhMenuItem>
   </LhMenu>
 </template>
 ```
@@ -52,12 +52,12 @@ export default {
 <template>
   <!-- 垂直版面配置 -->
   <LhMenu v-model="active">
-    <LhMenuItem index="home">首页</LhMenuItem>
-    <LhSubMenu index="settings" title="设置">
-      <LhMenuItem index="settings-basic">基本设置</LhMenuItem>
-      <LhMenuItem index="settings-security">安全设置</LhMenuItem>
+    <LhMenuItem index="home">首頁</LhMenuItem>
+    <LhSubMenu index="settings" title="設定">
+      <LhMenuItem index="settings-basic">基本設定</LhMenuItem>
+      <LhMenuItem index="settings-security">安全設定</LhMenuItem>
     </LhSubMenu>
-    <LhMenuItem index="docs" disabled>禁用项</LhMenuItem>
+    <LhMenuItem index="docs" disabled>停用項</LhMenuItem>
   </LhMenu>
 </template>
 ```
@@ -98,14 +98,14 @@ const active2 = ref('settings2-basic')
     unique-opened
     style="max-width: 240px"
   >
-    <LhSubMenu index="settings2" title="设置（默认展开）">
-      <LhMenuItem index="settings2-basic">基本设置</LhMenuItem>
-      <LhMenuItem index="settings2-security">安全设置</LhMenuItem>
+    <LhSubMenu index="settings2" title="設定（預設展開）">
+      <LhMenuItem index="settings2-basic">基本設定</LhMenuItem>
+      <LhMenuItem index="settings2-security">安全設定</LhMenuItem>
     </LhSubMenu>
-    <LhSubMenu index="manage" title="管理（禁用）" disabled>
-      <LhMenuItem index="manage-users">用户管理</LhMenuItem>
+    <LhSubMenu index="manage" title="管理（停用）" disabled>
+      <LhMenuItem index="manage-users">使用者管理</LhMenuItem>
     </LhSubMenu>
-    <LhMenuItem index="about2">关于</LhMenuItem>
+    <LhMenuItem index="about2">關於</LhMenuItem>
   </LhMenu>
 </template>
 ```
@@ -127,14 +127,14 @@ export default {
     unique-opened
     style="max-width: 240px"
   >
-    <LhSubMenu index="settings2" title="设置（默认展开）">
-      <LhMenuItem index="settings2-basic">基本设置</LhMenuItem>
-      <LhMenuItem index="settings2-security">安全设置</LhMenuItem>
+    <LhSubMenu index="settings2" title="設定（預設展開）">
+      <LhMenuItem index="settings2-basic">基本設定</LhMenuItem>
+      <LhMenuItem index="settings2-security">安全設定</LhMenuItem>
     </LhSubMenu>
-    <LhSubMenu index="manage" title="管理（禁用）" disabled>
-      <LhMenuItem index="manage-users">用户管理</LhMenuItem>
+    <LhSubMenu index="manage" title="管理（停用）" disabled>
+      <LhMenuItem index="manage-users">使用者管理</LhMenuItem>
     </LhSubMenu>
-    <LhMenuItem index="about2">关于</LhMenuItem>
+    <LhMenuItem index="about2">關於</LhMenuItem>
   </LhMenu>
 </template>
 ```
@@ -156,9 +156,9 @@ const active2 = ref('settings2-basic')
 
 <template>
   <!-- 受控展開集合 -->
-  <LhMenu v-model="active2" :openeds="['settings2']">
-    <LhSubMenu index="settings2" title="设置">
-      <LhMenuItem index="settings2-basic">基本设置</LhMenuItem>
+  <LhMenu v-model="activeOpen" :openeds="['settings2']">
+    <LhSubMenu index="settings2" title="設定">
+      <LhMenuItem index="settings2-basic">基本設定</LhMenuItem>
     </LhSubMenu>
   </LhMenu>
 </template>
@@ -168,16 +168,16 @@ const active2 = ref('settings2-basic')
 <script>
 export default {
   data() {
-    return { active2: 'settings2-basic' }
+    return { activeOpen: 'settings2-basic' }
   },
 }
 </script>
 
 <template>
   <!-- 受控展開集合 -->
-  <LhMenu v-model="active2" :openeds="['settings2']">
-    <LhSubMenu index="settings2" title="设置">
-      <LhMenuItem index="settings2-basic">基本设置</LhMenuItem>
+  <LhMenu v-model="activeOpen" :openeds="['settings2']">
+    <LhSubMenu index="settings2" title="設定">
+      <LhMenuItem index="settings2-basic">基本設定</LhMenuItem>
     </LhSubMenu>
   </LhMenu>
 </template>
@@ -204,9 +204,9 @@ const active = ref('home')
 <template>
   <!-- 水平版面配置 -->
   <LhMenu v-model="active" mode="horizontal">
-    <LhMenuItem index="home">首页</LhMenuItem>
-    <LhSubMenu index="settings" title="设置">
-      <LhMenuItem index="settings-basic">基本设置</LhMenuItem>
+    <LhMenuItem index="home">首頁</LhMenuItem>
+    <LhSubMenu index="settings" title="設定">
+      <LhMenuItem index="settings-basic">基本設定</LhMenuItem>
     </LhSubMenu>
   </LhMenu>
 </template>
@@ -224,9 +224,9 @@ export default {
 <template>
   <!-- 水平版面配置 -->
   <LhMenu v-model="active" mode="horizontal">
-    <LhMenuItem index="home">首页</LhMenuItem>
-    <LhSubMenu index="settings" title="设置">
-      <LhMenuItem index="settings-basic">基本设置</LhMenuItem>
+    <LhMenuItem index="home">首頁</LhMenuItem>
+    <LhSubMenu index="settings" title="設定">
+      <LhMenuItem index="settings-basic">基本設定</LhMenuItem>
     </LhSubMenu>
   </LhMenu>
 </template>
@@ -252,8 +252,8 @@ const active = ref('home')
 <template>
   <!-- 摺疊 + 分組 -->
   <LhMenu v-model="active" collapse>
-    <LhMenuItemGroup title="内容">
-      <LhMenuItem index="home">首页</LhMenuItem>
+    <LhMenuItemGroup title="內容">
+      <LhMenuItem index="home">首頁</LhMenuItem>
     </LhMenuItemGroup>
   </LhMenu>
 </template>
@@ -271,8 +271,8 @@ export default {
 <template>
   <!-- 摺疊 + 分組 -->
   <LhMenu v-model="active" collapse>
-    <LhMenuItemGroup title="内容">
-      <LhMenuItem index="home">首页</LhMenuItem>
+    <LhMenuItemGroup title="內容">
+      <LhMenuItem index="home">首頁</LhMenuItem>
     </LhMenuItemGroup>
   </LhMenu>
 </template>

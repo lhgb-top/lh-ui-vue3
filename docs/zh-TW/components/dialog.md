@@ -30,7 +30,7 @@ const dialogVisible1 = ref(false)
     <p>这是一个对话框内容</p>
     <template #footer>
       <LhButton @click="dialogVisible1 = false">取消</LhButton>
-      <LhButton type="primary" @click="dialogVisible1 = false">确定</LhButton>
+      <LhButton type="primary" @click="dialogVisible1 = false">確定</LhButton>
     </template>
   </LhDialog>
 </template>
@@ -57,7 +57,7 @@ export default {
     <p>这是一个对话框内容</p>
     <template #footer>
       <LhButton @click="dialogVisible1 = false">取消</LhButton>
-      <LhButton type="primary" @click="dialogVisible1 = false">确定</LhButton>
+      <LhButton type="primary" @click="dialogVisible1 = false">確定</LhButton>
     </template>
   </LhDialog>
 </template>
@@ -86,10 +86,10 @@ const dialogVisible2 = ref(false)
 <template>
   <!-- 自訂寬高 -->
   <LhButton @click="dialogVisible2 = true">打开大对话框</LhButton>
-  <LhDialog v-model="dialogVisible2" title="大对话框" width="600px">
-    <p>自定义尺寸的对话框</p>
+  <LhDialog v-model="dialogVisible2" title="大對話框" width="600px">
+    <p>自訂尺寸的对话框</p>
     <template #footer>
-      <LhButton @click="dialogVisible2 = false">关闭</LhButton>
+      <LhButton @click="dialogVisible2 = false">關閉</LhButton>
     </template>
   </LhDialog>
 </template>
@@ -112,10 +112,10 @@ export default {
 <template>
   <!-- 自訂寬高 -->
   <LhButton @click="dialogVisible2 = true">打开大对话框</LhButton>
-  <LhDialog v-model="dialogVisible2" title="大对话框" width="600px">
-    <p>自定义尺寸的对话框</p>
+  <LhDialog v-model="dialogVisible2" title="大對話框" width="600px">
+    <p>自訂尺寸的对话框</p>
     <template #footer>
-      <LhButton @click="dialogVisible2 = false">关闭</LhButton>
+      <LhButton @click="dialogVisible2 = false">關閉</LhButton>
     </template>
   </LhDialog>
 </template>
@@ -143,11 +143,11 @@ const dialogVisible3 = ref(false)
 
 <template>
   <!-- 可拖曳 -->
-  <LhButton @click="dialogVisible3 = true">打开可拖拽对话框</LhButton>
-  <LhDialog v-model="dialogVisible3" title="可拖拽对话框" draggable>
-    <p>拖拽标题栏可以移动此对话框。</p>
+  <LhButton @click="dialogVisible3 = true">打开可拖曳对话框</LhButton>
+  <LhDialog v-model="dialogVisible3" title="可拖曳對話框" draggable>
+    <p>拖曳標題栏可以移動此对话框。</p>
     <template #footer>
-      <LhButton @click="dialogVisible3 = false">关闭</LhButton>
+      <LhButton @click="dialogVisible3 = false">關閉</LhButton>
     </template>
   </LhDialog>
 </template>
@@ -169,11 +169,11 @@ export default {
 
 <template>
   <!-- 可拖曳 -->
-  <LhButton @click="dialogVisible3 = true">打开可拖拽对话框</LhButton>
-  <LhDialog v-model="dialogVisible3" title="可拖拽对话框" draggable>
-    <p>拖拽标题栏可以移动此对话框。</p>
+  <LhButton @click="dialogVisible3 = true">打开可拖曳对话框</LhButton>
+  <LhDialog v-model="dialogVisible3" title="可拖曳對話框" draggable>
+    <p>拖曳標題栏可以移動此对话框。</p>
     <template #footer>
-      <LhButton @click="dialogVisible3 = false">关闭</LhButton>
+      <LhButton @click="dialogVisible3 = false">關閉</LhButton>
     </template>
   </LhDialog>
 </template>
@@ -213,11 +213,11 @@ const cerblueTheme = {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <!-- 青花瓷主題 -->
-    <LhButton @click="dialogThemeVisible = true" type="primary">打开主题对话框</LhButton>
-    <LhDialog v-model="dialogThemeVisible" title="青花瓷主题">
-      <p>该对话框使用青花瓷主题色</p>
+    <LhButton @click="dialogThemeVisible = true" type="primary">打开主題对话框</LhButton>
+    <LhDialog v-model="dialogThemeVisible" title="青花瓷主題">
+      <p>该对话框使用青花瓷主題色</p>
       <template #footer>
-        <LhButton @click="dialogThemeVisible = false">关闭</LhButton>
+        <LhButton @click="dialogThemeVisible = false">關閉</LhButton>
       </template>
     </LhDialog>
   </LhConfigProvider>
@@ -246,11 +246,11 @@ export default {
 <template>
   <LhConfigProvider :theme-vars="cerblueTheme">
     <!-- 青花瓷主題 -->
-    <LhButton @click="dialogThemeVisible = true" type="primary">打开主题对话框</LhButton>
-    <LhDialog v-model="dialogThemeVisible" title="青花瓷主题">
-      <p>该对话框使用青花瓷主题色</p>
+    <LhButton @click="dialogThemeVisible = true" type="primary">打开主題对话框</LhButton>
+    <LhDialog v-model="dialogThemeVisible" title="青花瓷主題">
+      <p>该对话框使用青花瓷主題色</p>
       <template #footer>
-        <LhButton @click="dialogThemeVisible = false">关闭</LhButton>
+        <LhButton @click="dialogThemeVisible = false">關閉</LhButton>
       </template>
     </LhDialog>
   </LhConfigProvider>
@@ -285,8 +285,8 @@ const visible = ref(false)
   <!-- 開啟對話框 -->
   <LhButton @click="visible = true">打开对话框</LhButton>
   <!-- sx 版面配置對話框 -->
-  <LhDialog v-model="visible" title="sx 布局" :sx="{ maxWidth: 400 }">
-    <p>设置了最大宽度</p>
+  <LhDialog v-model="visible" title="sx 版面配置" :sx="{ maxWidth: 400 }">
+    <p>设置了最大寬度</p>
     <template #footer>
       <LhButton @click="visible = false">取消</LhButton>
     </template>
@@ -310,8 +310,8 @@ export default {
   <!-- 開啟對話框 -->
   <LhButton @click="visible = true">打开对话框</LhButton>
   <!-- sx 版面配置對話框 -->
-  <LhDialog v-model="visible" title="sx 布局" :sx="{ maxWidth: 400 }">
-    <p>设置了最大宽度</p>
+  <LhDialog v-model="visible" title="sx 版面配置" :sx="{ maxWidth: 400 }">
+    <p>设置了最大寬度</p>
     <template #footer>
       <LhButton @click="visible = false">取消</LhButton>
     </template>
@@ -450,28 +450,28 @@ function handleAdvBeforeClose(done: () => void) {
 
 <template>
   <!-- 僅按鈕關閉 -->
-  <LhButton @click="dialogAdv1 = true">仅按钮关闭</LhButton>
+  <LhButton @click="dialogAdv1 = true">仅按鈕關閉</LhButton>
   <LhDialog
     v-model="dialogAdv1"
-    title="仅按钮关闭"
+    title="僅按鈕關閉"
     :show-close="false"
     :close-on-click-modal="false"
     :close-on-press-escape="false"
   >
-    <p>隐藏右上角关闭按钮，点击遮罩与按 ESC 也不会关闭，只能通过底部按钮关闭。</p>
+    <p>隐藏右上角關閉按鈕，點選遮罩与按 ESC 也不会關閉，只能通过底部按鈕關閉。</p>
     <template #footer>
       <LhButton type="primary" @click="dialogAdv1 = false">我知道了</LhButton>
     </template>
   </LhDialog>
   <!-- 不鎖定捲動 -->
-  <LhButton @click="dialogAdv2 = true">不锁定滚动</LhButton>
-  <LhDialog v-model="dialogAdv2" title="不锁定滚动" :lock-scroll="false">
-    <p>对话框打开时页面仍可滚动，适合内容较短的轻量提示。</p>
+  <LhButton @click="dialogAdv2 = true">不鎖定捲動</LhButton>
+  <LhDialog v-model="dialogAdv2" title="不鎖定捲動" :lock-scroll="false">
+    <p>对话框打开时页面仍可滾動，适合内容较短的轻量提示。</p>
   </LhDialog>
   <!-- 非同步關閉 -->
-  <LhButton @click="dialogAdv3 = true">异步关闭</LhButton>
-  <LhDialog v-model="dialogAdv3" title="异步关闭" :before-close="handleAdvBeforeClose">
-    <p>点击右上角关闭按钮、遮罩或按 ESC 后，延迟 500ms 才真正关闭（模拟关闭前校验）。</p>
+  <LhButton @click="dialogAdv3 = true">非同步關閉</LhButton>
+  <LhDialog v-model="dialogAdv3" title="非同步關閉" :before-close="handleAdvBeforeClose">
+    <p>點選右上角關閉按鈕、遮罩或按 ESC 后，延迟 500ms 才真正關閉（模拟關閉前校验）。</p>
   </LhDialog>
 </template>
 ```
@@ -499,28 +499,28 @@ export default {
 
 <template>
   <!-- 僅按鈕關閉 -->
-  <LhButton @click="dialogAdv1 = true">仅按钮关闭</LhButton>
+  <LhButton @click="dialogAdv1 = true">仅按鈕關閉</LhButton>
   <LhDialog
     v-model="dialogAdv1"
-    title="仅按钮关闭"
+    title="僅按鈕關閉"
     :show-close="false"
     :close-on-click-modal="false"
     :close-on-press-escape="false"
   >
-    <p>隐藏右上角关闭按钮，点击遮罩与按 ESC 也不会关闭，只能通过底部按钮关闭。</p>
+    <p>隐藏右上角關閉按鈕，點選遮罩与按 ESC 也不会關閉，只能通过底部按鈕關閉。</p>
     <template #footer>
       <LhButton type="primary" @click="dialogAdv1 = false">我知道了</LhButton>
     </template>
   </LhDialog>
   <!-- 不鎖定捲動 -->
-  <LhButton @click="dialogAdv2 = true">不锁定滚动</LhButton>
-  <LhDialog v-model="dialogAdv2" title="不锁定滚动" :lock-scroll="false">
-    <p>对话框打开时页面仍可滚动，适合内容较短的轻量提示。</p>
+  <LhButton @click="dialogAdv2 = true">不鎖定捲動</LhButton>
+  <LhDialog v-model="dialogAdv2" title="不鎖定捲動" :lock-scroll="false">
+    <p>对话框打开时页面仍可滾動，适合内容较短的轻量提示。</p>
   </LhDialog>
   <!-- 非同步關閉 -->
-  <LhButton @click="dialogAdv3 = true">异步关闭</LhButton>
-  <LhDialog v-model="dialogAdv3" title="异步关闭" :before-close="handleAdvBeforeClose">
-    <p>点击右上角关闭按钮、遮罩或按 ESC 后，延迟 500ms 才真正关闭（模拟关闭前校验）。</p>
+  <LhButton @click="dialogAdv3 = true">非同步關閉</LhButton>
+  <LhDialog v-model="dialogAdv3" title="非同步關閉" :before-close="handleAdvBeforeClose">
+    <p>點選右上角關閉按鈕、遮罩或按 ESC 后，延迟 500ms 才真正關閉（模拟關閉前校验）。</p>
   </LhDialog>
 </template>
 ```
@@ -564,7 +564,7 @@ const dialogAdv7 = ref(false)
 <template>
   <!-- 全螢幕 -->
   <LhButton @click="dialogAdv4 = true">全屏</LhButton>
-  <LhDialog v-model="dialogAdv4" title="全屏对话框" fullscreen>
+  <LhDialog v-model="dialogAdv4" title="全螢幕對話框" fullscreen>
     <p>fullscreen 时对话框铺满整个视口。</p>
   </LhDialog>
   <!-- 底部位置 -->
@@ -573,17 +573,17 @@ const dialogAdv7 = ref(false)
     <p>position 为 bottom 时对话框贴近视口底部展示。</p>
   </LhDialog>
   <!-- 頂部偏移+層級 -->
-  <LhButton @click="dialogAdv6 = true">顶部偏移 + 层级</LhButton>
-  <LhDialog v-model="dialogAdv6" title="顶部偏移 + 层级" position="top" top="10vh" :z-index="3000">
+  <LhButton @click="dialogAdv6 = true">頂部偏移 + 層級</LhButton>
+  <LhDialog v-model="dialogAdv6" title="頂部偏移 + 層級" position="top" top="10vh" :z-index="3000">
     <p>top 调整距视口顶部的距离，z-index 控制层叠顺序。</p>
   </LhDialog>
   <!-- 內容置中 -->
-  <LhButton @click="dialogAdv7 = true">内容居中（center）</LhButton>
-  <LhDialog v-model="dialogAdv7" title="内容居中" center>
-    <p>center 让标题与内容居中显示（兼容旧版，新代码建议使用 position）。</p>
+  <LhButton @click="dialogAdv7 = true">內容置中（center）</LhButton>
+  <LhDialog v-model="dialogAdv7" title="內容置中" center>
+    <p>center 让標題与內容置中显示（兼容旧版，新代码建议使用 position）。</p>
     <template #footer>
       <LhButton @click="dialogAdv7 = false">取消</LhButton>
-      <LhButton type="primary" @click="dialogAdv7 = false">确定</LhButton>
+      <LhButton type="primary" @click="dialogAdv7 = false">確定</LhButton>
     </template>
   </LhDialog>
 </template>
@@ -609,7 +609,7 @@ export default {
 <template>
   <!-- 全螢幕 -->
   <LhButton @click="dialogAdv4 = true">全屏</LhButton>
-  <LhDialog v-model="dialogAdv4" title="全屏对话框" fullscreen>
+  <LhDialog v-model="dialogAdv4" title="全螢幕對話框" fullscreen>
     <p>fullscreen 时对话框铺满整个视口。</p>
   </LhDialog>
   <!-- 底部位置 -->
@@ -618,17 +618,17 @@ export default {
     <p>position 为 bottom 时对话框贴近视口底部展示。</p>
   </LhDialog>
   <!-- 頂部偏移+層級 -->
-  <LhButton @click="dialogAdv6 = true">顶部偏移 + 层级</LhButton>
-  <LhDialog v-model="dialogAdv6" title="顶部偏移 + 层级" position="top" top="10vh" :z-index="3000">
+  <LhButton @click="dialogAdv6 = true">頂部偏移 + 層級</LhButton>
+  <LhDialog v-model="dialogAdv6" title="頂部偏移 + 層級" position="top" top="10vh" :z-index="3000">
     <p>top 调整距视口顶部的距离，z-index 控制层叠顺序。</p>
   </LhDialog>
   <!-- 內容置中 -->
-  <LhButton @click="dialogAdv7 = true">内容居中（center）</LhButton>
-  <LhDialog v-model="dialogAdv7" title="内容居中" center>
-    <p>center 让标题与内容居中显示（兼容旧版，新代码建议使用 position）。</p>
+  <LhButton @click="dialogAdv7 = true">內容置中（center）</LhButton>
+  <LhDialog v-model="dialogAdv7" title="內容置中" center>
+    <p>center 让標題与內容置中显示（兼容旧版，新代码建议使用 position）。</p>
     <template #footer>
       <LhButton @click="dialogAdv7 = false">取消</LhButton>
-      <LhButton type="primary" @click="dialogAdv7 = false">确定</LhButton>
+      <LhButton type="primary" @click="dialogAdv7 = false">確定</LhButton>
     </template>
   </LhDialog>
 </template>

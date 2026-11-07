@@ -50,7 +50,7 @@ const notification = ref(true)
 </script>
 
 <template>
-  <LhSwitch v-model="notification" active-text="开" inactive-text="关" />
+  <LhSwitch v-model="notification" active-text="開" inactive-text="關" />
 </template>
 ```
 
@@ -64,7 +64,7 @@ export default {
 </script>
 
 <template>
-  <LhSwitch v-model="notification" active-text="开" inactive-text="关" />
+  <LhSwitch v-model="notification" active-text="開" inactive-text="關" />
 </template>
 ```
 
@@ -238,7 +238,7 @@ const status = ref(false)
   <LhConfigProvider :locale="messages">
     <LhSwitch v-model="status" />
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      切换语言
+      切換語言
     </LhButton>
   </LhConfigProvider>
 </template>
@@ -272,7 +272,7 @@ export default {
   <LhConfigProvider :locale="messages">
     <LhSwitch v-model="status" />
     <LhButton @click="locale = locale === 'zh-CN' ? 'en-US' : 'zh-CN'">
-      切换语言
+      切換語言
     </LhButton>
   </LhConfigProvider>
 </template>
