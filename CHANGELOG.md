@@ -1,5 +1,283 @@
 # @lh-ui/vue3
 
+## 1.3.0
+
+### Minor Changes
+
+- 8f7555d: 新增 Carousel 轮播组件（新组件族批次 1，移动增强族首件）：触摸拖拽（位移 20% 页宽 /
+  速度 0.5px/ms 双阈值翻页）、自动轮播（hover 与拖拽期间暂停，非 loop 到末页自停）、
+  循环回绕与边界钳制两种模式、dots 指示器（bottom / overlay 两形态）与桌面箭头；
+  方向键 ←/→ 翻页。页序数学全部在 `@lh-ui/share/core/carousel`
+  （normalizePageIndex / nextPageIndex / resolveSwipeTarget / stepAutoplay），
+  样式来自 share `styles/carousel`。
+- 8f7555d: 新增 `LhCircleProgress` 进度环组件（新组件族批次 2，与 progress 组件的 circle
+  形态并行存在、互不影响）：
+
+  - **能力**：`modelValue`（0-100，纯受控、无事件、越界自动钳制）、`size` /
+    `strokeWidth` 自定义环几何（viewBox 跟随 size 等比缩放）、`color` 单色或
+    渐变色组（数组 ≥2 项时渲染 defs 内唯一 `linearGradient`，id 基于实例 uid
+    不撞名）、`trackColor` 轨道色透传、`clockwise` 逆时针（svg 追加
+    `scaleX(-1)`）、`startAngle` 起始角（0 = 12 点钟方向，顺时针为正）、
+    `showText` / `format` / 默认插槽三级文案控制、`linecap` 描边端点形状、
+    `label` 无障碍名称
+  - 几何换算（半径 / 圆心 / 周长 / dasharray / 旋转角）、颜色归一
+    （`resolveCircleColors`）、根类名（`showText=false` 加
+    `lh-circle-progress--no-text` 修饰）、无障碍属性包全部消费
+    `@lh-ui/share/core/circle-progress` 纯逻辑，本仓只写响应式胶水
+  - docs 页同步登记（数据展示分组）；单测 13 例
+
+- 8f7555d: 新增 Countdown 倒计时组件（新组件族批次 3 打样，全血脉首件）：墙钟差值驱动
+  （后台切换不漂移），受控直显（v-model，不自驱动）与非受控自走（time + autoStart）
+  双模式；格式化令牌 `DD/HH/mm/ss/S`（无 DD 时 HH 承载总小时数）；pause 保留剩余、
+  reset 重启；纯逻辑在 `@lh-ui/share/core/countdown`（splitDuration /
+  parseCountdownFormat / formatCountdown / computeRemaining），样式来自 share
+  `styles/countdown`（tabular-nums 等宽数字防抖版）。
+- 8f7555d: 新增 `LhEllipsis` 文本省略组件（新组件族批次 2）：
+
+  - **能力**：多行 CSS `line-clamp`（行数经 `--lh-ellipsis-rows` CSS 变量
+    驱动）、`middle` 中间省略走 JS 截断（首尾 8 字符 + 中段省略号，全端
+    一致）、`expandable` 展开 / 收起 action（受控 v-model 与非受控双形态）、
+    自定义 actionText、Enter / Space 键盘操作、`aria-expanded` 同步
+  - 截断换算（`truncateMiddle` / `truncateEnd`）、行数规范化、展开态判定
+    全部消费 `@lh-ui/share/core/ellipsis` 纯逻辑；语言包十语言新增
+    `ellipsis.expand / collapse` 键
+  - docs 页同步登记；单测 10 例
+
+- 8f7555d: 新增 `LhFloatingPanel` 悬浮面板组件（新组件族批次 3，与 Signature 同批）：
+
+  - **能力**：`anchors` 吸附高度数组（数值 px 或 `'百分比'` 字符串，百分比
+    按视口高度换算，自动升序 + 去重，默认 `[60, '40%']`）、`modelValue`
+    受控档位下标（不传走内部态回退）、`contentDraggable`（默认 true，
+    false 时仅头部可拖）、`safeAreaInsetBottom`（默认 true）、`disabled`
+  - **事件**：`update:modelValue`（v-model 挂钩）、`change`（松手吸附后的
+    档位下标）、`heightChange`（面板高度变化，拖拽跟手 + 吸附两口径）
+  - **插槽**：`header`（拖拽把手区，默认渲染 `__handle` 指示条，拖拽手势
+    始终绑定在头部）、`default`（面板内容）
+  - **形态**：fixed 底部面板（根类 `getFloatingPanelClassNames`，高度内联
+    style = `anchorHeightAt(index, px)`）；头部 pointer 拖拽 →
+    `computeDragHeight` 跟手（拖拽中加 `--dragging` 修饰关闭高度过渡）→
+    松手 `resolveSnapIndex` 吸附最近锚点；`safeAreaInsetBottom` 加
+    `--safe-area`；`aria-label` = `getFloatingPanelAria`（「悬浮面板 第 i/N 档」）
+  - **受控优先**：`modelValue` 传入时档位由使用方控制，松手只抛事件不改
+    内部态（使用方不更新则面板回弹）；非受控时写内部档位
+  - 锚点换算 / 吸附 / 钳制 / 类名 / 无障碍全部消费
+    `@lh-ui/share/core/floating-panel` 纯逻辑，本仓只写响应式胶水；
+    样式消费 `@lh-ui/share/styles/floating-panel`（BEM `lh-floating-panel`）
+  - docs 页同步登记（反馈组件分组）；单测 17 例
+
+- 8f7555d: 新增 `LhHighlight` 文本高亮组件（新组件族批次 2）：
+
+  - **能力**：按关键词把内容切成普通文本与命中段，命中段渲染为
+    `<mark class="lh-highlight__mark">`；支持单关键词 / 多关键词、
+    大小写归一匹配（默认）与 `caseSensitive` 精确匹配、同位置重叠词最长
+    匹配、`maxLength` 内容截断（追加 `…`，截断在切分前进行，省略号位置
+    稳定）、`highlightClass` / `highlightStyle` 透传到 mark、
+    `highlight` 作用域插槽（`{ keyword, index, segment }` 自定义命中段渲染）
+  - 切分（`splitByKeywords`）、关键词归一、根类名（整段无命中加
+    `lh-highlight--plain` 修饰）、无障碍标签全部消费
+    `@lh-ui/share/core/highlight` 纯逻辑，本仓只写响应式胶水
+  - docs 页同步登记；单测 12 例
+
+- 8f7555d: 新增 `LhImagePreview` 图片预览组件（新组件族批次 2，与 image 组件内嵌的
+  `LhImageViewer` 并行存在、互不影响）：
+
+  - **能力**：`images` 图片列表（空值自动过滤）、`modelValue` 受控下标
+    （`-1` / 不传 = 关闭）、`loop` 循环翻页（默认 true）、`showIndex` 下标指示
+    （「1 / 5」）、`swipeDuration` 滑动动画时长、`closeOnPressOverlay` 点击遮罩
+    关闭、`showClose` 桌面端关闭按钮、`minZoom` / `maxZoom` 缩放域（默认 1–3）、
+    `label` 无障碍可达名称
+  - **手势（web 端自绘形态）**：滚轮缩放（`clampScale` 钳制）、放大态拖拽平移
+    （`clampPan` 边界兜底）、原尺寸态水平滑动翻页（50px 阈值）、键盘
+    `←` / `→` 翻页与 `Escape` 关闭（打开期间窗口级监听）
+  - **方法**：`open(index?)`（下标经 core 归一：loop 取模回绕、非 loop 钳到边界，
+    默认 0）、`close()`（置 -1 并抛 close）
+  - 下标换算 / 缩放钳制 / 平移边界 / 根类名 / 下标文案 / 无障碍标签全部消费
+    `@lh-ui/share/core/image-preview` 纯逻辑，本仓只写响应式胶水与手势绑定；
+    根节点 `Teleport` 到 body，关闭态不渲染图片
+  - docs 页同步登记（反馈组件分组，紧随 Image）；与 `LhImageViewer` 的
+    场景边界已在文档登记；单测 19 例
+
+- 8f7555d: 新增 `LhIndexBar` 索引栏组件（新组件族批次 1 收尾件，三件套）：
+
+  - **组件**：`LhIndexBar`（侧栏 + 内容滚动区）+ `LhIndexBarGroup`（锚点分组，
+    prop `index`）+ `LhIndexBarItem`（普通条目）
+  - **能力**：点击 / 触摸侧栏定位分组（scrollTo）、scroll-spy 激活联动、
+    分组头 sticky 吸顶（sticky-offset-top 计入偏移）、激活索引高亮
+    （highlight-color）、item 插槽自定义索引项、触摸提示气泡
+  - scroll-spy 换算（`resolveActiveIndex`）与触摸换算（`hitIndexBar`）消费
+    `@lh-ui/share/core/index-bar` 纯逻辑；本端只写 DOM 测量 + scrollTo 胶水
+  - 同批顺带修复 registry 显式清单漏登 LhSearch / LhPullRefresh、
+    侧边栏数据源漏登 search / pull-refresh 两个遗留缺口
+  - 单测 10 例（jsdom 桩 getBoundingClientRect 模拟布局）；docs 页同步
+
+- 8f7555d: 新增 List 滚动列表组件（新组件族批次 1 第二件）：触底判定与状态机
+  （idle → loading → finished / error，error 优先展示）全部消费
+  `@lh-ui/share/core/list`（resolveListState / isListScrolledToBottom /
+  shouldListLoadMore / resolveListShowEmpty）；web 端自动探测最近可滚动祖先
+  （无则 window），rAF 节流一帧一查，immediateCheck 默认开（首屏即满屏场景）；
+  loading 指示复用 spinner；error 底部重试入口回写 update:error 并重发 load；
+  finished 文案走语言包 `list.finished`（十语言同步新增）。
+
+  另修 rollup 构建的 share 解析路径：样式别名与 UMD 全量打入的 JS 解析改为
+  **同级 share 仓优先（存在性守卫）+ node_modules 回退**——家族布局下已发布的
+  npm 产物滞后于兄弟仓源码（新组件 core / styles 未随版）时构建报 ENOENT，
+  对齐家族「共享库本地链接」最高约束；CI 单仓 clone 行为不变。
+
+- 8f7555d: 新增 PullRefresh 下拉刷新组件（新组件族批次 1 第四件）：
+
+  - **形态**：touch 手势状态机（pulling → loosing → loading → success），
+    位移阻尼换算（dampenPull：阈值内 1:1 跟手、超阈值 0.5 倍收敛）与顶判定
+    （scrollTop 非 0 让位滚动）全部消费 `@lh-ui/share/core/pull-refresh` 纯逻辑
+  - **事件**：refresh（过阈值释放触发）+ update:modelValue（v-model 回写）；
+    外部置 modelValue=false 进入 success 短暂提示（500ms）后自动复位
+  - **Slots**：default（内容）+ head（自定义头部，作用域参数 { state }）
+  - 文案未传走语言包 pullRefresh.*（十语言包已同步）；aria-busy 无障碍；
+    桌面降级登记：鼠标拖拽不做，命令式触发直接置 modelValue=true
+  - 附 docs 页（含可交互 demo）与单测 10 例
+
+- 8f7555d: 新增 `LhQrcode` 二维码组件（新组件族批次 2 末件，与 image-preview /
+  circle-progress / highlight 同批）：
+
+  - **能力**：`value` 编码文本（UTF-8 支持中文）、`level` 纠错级别
+    （`L` / `M` / `Q` / `H`，默认 `M`）、`version`（1-40，0 = 自动选最小可容纳版本）、
+    `margin` 静默区模块数（默认 4）、`color` 模块前景色（未传走令牌）、
+    `bgColor` 背景色（未传不绘制背景 rect）、`size` 渲染像素尺寸（默认 120）、
+    `label` 无障碍可达名称
+  - **形态（web 三端统一 SVG）**：根节点 `span.lh-qrcode`（`role="img"` +
+    `aria-label`，默认「二维码」），内含背景 rect（`bgColor` 若传）与
+    `<path>`（`qrcodeToSvgPath` 深色模块串，坐标含静默区偏移）；
+    `viewBox` = 模块数 + 两侧静默区，任意尺寸等比缩放不失真
+  - **健壮性**：矩阵经 `computed` 派生；空 `value` 与超容量异常
+    （`encodeQrcode` 抛错）一律 `try/catch` 兜底——`console.warn` 记录并降级为
+    空态（不渲染 svg），绝不让编码错误冒泡到渲染层
+  - 编码 / path 生成全部消费 `@lh-ui/share/core/qrcode` 自研纯 JS 编码器
+    （零第三方依赖，v1-40 全支持，自动掩码择优），本仓只写响应式胶水；
+    样式消费 `@lh-ui/share/styles/qrcode`（BEM `lh-qrcode`）
+  - docs 页同步登记（数据展示分组，紧随 CircleProgress）；无事件 / 无插槽，
+    纯展示组件；单测 14 例
+
+- 8f7555d: 新增 Search 搜索框组件（新组件族批次 1 第三件）：input 的搜索语义壳
+  （形状 + 搜索键 + 取消），防抖触发 / 搜索键判定 / 类名与清除显隐全部消费
+  `@lh-ui/share/core/search` 纯逻辑；附 docs 页与单测。
+
+  - **Props**：modelValue（v-model）/ placeholder / shape（round 默认、square）/
+    clearable（默认 true）/ disabled / readonly / maxLength / cancelText /
+    ariaLabel / sx
+  - **Events**：update:modelValue（防抖合并回写）/ search（Enter 提交）/ cancel /
+    clear / focus / blur
+  - **Slots**：prefix（前缀区，默认搜索图标）
+  - 顺带修复 docs 站存量缺口：theme 全局注册补 LhCountdown / LhCarousel /
+    LhList（此前 docs 页演示引用未注册组件 + 缺页级 script setup，docs:build
+    渲染报错），list/carousel/countdown/search 四页补裸 `<script setup>`
+
+- 8f7555d: 新增 `LhSignature` 签名组件（新组件族批次 3，与 FloatingPanel 同批）：
+
+  - **能力**：`penColor` 笔色（未传走令牌兜底深色 `#1D2129`，canvas 无法
+    解析 CSS 变量故取令牌回退色字面值）、`lineWidth` 线宽（默认 3）、
+    `backgroundColor` 背景色（设后画布填充该色）、`disabled` 禁用绘制、
+    `guideline` 基准辅助线、`height` 画布高度（默认 200）、`eraser` 橡皮擦
+  - **事件**：`start`（一笔开始）/ `signing`（绘制中，携带归一后的
+    `LhSignaturePoint`）/ `end`（一笔结束，pointerup 与 pointercancel 同口径）
+  - **方法（defineExpose）**：`toDataURL(type?, quality?)`（canvas.toDataURL
+    包装）、`clear()`、`undo()`、`isEmpty()`
+  - **形态（canvas 2d 全端统一）**：根节点 `div.lh-signature`
+    （`role="img"` + `aria-label`），pointer 事件经 core 的 `toSignaturePoint`
+    归一（含 dpr 物理像素换算）后由 `drawSmoothSegment`（二次贝塞尔中点
+    插值）增量绘制；undo 以笔迹快照（`LhSignatureStroke[]`）为栈，
+    出栈后 `redrawSnapshot` 重绘；空态渲染 `__placeholder` 提示（有笔迹后隐去）
+  - **橡皮擦实现登记**：未设 `backgroundColor` 时以 `destination-out` 合成态
+    即时擦透；设有 `backgroundColor` 时按背景色覆盖重绘。橡皮笔迹带平行
+    标记存入快照，undo 同步撤销；重绘时普通笔迹走 core `redrawSnapshot`，
+    橡皮笔迹按上述口径单独走擦除重绘
+  - `isEmpty` 双口径：快照空（`isSnapshotEmpty`）时再以画布像素复核
+    （`isCanvasBlank` + 十六进制背景色 RGBA 参照）
+  - 坐标归一 / 平滑绘制 / 去抖 / 快照辅助 / 空白判定全部消费
+    `@lh-ui/share/core/signature` 纯逻辑，本仓只写响应式胶水；
+    样式消费 `@lh-ui/share/styles/signature`（BEM `lh-signature`）
+  - docs 页同步登记（表单组件分组）；单测 17 例
+
+- 8f7555d: 新增 `LhWatermark` 水印组件（新组件族批次 2 首件）：
+
+  - **能力**：文字水印（多行 `\n` 分隔）/ 图片水印（image 优先于 content）、
+    单元 tile canvas 离屏生成 dataURL 背景图平铺、`gapX/gapY` 平铺换算、
+    `rotate` 旋转、`opacity` 不透明度、`zIndex` 层级、`fullscreen` 全屏覆盖、
+    `disabled` 关闭、H5 端 MutationObserver 防篡改自愈（样式被改写回，
+    重入守卫防循环）
+  - tile 平铺换算（`computeWatermarkTile`）与渲染判定消费
+    `@lh-ui/share/core/watermark` 纯逻辑（core 单测 15 例唯一一份在 share 仓）
+  - docs 页同步登记；单测 10 例（jsdom 桩 canvas getContext/toDataURL）
+
+- 8f7555d: 新增批次 4 新组件族五件（移动导航与编码族，全部走 `@lh-ui/share/core` 纯函数 + 本仓 vue 薄壳）：
+
+  - **Navbar 顶部导航栏**：中间标题 + 左右操作区（文字 / 图标可同显）、`bordered` /
+    `fixed` / `placeholder`、title/left/right 三槽；点击抛 `left-click` / `right-click`，
+    左侧按钮读屏文案走 locales「返回」
+  - **Tabbar 底部标签栏**：受控 `modelValue`（非受控内部态回退）、`items` 图标 /
+    激活图标、角标（数字溢出 99+ / 圆点 / badge 优先于 dot）、禁用项、fixed +
+    占位 + 安全区；点击抛 `select` / `update:modelValue`（不集成路由）
+  - **ActionSheet 动作面板**：底部动作菜单，相邻同 `group` 划组、禁用项、
+    `danger` 危险色与自定义色、取消按钮（locales 文案兜底）；显隐走受控
+    `modelValue`，遮罩与弹层栈复用本仓 overlay 体系（Esc 只关栈顶、锁滚动、
+    焦点圈，同 dialog 口径）
+  - **NoticeBar 公告栏**：跑马灯播报，滚动几何全用 core 纯函数（拆行 / 溢出判定 /
+    速率换算时长 / 无缝循环复制份数），渲染层 web 优先 CSS animation
+    （@keyframes 平移 -50% 无缝循环）+ rAF 兜底；多行逐条滚动并抛 `replay`
+  - **Barcode 条形码**：web 端 SVG path 形态（对齐 qrcode 组件），自研纯 JS 编码器
+    零第三方依赖，CODE128（A/B/C 子集自动择优 + mod 103 校验位）与 EAN-13
+    （12 位补校验位 / 13 位校验）；空值与不可编码输入降级空态不抛错
+
+  同步更新：双注册（`packages/components/index.ts` + `src/index.ts`）、registry
+  spec 预期清单、首页组件总览数据源；五件各附 9-12 例组件单测
+  （`tests/components/`，全量回归 1106 例通过）；文档站新增五页中文文档 +
+  八语言（en / zh-TW / ja / ko / es / ar / fr / ru）全量镜像与侧边栏登记。
+
+- 8f7555d: 新增 Chart 统计图组件：零第三方依赖的纯 SVG 统计图（折线 / 柱状 / 面积 / 饼 / 环）。
+
+  - 底层为框架无关渲染引擎 `@lh-ui/share/core/chart`（`createChart` 命令式 API），vue3 端为薄封装，vue2 / react 端可复用引擎
+  - 序列色走 `--lh-chart-series-*` CSS 变量，明暗主题与 ConfigProvider 组件级覆盖自动联动
+  - 内置类目吸附 tooltip、可点击图例（legend-change 事件）、堆叠 / 平滑 / 圆角柱、空态与加载遮罩
+  - 无障碍：role=img + 视觉隐藏数据表 + 可键盘操作的图例按钮；按需引入下不用图表零体积成本
+
+- 8f7555d: dev 沙箱单页（dev/app.vue）补齐 14 个新组件族的冒烟区：Carousel 轮播、Countdown 倒计时、
+  List 触底加载、Search 搜索、PullRefresh 下拉刷新、IndexBar 索引栏、Watermark 水印、
+  Ellipsis 文本省略、Highlight 关键词高亮、CircleProgress 环形进度、ImagePreview 图片预览、
+  Qrcode 二维码、Signature 签名、FloatingPanel 浮动面板。每族 2-4 个可交互代表用法，
+  配套响应式状态与事件处理追加至 playground 数据区，样式按字母序补齐
+  `@lh-ui/share/styles/<name>` 导入（dev 沙箱内部变更，不影响库产物 API）。
+
+### Patch Changes
+
+- 8f7555d: 补齐 15 个组件页的九语言译本（文档站九语言内容完整里程碑）：
+  - docs/{en,zh-TW,ja,ko,es,ar,fr,ru}/components/ 下的
+    carousel / chart / circle-progress / countdown / ellipsis /
+    floating-panel / highlight / image-preview / index-bar / list /
+    pull-refresh / qrcode / search / signature / watermark
+    共 120 页，按 docs/i18n/glossary.md 术语表与既有译本文风翻译；
+  - 格式串字面量 `DD天HH:mm:ss.S` 及渲染结果保持原样（与 android/harmony/
+    uniapp 既有英文译本约定一致，属代码块不译范畴）；
+  - 至此 85 个组件页在九语言下全部齐备，语言切换不再触发回退/404 兜底。
+- 8f7555d: 修复文档站「切换语言 404 / 落到中文首页」家族级缺陷：
+  - VitePress 语言菜单按「当前页路径 + 目标 locale 前缀」纯字符串拼链接、零
+    存在性校验，译本缺页时切语言会 404（线上再被 nginx try_files 兜底成中文
+    首页）。新增 config 构建期 locale 页面清单（生成 locale-pages.ts，gitignore），
+    主题语言菜单拦截器据此把缺译本的目标回退到该语言首页；
+  - 侧栏条目级门禁：15 个暂无译本的扩编组件页从外语侧栏隐藏，整组为空时
+    隐藏整组；nav 入口门禁：「组件」链接回退到该语言首个存在的组件页；
+  - 新增 NotFound 组件：缺失路径命中 locale 前缀且中文原文存在时，提示
+    「本页暂无该语言译本」并给出原文链接与该语言首页链接。
+    译本补齐后门禁自动失效。
+- 8f7555d: 文档站预设色板切换器语言判断修复：
+  - page.lang 恒为 undefined（VitePress PageData 无此字段），切换器在所有
+    外语页固定显示中文标题与中文预设名；改用 useData().lang（按当前路由
+    解析 locale lang，如 /en/ → en-US），外语页正确显示「Theme preset」
+    解析 locale lang，如 /en/ → en-US），外语页正确显示「Theme preset」
+    与英文预设名（Pine Green 等）。
+  - 顺带修复构建阻塞：扩编新增的 179 个组件文档页里的裸 `<script setup>`
+    块带 TS 类型注解，VitePress 按 SFC 编译时缺 `lang="ts"` 报错，
+    统一补 `lang="ts">`（docs:build 恢复通过，仅余非致命的 SSR
+    window 未定义警告，来自 Demo 基建既有代码）。
+- 40997d7: 升级 `@lh-ui/share` 至 ^0.6.0——消费 share 0.6.0 新增的 core 子路径（barcode/qrcode/navbar/tabbar/action-sheet/notice-bar/countdown 等），修复 CI 单仓 clone 回退 npm 时的 typecheck 失败
+
 ## 1.2.0
 
 ### Minor Changes
@@ -81,7 +359,6 @@
   弹层组件（Dialog / Drawer / Loading service 等）的滚动锁定改用 `@lh-ui/share` 新模块 `lockScrollTarget` / `unlockScrollTarget`（本仓由此依赖 share ^0.5.0）：统一收口锁定目标与计数清理，修复多弹层叠加时滚动锁定残留 / 误解锁的问题。
 
 - # 文档一致性治理（第三十一轮）
-
   - **zh-TW 繁体对齐**：29 个组件页的 DemoBlock 实例与围栏代码文案对齐（约 91 处属性差异），并将 20 个文件共 517 处残余简体按 UI 简繁对照表统一规范化，docs 站 zh-TW 页面文案与地区语言一致。
   - **演示一致性门禁**：`pnpm docs:check-demos` 新增 `<!-- check-demos:ignore 原因 -->` 人工豁免机制（注记节的漂移不计入但汇总可见）；avatar/empty 的 `withBase` 演示（9 语言 × 2 组件）加注记——实例走站点子路径部署专属 API，围栏有意写字面量路径供消费者直接拷贝。全站漂移 188 → **0**。
   - **API 表对齐**：Wave G 组件的 Props 表类型列从别名展开为字面量联合，`pnpm api:check` 恢复 0 漂移。
