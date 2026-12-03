@@ -8,5 +8,4 @@ const name = LhTabbar.name ?? 'LhTabbar'
 }
 
 export default LhTabbar
-export { LhTabbar }
 export type { LhTabbarProps, LhTabbarEmits, LhTabbarItem } from './src/types'

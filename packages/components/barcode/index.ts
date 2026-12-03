@@ -8,5 +8,4 @@ const name = LhBarcode.name ?? 'LhBarcode'
 }
 
 export default LhBarcode
-export { LhBarcode }
 export type { LhBarcodeProps, LhBarcodeType } from './src/types'

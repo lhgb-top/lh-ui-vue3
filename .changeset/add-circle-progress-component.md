@@ -1,3 +1,4 @@
+---
 '@lh-ui/vue3': minor
 ---
 

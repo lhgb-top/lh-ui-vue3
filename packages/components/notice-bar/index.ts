@@ -8,5 +8,4 @@ const name = LhNoticeBar.name ?? 'LhNoticeBar'
 }
 
 export default LhNoticeBar
-export { LhNoticeBar }
 export type { LhNoticeBarProps, LhNoticeBarEmits, LhNoticeBarMode } from './src/types'

@@ -9,5 +9,4 @@ const name = LhHighlight.name ?? 'LhHighlight'
 }
 
 export default LhHighlight
-export { LhHighlight }
 export type { LhHighlightProps }

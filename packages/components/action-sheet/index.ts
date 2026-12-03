@@ -8,5 +8,4 @@ const name = LhActionSheet.name ?? 'LhActionSheet'
 }
 
 export default LhActionSheet
-export { LhActionSheet }
 export type { LhActionSheetProps, LhActionSheetEmits, LhActionSheetItem } from './src/types'

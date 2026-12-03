@@ -11,5 +11,4 @@ const name = LhCircleProgress.name ?? 'LhCircleProgress'
 }
 
 export default LhCircleProgress
-export { LhCircleProgress }
 export type { LhCircleProgressProps }

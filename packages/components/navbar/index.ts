@@ -8,5 +8,4 @@ const name = LhNavbar.name ?? 'LhNavbar'
 }
 
 export default LhNavbar
-export { LhNavbar }
 export type { LhNavbarProps, LhNavbarEmits } from './src/types'
