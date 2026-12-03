@@ -603,7 +603,7 @@ export interface LhTooltipProps {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import koKR from '@lh-ui/share/locales/lang/ko-KR'
 import enUS from '@lh-ui/share/locales/lang/en-US'

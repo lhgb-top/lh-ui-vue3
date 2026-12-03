@@ -18,7 +18,7 @@ Composant de navigation de page. Prend en charge les dispositions horizontale / 
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active = ref('home')
 const active2 = ref('settings2-basic')
@@ -85,7 +85,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active2 = ref('settings2-basic')
 </script>
@@ -430,7 +430,7 @@ export type LhMenuMode = 'horizontal' | 'vertical'
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // Les refs partagées au niveau de la page sont éclatées une par démo : tous les
 // DemoBlock d'une même page partagent ce setup, et sélectionner un élément dans

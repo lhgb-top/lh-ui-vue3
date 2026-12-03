@@ -9,7 +9,7 @@ Tabla basada en configuración de columnas. Admite ordenación, columnas fijas, 
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const cols = [
   { prop: 'name', label: 'Nombre', width: 140 },
   { prop: 'role', label: 'Responsabilidad' },
@@ -59,7 +59,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const sortCols = [
   { prop: 'name', label: 'Nombre', width: 140, fixed: 'left' },
   { prop: 'age', label: 'Edad', width: 100, sortable: true, align: 'center' },
@@ -220,7 +220,7 @@ Anidando `children` en la configuración de columnas se obtienen cabeceras multi
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const nestedCols = [
   { prop: 'name', label: 'Nombre', width: 140, fixed: 'left' },
   {
@@ -281,7 +281,7 @@ Con `filters` en la configuración de la columna aparece el disparador de filtra
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const filteredValues = ref({})
@@ -361,7 +361,7 @@ Aparece un asa de arrastre en el borde derecho de la cabecera; con el foco activ
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const resizeLog = ref('(sin ajustar)')
@@ -426,7 +426,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const sorterCols = [
   { prop: 'name', label: 'Nombre', width: 140 },
   { prop: 'age', label: 'Edad', sortable: true, sorter: (a, b) => a.age - b.age },
@@ -703,7 +703,7 @@ export const LH_TABLE_MIN_COL_WIDTH = 40
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const filteredValues = ref({})
 const resizeLog = ref('(sin ajustar)')

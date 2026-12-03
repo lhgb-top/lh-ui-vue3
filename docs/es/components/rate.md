@@ -9,7 +9,7 @@ Valoración por estrellas: visualización de solo lectura / puntuación interact
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const rate1 = ref(3)
 </script>
@@ -43,7 +43,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const rate2 = ref(3.5)
 </script>
@@ -84,7 +84,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const rate3 = ref(8)
 const rate4 = ref(3)
@@ -196,7 +196,7 @@ export const LH_RATE_MAX_DEFAULT = 5
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const rate1 = ref(3)
 const rate2 = ref(3.5)

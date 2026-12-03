@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: 'القسم الأول' },
   { id: 'sec-2', title: 'القسم الثاني', children: [{ id: 'sec-2-1', title: 'الجزء الأول من القسم الثاني' }] },
@@ -54,7 +54,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: 'القسم الأول' },
   { id: 'sec-2', title: 'القسم الثاني' },
@@ -191,7 +191,7 @@ export interface LhAnchorItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: 'القسم الأول' },
   { id: 'sec-2', title: 'القسم الثاني', children: [{ id: 'sec-2-1', title: 'الجزء الأول من القسم الثاني' }] },

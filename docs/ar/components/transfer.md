@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const source = ref(['a'])
 const items = [
@@ -175,7 +175,7 @@ export interface LhTransferItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // كل عرض تجريبي له مجموعة تحديد مستقلة: تتشارك جميع عناصر DemoBlock في هذه الصفحة setup واحد،
 // وعند استخدام ref واحد فإن العناصر المنقولة في العرض الأساسي ستفرّغ عرض التعطيل أيضًا

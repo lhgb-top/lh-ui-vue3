@@ -13,7 +13,7 @@ pageClass: custom-container
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value1 = ref([])
@@ -108,7 +108,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value2 = ref([])
@@ -183,7 +183,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value3 = ref([])

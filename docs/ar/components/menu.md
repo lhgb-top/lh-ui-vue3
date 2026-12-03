@@ -18,7 +18,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active = ref('home')
 const active2 = ref('settings2-basic')
@@ -85,7 +85,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active2 = ref('settings2-basic')
 </script>
@@ -430,7 +430,7 @@ export type LhMenuMode = 'horizontal' | 'vertical'
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // تُفصل الـ ref المشتركة على مستوى الصفحة ليكون كل demo مستقلًا:
 // تُستخدم هذه الـ setup في كل DemoBlock بالصفحة،

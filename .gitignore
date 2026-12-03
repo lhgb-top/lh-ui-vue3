@@ -15,6 +15,7 @@ node_modules/
 # 文档站构建产物与缓存
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.vitepress/theme/locale-pages.ts
 
 # Test, coverage, and tooling output
 coverage/

@@ -19,6 +19,27 @@ function resolvePath(relativePath) {
   return path.resolve(root, relativePath);
 }
 
+// share 样式源的本地链接（家族最高约束）：家族布局下优先解析同级 share 仓源码，
+// 兄弟仓不存在（CI 单仓 clone）时回退 node_modules 的 npm 产物。
+// node_modules 里的已发布版本可能滞后于兄弟仓源码（新组件样式未随版），构建会挂。
+function resolveShareStylesDir() {
+  const sibling = path.resolve(root, '../lh-ui-share/styles');
+  if (fs.existsSync(sibling)) return sibling;
+  return resolvePath('node_modules/@lh-ui/share/styles');
+}
+
+const shareStylesDir = resolveShareStylesDir();
+
+// share es 产物的本地链接（仅 UMD 全量打入用；ESM/CJS 侧 share 保持 external 不受影响）
+function resolveShareEsDir() {
+  const sibling = path.resolve(root, '../lh-ui-share/es');
+  if (fs.existsSync(sibling)) return sibling;
+  const local = resolvePath('node_modules/@lh-ui/share/es');
+  return fs.existsSync(local) ? local : null;
+}
+
+const shareEsDir = resolveShareEsDir();
+
 // 获取 packages/components 下所有组件
 function getComponentPackages() {
   const componentsDir = resolvePath('packages/components');
@@ -37,7 +58,7 @@ function getAliasEntries() {
     { find: 'lh-types', replacement: resolvePath('types') },
     { find: '@lh-ui/vue3', replacement: resolvePath('src/index.ts') },
     // 只别名 scss 前缀：JS 侧的 @lh-ui/share/* 必须保持 bare 才能被 external 命中
-    { find: '@lh-ui/share/styles', replacement: resolvePath('node_modules/@lh-ui/share/styles') },
+    { find: '@lh-ui/share/styles', replacement: shareStylesDir },
   ];
 }
 
@@ -80,6 +101,8 @@ function createBasePlugins() {
       include: [
         /packages\/.*\.scss$/,
         /@lh-ui[\\/]share[\\/]styles[\\/].*\.scss$/,
+        // 本地链接形态：兄弟仓源码路径（../lh-ui-share/styles/**，无 @lh-ui 前缀）
+        /[\\/]lh-ui-share[\\/]styles[\\/].*\.scss$/,
         /\.vue\?vue&type=style.*&lang\.(css|scss|sass)$/,
       ],
       output: false,
@@ -219,7 +242,22 @@ if (formatEnv === 'esm') {
           if (!source.startsWith('@lh-ui/share/styles/')) return null;
           const sub = source.slice('@lh-ui/share/styles/'.length);
           if (/\.(?:s?css|sass)$/.test(sub)) return null;
-          return path.join(resolvePath('node_modules/@lh-ui/share/styles'), sub, 'index.scss');
+          return path.join(shareStylesDir, sub, 'index.scss');
+        },
+      },
+      // UMD 全量打入 share JS：家族布局下优先解析同级 share 仓 es 产物（本地链接），
+      // node_modules 的已发布版本可能滞后（新 core 模块未随版），存在性守卫回退。
+      {
+        name: 'resolve-share-js-local',
+        resolveId(source) {
+          if (!source.startsWith('@lh-ui/share/') || !shareEsDir) return null;
+          if (source.startsWith('@lh-ui/share/styles/')) return null;
+          const rel = source.slice('@lh-ui/share/'.length);
+          const direct = path.join(shareEsDir, rel);
+          if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
+          const indexJs = path.join(direct, 'index.js');
+          if (fs.existsSync(indexJs)) return indexJs;
+          return null;
         },
       },
       ...createBasePlugins(),

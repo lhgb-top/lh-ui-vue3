@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const source = ref(['a'])
 const items = [
@@ -175,7 +175,7 @@ export interface LhTransferItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // Каждый demo имеет собственный набор выбранных элементов: все DemoBlock на странице используют один и тот же setup,
 // и при общем ref базовый demo мог бы опустошить и демо с отключением

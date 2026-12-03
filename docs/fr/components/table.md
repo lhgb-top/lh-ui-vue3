@@ -9,7 +9,7 @@ Tableau configuré par colonnes. Prend en charge le tri, les colonnes fixes, les
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const cols = [
   { prop: 'name', label: 'Nom', width: 140 },
   { prop: 'role', label: 'Rôle' },
@@ -59,7 +59,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const sortCols = [
   { prop: 'name', label: 'Nom', width: 140, fixed: 'left' },
   { prop: 'age', label: 'Âge', width: 100, sortable: true, align: 'center' },
@@ -220,7 +220,7 @@ Imbriquez `children` dans la configuration des colonnes pour obtenir des en-têt
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const nestedCols = [
   { prop: 'name', label: 'Nom', width: 140, fixed: 'left' },
   {
@@ -281,7 +281,7 @@ Configurez `filters` sur une colonne pour faire apparaître un déclencheur de f
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const filteredValues = ref({})
@@ -361,7 +361,7 @@ Une poignée de redimensionnement apparaît sur le bord droit de l'en-tête ; un
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const resizeLog = ref('(aucun ajustement)')
@@ -426,7 +426,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const sorterCols = [
   { prop: 'name', label: 'Nom', width: 140 },
   { prop: 'age', label: 'Âge', sortable: true, sorter: (a, b) => a.age - b.age },
@@ -703,7 +703,7 @@ export const LH_TABLE_MIN_COL_WIDTH = 40
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const filteredValues = ref({})
 const resizeLog = ref('(aucun ajustement)')

@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const date = ref(new Date())
 </script>
@@ -42,7 +42,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const span = ref([new Date(2026, 8, 5), new Date(2026, 8, 20)])
 </script>
@@ -71,7 +71,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const dates = ref([new Date(2026, 8, 10)])
 </script>
@@ -102,7 +102,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 // 주의: JS의 월은 0부터 시작합니다. new Date(2026, 8, 1)은 9월 1일입니다
@@ -147,7 +147,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const inputDate = ref(new Date())
 </script>
@@ -191,7 +191,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const inputDate2 = ref(new Date())
 </script>
@@ -331,7 +331,7 @@ export type LhCalendarRange = [Date, Date]
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const date = ref(new Date())
 // 월은 0부터 시작: 8은 9월

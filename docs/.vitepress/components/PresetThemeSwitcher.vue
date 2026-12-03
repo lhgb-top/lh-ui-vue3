@@ -4,9 +4,11 @@ import { useData } from 'vitepress'
 import { useLhPresetTheme } from '~/composables'
 import type { LhThemePresetName } from '@lh-ui/share/theme'
 
-const { page } = useData()
+// useData().lang 按当前路由解析 locale lang（如 /en/ → en-US）；
+// page.lang 不存在（PageData 无此字段，恒 undefined），不能用它判断站点语言。
+const { lang } = useData()
 // 预设名是意境词品牌名：中文站显中文真源，其余语言显英文对照名
-const isZh = computed(() => (page.value?.lang ?? 'zh-CN') === 'zh-CN')
+const isZh = computed(() => (lang.value ?? 'zh-CN') === 'zh-CN')
 // 悬停提示九语言
 const SWITCHER_TITLE: Record<string, string> = {
   'zh-CN': '主题预设',
@@ -19,7 +21,7 @@ const SWITCHER_TITLE: Record<string, string> = {
   'fr-FR': 'Thème préréglé',
   ru: 'Предустановленная тема',
 }
-const switcherTitle = computed(() => SWITCHER_TITLE[page.value?.lang ?? 'zh-CN'] ?? SWITCHER_TITLE['zh-CN'])
+const switcherTitle = computed(() => SWITCHER_TITLE[lang.value] ?? SWITCHER_TITLE['zh-CN'])
 
 const { preset, setPreset, presets } = useLhPresetTheme({ storageKey: 'lh-docs-preset' })
 

@@ -18,7 +18,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active = ref('home')
 const active2 = ref('settings2-basic')
@@ -85,7 +85,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active2 = ref('settings2-basic')
 </script>
@@ -430,7 +430,7 @@ export type LhMenuMode = 'horizontal' | 'vertical'
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // 頁級共享 ref 拆成每個 demo 獨立：同一頁所有 DemoBlock 共用這份 setup，
 // 一個 demo 裡選中項會連動其他 demo 的高亮

@@ -9,7 +9,7 @@ Calendario en vista mensual. Reutiliza el algoritmo de la cuadrícula mensual de
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const date = ref(new Date())
 </script>
@@ -42,7 +42,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const span = ref([new Date(2026, 8, 5), new Date(2026, 8, 20)])
 </script>
@@ -71,7 +71,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const dates = ref([new Date(2026, 8, 10)])
 </script>
@@ -102,7 +102,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 // Nota: en JS los meses empiezan en 0; new Date(2026, 8, 1) es el 1 de septiembre
@@ -147,7 +147,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const inputDate = ref(new Date())
 </script>
@@ -191,7 +191,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const inputDate2 = ref(new Date())
 </script>
@@ -330,7 +330,7 @@ export type LhCalendarRange = [Date, Date]
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const date = ref(new Date())
 // Los meses empiezan en 0: 8 corresponde a septiembre

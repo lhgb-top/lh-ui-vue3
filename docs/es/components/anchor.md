@@ -9,7 +9,7 @@ Navegación por anclas dentro de la página + resaltado sincronizado con el desp
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: 'Sección 1' },
   { id: 'sec-2', title: 'Sección 2', children: [{ id: 'sec-2-1', title: 'Sección 2, apartado 1' }] },
@@ -54,7 +54,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: 'Sección 1' },
   { id: 'sec-2', title: 'Sección 2' },
@@ -191,7 +191,7 @@ export interface LhAnchorItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: 'Sección 1' },
   { id: 'sec-2', title: 'Sección 2', children: [{ id: 'sec-2-1', title: 'Sección 2, apartado 1' }] },

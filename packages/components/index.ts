@@ -22,10 +22,16 @@ import LhAvatar from './avatar'
 import LhProgress from './progress'
 import LhStatistic from './statistic'
 import LhDescriptions from './descriptions'
+import LhChart from './chart'
 import LhDivider from './divider'
 import LhSpace from './space'
 import LhCard from './card'
 import LhEmpty from './empty'
+import LhEllipsis from './ellipsis'
+import LhHighlight from './highlight'
+import LhCircleProgress from './circle-progress'
+import LhImagePreview from './image-preview'
+import LhQrcode from './qrcode'
 import LhSkeleton, { LhSkeletonItem } from './skeleton'
 import LhAlert from './alert'
 import LhBreadcrumb, { LhBreadcrumbItem } from './breadcrumb'
@@ -62,6 +68,7 @@ import LhTransfer from './transfer'
 import LhUpload from './upload'
 import LhAnchor from './anchor'
 import LhVirtualList from './virtual-list'
+import LhWatermark from './watermark'
 import LhMenu, {
   LhMenuItem,
   LhMenuItemGroup,
@@ -74,6 +81,22 @@ import LhInputTag from './input-tag'
 import LhAutocomplete from './autocomplete'
 import LhMentions from './mentions'
 import LhColorPicker from './color-picker'
+import LhCountdown from './countdown'
+import LhCarousel from './carousel'
+import LhList from './list'
+import LhSearch from './search'
+import LhPullRefresh from './pull-refresh'
+import LhIndexBar, {
+  LhIndexBarGroup,
+  LhIndexBarItem,
+} from './index-bar'
+import LhSignature from './signature'
+import LhFloatingPanel from './floating-panel'
+import LhNavbar from './navbar'
+import LhTabbar from './tabbar'
+import LhActionSheet from './action-sheet'
+import LhNoticeBar from './notice-bar'
+import LhBarcode from './barcode'
 
 export const lhComponents: (Component & { name?: string })[] = [
   LhButton,
@@ -101,6 +124,7 @@ export const lhComponents: (Component & { name?: string })[] = [
   LhProgress,
   LhStatistic,
   LhDescriptions,
+  LhChart,
   LhDivider,
   LhSpace,
   LhCard,
@@ -159,6 +183,27 @@ export const lhComponents: (Component & { name?: string })[] = [
   LhAutocomplete,
   LhMentions,
   LhColorPicker,
+  LhCountdown,
+  LhCarousel,
+  LhList,
+  LhSearch,
+  LhPullRefresh,
+  LhIndexBar,
+  LhIndexBarGroup,
+  LhIndexBarItem,
+  LhWatermark,
+  LhEllipsis,
+  LhHighlight,
+  LhCircleProgress,
+  LhImagePreview,
+  LhQrcode,
+  LhSignature,
+  LhFloatingPanel,
+  LhNavbar,
+  LhTabbar,
+  LhActionSheet,
+  LhNoticeBar,
+  LhBarcode,
 ]
 
 export {
@@ -187,6 +232,7 @@ export {
   LhProgress,
   LhStatistic,
   LhDescriptions,
+  LhChart,
   LhDivider,
   LhSpace,
   LhCard,
@@ -246,4 +292,25 @@ export {
   LhAutocomplete,
   LhMentions,
   LhColorPicker,
+  LhCountdown,
+  LhCarousel,
+  LhList,
+  LhSearch,
+  LhPullRefresh,
+  LhIndexBar,
+  LhIndexBarGroup,
+  LhIndexBarItem,
+  LhWatermark,
+  LhEllipsis,
+  LhHighlight,
+  LhCircleProgress,
+  LhImagePreview,
+  LhQrcode,
+  LhSignature,
+  LhFloatingPanel,
+  LhNavbar,
+  LhTabbar,
+  LhActionSheet,
+  LhNoticeBar,
+  LhBarcode,
 }

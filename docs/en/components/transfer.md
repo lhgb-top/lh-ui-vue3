@@ -9,7 +9,7 @@ Two-panel list with checked moving; partitioning and moves are immutable pure co
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const source = ref(['a'])
 const items = [
@@ -166,7 +166,7 @@ export interface LhTransferItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // One selected set per demo: every DemoBlock on the page shares this single setup
 // scope, so a shared ref would let the basic demo empty out the disabled demo too

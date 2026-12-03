@@ -70,7 +70,7 @@ export default {}
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const lastStop = ref('(not scrolled)')
@@ -174,7 +174,7 @@ export declare const LH_BACKTOP_SCROLLEND_DELAY = 150;
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const lastStop = ref('(not scrolled)')
 function onScrollEnd(scrollTop) {

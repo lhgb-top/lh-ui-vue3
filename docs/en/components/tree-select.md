@@ -9,7 +9,7 @@ A dropdown trigger combined with a Tree panel. Single mode returns a `string`, m
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeValue = ref(undefined)
 const treeData = [
@@ -214,7 +214,7 @@ export interface LhTreeNode {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeValue = ref(undefined)
 const treeMulti = ref([])

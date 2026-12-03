@@ -9,7 +9,7 @@ Mutually exclusive option switching, for view switchers.
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const view = ref('List')
 </script>
@@ -51,7 +51,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const viewDisabled = ref('One')
 const viewBlock = ref('Day')
@@ -171,7 +171,7 @@ export interface LhSegmentedOption {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const view = ref('List')
 const viewDisabled = ref('One')

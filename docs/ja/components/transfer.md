@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const source = ref(['a'])
 const items = [
@@ -175,7 +175,7 @@ export interface LhTransferItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // 各 demo ごとに選択集合を独立させる：このページのすべての DemoBlock は
 // この setup を共有しており、ref を共有すると基本 demo で移動した項目が

@@ -1,5 +1,5 @@
 import { defineConfig, loadEnv, type LocaleSpecificConfig } from 'vitepress'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createLocalShareAliases } from '../../scripts/local-share-alias.mjs'
 import {
@@ -76,6 +76,91 @@ const LOCALES = [
 ] as const
 
 type Lang = (typeof LOCALES)[number]['lang']
+
+// ── locale 页面清单（构建期扫描）──────────────────────────────────────────
+// VitePress 语言菜单按「当前页路径 + 目标 locale 前缀」纯字符串拼接生成链接，
+// 不校验目标页是否存在（vitepress/client composables/langs.js）；译本缺页时
+// 语言切换会落到 404（线上再被 nginx try_files 兜底成中文首页）。此处把每语言
+// 实际存在的页面收集起来，供三处门禁查询：侧栏条目 / nav 入口 / 主题语言切换回退。
+//
+// 每次 VitePress 加载 config（dev 启动 / build / config HMR）时重新生成
+// docs/.vitepress/theme/locale-pages.ts，由 theme 静态导入；该文件是生成物
+// （.gitignore），新增译本 md 后重启 docs:dev 或重跑 docs:build 即自动更新。
+const NON_CONTENT_DIRS = new Set([
+  '.vitepress',
+  'public',
+  '.beian',
+  'node_modules',
+  ...LOCALES.map((l) => l.key).filter((k) => k !== 'root'),
+])
+
+function collectPages(dir: string): string[] {
+  const out: string[] = []
+  const walk = (d: string, rel: string) => {
+    for (const name of readdirSync(d)) {
+      if (name.startsWith('.')) continue
+      const full = resolve(d, name)
+      if (statSync(full).isDirectory()) {
+        if (NON_CONTENT_DIRS.has(name)) continue
+        walk(full, rel ? `${rel}/${name}` : name)
+      } else if (name.endsWith('.md')) {
+        const slug = name.slice(0, -3)
+        const path = rel ? `${rel}/${slug}` : slug
+        // index.md 是目录首页，映射为空串（locale 根路径）
+        out.push(path === 'index' ? '' : path)
+      }
+    }
+  }
+  walk(dir, '')
+  return out
+}
+
+function generateLocalePages(): Record<string, string[]> {
+  const map: Record<string, string[]> = { root: collectPages(resolve(__dirname, '..')) }
+  for (const l of LOCALES) {
+    if (l.key === 'root') continue
+    const dir = resolve(__dirname, '..', l.key)
+    if (existsSync(dir)) map[l.key] = collectPages(dir)
+  }
+  const header = `/* =====================================================================================
+ * 本文件由 docs/.vitepress/config.ts 自动生成（locale 页面清单），请勿手改。
+ * 新增 / 删除译本 md 后重启 docs:dev 或重跑 docs:build 即自动更新。
+ * 用途：侧栏条目门禁 / nav 入口门禁 / 主题语言切换回退（缺译本时回退到该语言首页）。
+ * ===================================================================================== */`
+  try {
+    writeFileSync(
+      resolve(__dirname, 'theme', 'locale-pages.ts'),
+      `${header}\nexport const LOCALE_PAGES: Record<string, string[]> = ${JSON.stringify(map, null, 2)}\n`,
+    )
+  } catch {
+    /* 只读环境（CI）静默失败：清单仍可内存使用，仅 theme 导入文件缺失 */
+  }
+  return map
+}
+
+const LOCALE_PAGES = generateLocalePages()
+
+function pageExists(key: string, rel: string): boolean {
+  return (LOCALE_PAGES[key] ?? []).includes(rel)
+}
+
+/** 按 entries 声明顺序找首个在该语言存在的页面 slug（跨多组平铺），全缺失时返回 null */
+function firstExistingSlug(
+  key: string,
+  section: string,
+  orderedSlugs: string[],
+): string | null {
+  for (const slug of orderedSlugs) {
+    if (pageExists(key, `${section}/${slug}`)) return slug
+  }
+  return null
+}
+
+/** guideGroups 与 componentGroups 声明顺序的全部 slug（跨组平铺） */
+function allGroupSlugs(groups: Group[]): string[] {
+  return groups.flatMap((g) => g.items.map((item) => item.slug))
+}
+
 
 // ── UI 文案（每语言一份，术语按 docs/i18n/glossary.md 术语表）──────────────
 const UI = {
@@ -261,16 +346,31 @@ const guideGroups: Group[] = [
 // 组件分组数据（标签 + slug + name）已抽到 data/component-labels.ts，
 // 与首页组件总览共享同一数据源；指南分组只在侧边栏出现，仍留在此文件
 const componentGroups = COMPONENT_GROUPS
-function buildSidebar(prefix: string, entries: (Group | Entry)[], lang: Lang) {
-  return entries.map((group) => {
-    if ('items' in group) {
-      return {
-        text: group.labels[lang],
-        items: group.items.map((item) => ({ text: item.labels[lang], link: `${prefix}/${item.slug}` })),
+// 条目级内容门禁：译本目录缺该页时隐藏侧栏条目（页面本就 404），
+// 避免侧栏出现坏链；整组为空时隐藏该组。译本补齐后自动恢复（2026-11-30）。
+function buildSidebar(
+  prefix: string,
+  entries: (Group | Entry)[],
+  lang: Lang,
+  key: string,
+  section: string,
+) {
+  return entries
+    .map((group) => {
+      if ('items' in group) {
+        const kept = group.items.filter((item) => pageExists(key, `${section}/${item.slug}`))
+        return kept.length
+          ? {
+              text: group.labels[lang],
+              items: kept.map((item) => ({ text: item.labels[lang], link: `${prefix}/${item.slug}` })),
+            }
+          : null
       }
-    }
-    return { text: group.labels[lang], link: `${prefix}/${group.slug}` }
-  })
+      return pageExists(key, `${section}/${group.slug}`)
+        ? { text: group.labels[lang], link: `${prefix}/${group.slug}` }
+        : null
+    })
+    .filter((g): g is NonNullable<typeof g> => g !== null)
 }
 
 // ── 由 LOCALES + UI + 侧边栏数据自动生成九份 locale 配置 ───────────────
@@ -296,14 +396,19 @@ function buildLocales() {
       ...('dir' in l ? { dir: l.dir } : {}),
       themeConfig: {
         // 导航栏保持短品牌名（SEO <title> 用的是上面的 locale title）
+        // nav 入口门禁：链接回退到该语言首个存在的页面；整段无译本时隐藏该项
         siteTitle: 'lh-ui-plus',
         nav: [
-          { text: UI.nav.guide[l.lang], link: `${prefix}/guide/installation`, activeMatch: `${prefix}/guide/` },
-          { text: UI.nav.components[l.lang], link: `${prefix}/components/button`, activeMatch: `${prefix}/components/` },
+          ...(firstExistingSlug(l.key, 'guide', allGroupSlugs(guideGroups))
+            ? [{ text: UI.nav.guide[l.lang], link: `${prefix}/guide/${firstExistingSlug(l.key, 'guide', allGroupSlugs(guideGroups))}`, activeMatch: `${prefix}/guide/` }]
+            : []),
+          ...(firstExistingSlug(l.key, 'components', allGroupSlugs(componentGroups))
+            ? [{ text: UI.nav.components[l.lang], link: `${prefix}/components/${firstExistingSlug(l.key, 'components', allGroupSlugs(componentGroups))}`, activeMatch: `${prefix}/components/` }]
+            : []),
         ],
         sidebar: {
-          [`${prefix}/guide/`]: buildSidebar(`${prefix}/guide`, guideGroups, l.lang),
-          [`${prefix}/components/`]: buildSidebar(`${prefix}/components`, componentGroups, l.lang),
+          [`${prefix}/guide/`]: buildSidebar(`${prefix}/guide`, guideGroups, l.lang, l.key, 'guide'),
+          [`${prefix}/components/`]: buildSidebar(`${prefix}/components`, componentGroups, l.lang, l.key, 'components'),
         },
         outline: { label: UI.outline[l.lang] },
         docFooter: { prev: UI.prev[l.lang], next: UI.next[l.lang] },

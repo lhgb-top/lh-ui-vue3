@@ -18,7 +18,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active = ref('home')
 const active2 = ref('settings2-basic')
@@ -85,7 +85,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active2 = ref('settings2-basic')
 </script>
@@ -430,7 +430,7 @@ export type LhMenuMode = 'horizontal' | 'vertical'
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // ページレベルで共有していた ref は各 demo ごとに独立させた：同一ページのすべての DemoBlock が
 // この setup を共有するため、1 つの demo で選択すると他の demo のハイライトも連動してしまう

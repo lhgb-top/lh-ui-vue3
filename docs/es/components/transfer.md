@@ -9,7 +9,7 @@ Listado de dos paneles + selección y movimiento; la partición de datos y la l�
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const source = ref(['a'])
 const items = [
@@ -175,7 +175,7 @@ export interface LhTransferItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // Cada demo mantiene su propio conjunto de selección: todos los DemoBlock de la página
 // comparten este setup; si compartieran un único ref, los elementos movidos en el demo

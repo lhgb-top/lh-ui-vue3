@@ -28,6 +28,7 @@ import {
   LhProgress,
   LhStatistic,
   LhDescriptions,
+  LhChart,
   LhDivider,
   LhSpace,
   LhCard,
@@ -89,6 +90,27 @@ import {
   LhAutocomplete,
   LhMentions,
   LhColorPicker,
+  LhCountdown,
+  LhCarousel,
+  LhList,
+  LhSearch,
+  LhPullRefresh,
+  LhIndexBar,
+  LhIndexBarGroup,
+  LhIndexBarItem,
+  LhWatermark,
+  LhEllipsis,
+  LhHighlight,
+  LhCircleProgress,
+  LhImagePreview,
+  LhQrcode,
+  LhSignature,
+  LhFloatingPanel,
+  LhNavbar,
+  LhTabbar,
+  LhActionSheet,
+  LhNoticeBar,
+  LhBarcode,
 } from '~/components'
 
 // Locales
@@ -145,6 +167,7 @@ import type {
   LhDescriptionsProps,
   LhDescriptionsItem,
 } from '~/components/descriptions'
+import type { LhChartProps } from '~/components/chart'
 import type { LhLocalePath } from '~/locale'
 import type { LhDividerProps } from '~/components/divider'
 import type { LhSpaceProps } from '~/components/space'
@@ -199,6 +222,37 @@ import type { LhInputTagProps } from '~/components/input-tag'
 import type { LhAutocompleteProps } from '~/components/autocomplete'
 import type { LhMentionsProps } from '~/components/mentions'
 import type { LhColorPickerProps } from '~/components/color-picker'
+import type { LhCountdownProps } from '~/components/countdown'
+import type { LhCarouselProps } from '~/components/carousel'
+import type { LhListProps } from '~/components/list'
+import type { LhSearchProps } from '~/components/search'
+import type { LhPullRefreshProps } from '~/components/pull-refresh'
+import type { LhIndexBarGroupProps, LhIndexBarItemProps, LhIndexBarProps } from '~/components/index-bar'
+import type { LhWatermarkProps } from '~/components/watermark'
+import type { LhEllipsisProps } from '~/components/ellipsis'
+import type { LhHighlightProps } from '~/components/highlight'
+import type { LhCircleProgressProps } from '~/components/circle-progress'
+import type { LhImagePreviewProps } from '~/components/image-preview'
+import type { LhQrcodeProps } from '~/components/qrcode'
+import type { LhSignatureProps } from '~/components/signature'
+import type { LhFloatingPanelProps } from '~/components/floating-panel'
+import type { LhNavbarProps, LhNavbarEmits } from '~/components/navbar'
+import type {
+  LhTabbarProps,
+  LhTabbarEmits,
+  LhTabbarItem,
+} from '~/components/tabbar'
+import type {
+  LhActionSheetProps,
+  LhActionSheetEmits,
+  LhActionSheetItem,
+} from '~/components/action-sheet'
+import type {
+  LhNoticeBarProps,
+  LhNoticeBarEmits,
+  LhNoticeBarMode,
+} from '~/components/notice-bar'
+import type { LhBarcodeProps, LhBarcodeType } from '~/components/barcode'
 
 // Styles
 import '@lh-ui/share/styles/button'
@@ -222,6 +276,7 @@ import '@lh-ui/share/styles/avatar'
 import '@lh-ui/share/styles/progress'
 import '@lh-ui/share/styles/statistic'
 import '@lh-ui/share/styles/descriptions'
+import '@lh-ui/share/styles/chart'
 import '@lh-ui/share/styles/config-provider'
 import '@lh-ui/share/styles/divider'
 import '@lh-ui/share/styles/space'
@@ -259,6 +314,9 @@ import '@lh-ui/share/styles/transfer'
 import '@lh-ui/share/styles/upload'
 import '@lh-ui/share/styles/anchor'
 import '@lh-ui/share/styles/virtual-list'
+import '@lh-ui/share/styles/list'
+import '@lh-ui/share/styles/search'
+import '@lh-ui/share/styles/pull-refresh'
 import '@lh-ui/share/styles/text'
 import '@lh-ui/share/styles/link'
 import '@lh-ui/share/styles/result'
@@ -266,6 +324,13 @@ import '@lh-ui/share/styles/input-tag'
 import '@lh-ui/share/styles/autocomplete'
 import '@lh-ui/share/styles/mentions'
 import '@lh-ui/share/styles/color-picker'
+import '@lh-ui/share/styles/signature'
+import '@lh-ui/share/styles/floating-panel'
+import '@lh-ui/share/styles/navbar'
+import '@lh-ui/share/styles/tabbar'
+import '@lh-ui/share/styles/action-sheet'
+import '@lh-ui/share/styles/notice-bar'
+import '@lh-ui/share/styles/barcode'
 
 
 /**
@@ -349,6 +414,7 @@ export {
   LhProgress,
   LhStatistic,
   LhDescriptions,
+  LhChart,
   // Locale
   lhlocale,
   zhCN,
@@ -420,6 +486,27 @@ export {
   LhAutocomplete,
   LhMentions,
   LhColorPicker,
+  LhCountdown,
+  LhCarousel,
+  LhList,
+  LhSearch,
+  LhPullRefresh,
+  LhIndexBar,
+  LhIndexBarGroup,
+  LhIndexBarItem,
+  LhWatermark,
+  LhEllipsis,
+  LhHighlight,
+  LhCircleProgress,
+  LhImagePreview,
+  LhQrcode,
+  LhSignature,
+  LhFloatingPanel,
+  LhNavbar,
+  LhTabbar,
+  LhActionSheet,
+  LhNoticeBar,
+  LhBarcode,
 }
 
 // 类型导出
@@ -500,6 +587,8 @@ export type {
   // Descriptions
   LhDescriptionsProps,
   LhDescriptionsItem,
+  // Chart
+  LhChartProps,
   // Wave A
   LhDividerProps,
   LhSpaceProps,
@@ -577,6 +666,35 @@ export type {
   LhAutocompleteProps,
   LhMentionsProps,
   LhColorPickerProps,
+  LhCountdownProps,
+  LhCarouselProps,
+  LhListProps,
+  LhSearchProps,
+  LhPullRefreshProps,
+  LhIndexBarProps,
+  LhIndexBarGroupProps,
+  LhIndexBarItemProps,
+  LhWatermarkProps,
+  LhEllipsisProps,
+  LhHighlightProps,
+  LhCircleProgressProps,
+  LhImagePreviewProps,
+  LhQrcodeProps,
+  LhSignatureProps,
+  LhFloatingPanelProps,
+  LhNavbarProps,
+  LhNavbarEmits,
+  LhTabbarProps,
+  LhTabbarEmits,
+  LhTabbarItem,
+  LhActionSheetProps,
+  LhActionSheetEmits,
+  LhActionSheetItem,
+  LhNoticeBarProps,
+  LhNoticeBarEmits,
+  LhNoticeBarMode,
+  LhBarcodeProps,
+  LhBarcodeType,
   // Locale
   LhLocalePath,
 }

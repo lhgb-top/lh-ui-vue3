@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const view = ref('列表')
 </script>
@@ -44,7 +44,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const seg = ref('day')
 </script>
@@ -87,7 +87,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const segDisabled = ref('甲')
 </script>
@@ -204,7 +204,7 @@ export interface LhSegmentedOption {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const view = ref('列表')
 const seg = ref('day')

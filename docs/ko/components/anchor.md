@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: '첫 번째 섹션' },
   { id: 'sec-2', title: '두 번째 섹션', children: [{ id: 'sec-2-1', title: '두 번째 섹션의 하위' }] },
@@ -54,7 +54,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: '첫 번째 섹션' },
   { id: 'sec-2', title: '두 번째 섹션' },
@@ -191,7 +191,7 @@ export interface LhAnchorItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 const anchorItems = [
   { id: 'sec-1', title: '첫 번째 섹션' },
   { id: 'sec-2', title: '두 번째 섹션', children: [{ id: 'sec-2-1', title: '두 번째 섹션의 하위' }] },

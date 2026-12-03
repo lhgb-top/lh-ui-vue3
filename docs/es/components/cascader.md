@@ -13,7 +13,7 @@ El selector en cascada se usa para datos con varios niveles, por ejemplo: la sel
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value1 = ref([])
@@ -108,7 +108,7 @@ Se puede establecer el modo de selección múltiple para elegir varios resultado
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value2 = ref([])
@@ -183,7 +183,7 @@ Se deshabilitan los nodos con la propiedad `disabled`.
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value3 = ref([])

@@ -9,7 +9,7 @@ Column-config table with sorting, fixed columns, stripes, cell slots, and **virt
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const cols = [
   { prop: 'name', label: 'Name', width: 140 },
   { prop: 'role', label: 'Role' },
@@ -164,7 +164,7 @@ Nest `children` in the column config to build grouped headers (arbitrary depth);
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const nestedCols = [
   { prop: 'name', label: 'Name', width: 140, fixed: 'left' },
   {
@@ -225,7 +225,7 @@ Configure `filters` on a column to add a filter trigger in its header; check opt
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const filteredValues = ref({})
@@ -305,7 +305,7 @@ A drag handle appears at the column edge; when focused, ←/→ adjust by 10px, 
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const resizeLog = ref('(none)')
@@ -370,7 +370,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const sorterCols = [
   { prop: 'name', label: 'Name', width: 140 },
   { prop: 'age', label: 'Age', sortable: true, sorter: (a, b) => a.age - b.age },
@@ -604,7 +604,7 @@ export declare const LH_TABLE_MIN_COL_WIDTH = 40;
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const cols = [
   { prop: 'name', label: 'Name', width: 140 },

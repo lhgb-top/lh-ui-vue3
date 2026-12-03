@@ -18,7 +18,7 @@ Page navigation. Horizontal / vertical layouts, nested submenus, collapse mode, 
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active = ref('home')
 </script>
@@ -80,7 +80,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const active2 = ref('settings2-basic')
 </script>
@@ -416,7 +416,7 @@ export type LhMenuMode = 'horizontal' | 'vertical';
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // Page-level shared refs split per demo: every DemoBlock on the page shares this
 // one setup scope, so a selection in one demo would also highlight the others

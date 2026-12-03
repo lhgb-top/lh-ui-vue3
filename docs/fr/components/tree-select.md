@@ -9,7 +9,7 @@ Combinaison d'un déclencheur déroulant et d'un panneau de type Tree. En sélec
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeValue = ref(undefined)
 const treeData = [
@@ -56,7 +56,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeMulti = ref([])
 </script>
@@ -101,7 +101,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeDisabled = ref([])
 const treeLocal = ref([])
@@ -221,7 +221,7 @@ export interface LhTreeNode {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeValue = ref(undefined)
 const treeMulti = ref([])

@@ -149,6 +149,9 @@ export default {}
 </template>
 ```
 
+> 环形进度的增强场景（渐变 / 起始角 / 自定义端点与文案）请使用
+> [LhCircleProgress](./circle-progress)。
+
 ## 不展示文字
 
 <DemoBlock title="showText 设为 false">

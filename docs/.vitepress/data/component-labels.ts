@@ -1,5 +1,7 @@
 /**
- * 首页组件总览与文档侧边栏共享的唯一组件标签数据源（7 组 × 58 项）。
+ * 首页组件总览与文档侧边栏共享的唯一组件标签数据源（7 组 × 85 项）。
+ * 条目数以 `packages/components/` 目录与 `tests/unit/components-registry.spec.ts`
+ * 的注册清单为准（新增批次 4 移动导航与编码族五件后 85 目录 / 105 注册实例）。
  *
  * - `docs/.vitepress/config.ts` 的 `componentGroups` 直接复用本文件的 `COMPONENT_GROUPS`
  * - `docs/.vitepress/data/components.ts` 的首页总览也由本文件派生
@@ -78,6 +80,8 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
       { name: 'Autocomplete', slug: 'autocomplete', labels: { 'zh-CN': 'Autocomplete 自动补全', 'en-US': 'Autocomplete', 'zh-TW': 'Autocomplete 自動補全', 'ja-JP': 'Autocomplete オートコンプリート', 'ko-KR': 'Autocomplete 자동 완성', es: 'Autocompletar', ar: 'الإكمال التلقائي Autocomplete', 'fr-FR': 'Saisie automatique', ru: 'Автодополнение' } },
       { name: 'Mentions', slug: 'mentions', labels: { 'zh-CN': 'Mentions @提及', 'en-US': 'Mentions', 'zh-TW': 'Mentions @提及', 'ja-JP': 'Mentions メンション', 'ko-KR': 'Mentions 멘션', es: 'Menciones', ar: 'إشارات Mentions', 'fr-FR': 'Mentions', ru: 'Упоминания' } },
       { name: 'ColorPicker', slug: 'color-picker', labels: { 'zh-CN': 'ColorPicker 颜色选择器', 'en-US': 'ColorPicker', 'zh-TW': 'ColorPicker 顏色選擇器', 'ja-JP': 'ColorPicker カラーピッカー', 'ko-KR': 'ColorPicker 색상 선택기', es: 'Selector de color', ar: 'منتقي الألوان ColorPicker', 'fr-FR': 'Sélecteur de couleur', ru: 'Выбор цвета' } },
+      { name: 'Search', slug: 'search', labels: { 'zh-CN': 'Search 搜索', 'en-US': 'Search', 'zh-TW': 'Search 搜尋', 'ja-JP': 'Search 検索', 'ko-KR': 'Search 검색', es: 'Búsqueda', ar: 'بحث Search', 'fr-FR': 'Recherche', ru: 'Поиск' } },
+      { name: 'Signature', slug: 'signature', labels: { 'zh-CN': 'Signature 签名', 'en-US': 'Signature', 'zh-TW': 'Signature 簽名', 'ja-JP': 'Signature サイン', 'ko-KR': 'Signature 서명', es: 'Firma', ar: 'توقيع Signature', 'fr-FR': 'Signature', ru: 'Подпись' } },
     ],
   },
   {
@@ -99,6 +103,17 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
       { name: 'Progress', slug: 'progress', labels: { 'zh-CN': 'Progress 进度条', 'en-US': 'Progress', 'zh-TW': 'Progress 進度條', 'ja-JP': 'Progress プログレスバー', 'ko-KR': 'Progress 진행률 표시줄', es: 'Barra de progreso', ar: 'شريط التقدم Progress', 'fr-FR': 'Barre de progression', ru: 'Индикатор выполнения' } },
       { name: 'Statistic', slug: 'statistic', labels: { 'zh-CN': 'Statistic 统计数值', 'en-US': 'Statistic', 'zh-TW': 'Statistic 統計數值', 'ja-JP': 'Statistic 統計数値', 'ko-KR': 'Statistic 통계 수치', es: 'Estadística', ar: 'إحصائية Statistic', 'fr-FR': 'Statistique', ru: 'Статистика' } },
       { name: 'Descriptions', slug: 'descriptions', labels: { 'zh-CN': 'Descriptions 描述列表', 'en-US': 'Descriptions', 'zh-TW': 'Descriptions 描述列表', 'ja-JP': 'Descriptions 記述リスト', 'ko-KR': 'Descriptions 설명 목록', es: 'Descripciones', ar: 'قائمة الوصف Descriptions', 'fr-FR': 'Descriptions', ru: 'Описания' } },
+      { name: 'Chart', slug: 'chart', labels: { 'zh-CN': 'Chart 统计图', 'en-US': 'Chart', 'zh-TW': 'Chart 統計圖', 'ja-JP': 'Chart チャート', 'ko-KR': 'Chart 차트', es: 'Gráfico', ar: 'مخطط Chart', 'fr-FR': 'Graphique', ru: 'Диаграмма' } },
+      { name: 'Countdown', slug: 'countdown', labels: { 'zh-CN': 'Countdown 倒计时', 'en-US': 'Countdown', 'zh-TW': 'Countdown 倒數計時', 'ja-JP': 'Countdown カウントダウン', 'ko-KR': 'Countdown 카운트다운', es: 'Cuenta regresiva', ar: 'العد التنازلي Countdown', 'fr-FR': 'Compte à rebours', ru: 'Обратный отсчёт' } },
+      { name: 'Carousel', slug: 'carousel', labels: { 'zh-CN': 'Carousel 轮播', 'en-US': 'Carousel', 'zh-TW': 'Carousel 輪播', 'ja-JP': 'Carousel カルーセル', 'ko-KR': 'Carousel 캐러셀', es: 'Carrusel', ar: 'عرض دوار Carousel', 'fr-FR': 'Carrousel', ru: 'Карусель' } },
+      { name: 'List', slug: 'list', labels: { 'zh-CN': 'List 滚动列表', 'en-US': 'List', 'zh-TW': 'List 滾動列表', 'ja-JP': 'List リスト', 'ko-KR': 'List 리스트', es: 'Lista', ar: 'قائمة List', 'fr-FR': 'Liste', ru: 'Список' } },
+      { name: 'Watermark', slug: 'watermark', labels: { 'zh-CN': 'Watermark 水印', 'en-US': 'Watermark', 'zh-TW': 'Watermark 浮水印', 'ja-JP': 'Watermark ウォーターマーク', 'ko-KR': 'Watermark 워터마크', es: 'Marca de agua', ar: 'علامة مائية Watermark', 'fr-FR': 'Filigrane', ru: 'Водяной знак' } },
+      { name: 'Ellipsis', slug: 'ellipsis', labels: { 'zh-CN': 'Ellipsis 文本省略', 'en-US': 'Ellipsis', 'zh-TW': 'Ellipsis 文本省略', 'ja-JP': 'Ellipsis テキスト省略', 'ko-KR': 'Ellipsis 텍스트 생략', es: 'Elipsis', ar: 'Ellipsis اقتطاع النص', 'fr-FR': 'Ellipse', ru: 'Ellipsis усечение текста' } },
+      { name: 'Highlight', slug: 'highlight', labels: { 'zh-CN': 'Highlight 文本高亮', 'en-US': 'Highlight', 'zh-TW': 'Highlight 文本高亮', 'ja-JP': 'Highlight ハイライト', 'ko-KR': 'Highlight 강조', es: 'Resaltado', ar: 'Highlight تمييز النص', 'fr-FR': 'Surlignage', ru: 'Highlight подсветка текста' } },
+      { name: 'CircleProgress', slug: 'circle-progress', labels: { 'zh-CN': 'CircleProgress 进度环', 'en-US': 'CircleProgress', 'zh-TW': 'CircleProgress 環形進度', 'ja-JP': 'CircleProgress 円形プログレス', 'ko-KR': 'CircleProgress 원형 진행률', es: 'Progreso circular', ar: 'CircleProgress تقدّم دائري', 'fr-FR': 'Progression circulaire', ru: 'CircleProgress кольцевой индикатор' } },
+      { name: 'Qrcode', slug: 'qrcode', labels: { 'zh-CN': 'Qrcode 二维码', 'en-US': 'Qrcode', 'zh-TW': 'Qrcode 二維碼', 'ja-JP': 'Qrcode QRコード', 'ko-KR': 'Qrcode QR 코드', es: 'Código QR', ar: 'رمز QR', 'fr-FR': 'QR code', ru: 'QR-код' } },
+      { name: 'NoticeBar', slug: 'notice-bar', labels: { 'zh-CN': 'NoticeBar 公告栏', 'en-US': 'NoticeBar', 'zh-TW': 'NoticeBar 公告欄', 'ja-JP': 'NoticeBar お知らせバー', 'ko-KR': 'NoticeBar 공지 표시줄', es: 'Barra de avisos', ar: 'شريط الإشعارات NoticeBar', 'fr-FR': "Barre d'avis", ru: 'NoticeBar панель уведомлений' } },
+      { name: 'Barcode', slug: 'barcode', labels: { 'zh-CN': 'Barcode 条形码', 'en-US': 'Barcode', 'zh-TW': 'Barcode 條碼', 'ja-JP': 'Barcode バーコード', 'ko-KR': 'Barcode 바코드', es: 'Código de barras', ar: 'الرمز الشريطي Barcode', 'fr-FR': 'Code-barres', ru: 'Штрих-код' } },
     ],
   },
   {
@@ -135,6 +150,7 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
       { name: 'Affix', slug: 'affix', labels: { 'zh-CN': 'Affix 固钉', 'en-US': 'Affix', 'zh-TW': 'Affix 固釘', 'ja-JP': 'Affix 固定', 'ko-KR': 'Affix 고정', es: 'Anclaje', ar: 'تثبيت Affix', 'fr-FR': 'Ancrage', ru: 'Закрепление' } },
       { name: 'BackTop', slug: 'backtop', labels: { 'zh-CN': 'BackTop 返回顶部', 'en-US': 'BackTop', 'zh-TW': 'BackTop 返回頂部', 'ja-JP': 'BackTop 上に戻る', 'ko-KR': 'BackTop 맨 위로', es: 'Volver arriba', ar: 'العودة للأعلى BackTop', 'fr-FR': 'Retour en haut', ru: 'Наверх BackTop' } },
       { name: 'Image', slug: 'image', labels: { 'zh-CN': 'Image 图片', 'en-US': 'Image', 'zh-TW': 'Image 圖片', 'ja-JP': 'Image 画像', 'ko-KR': 'Image 이미지', es: 'Imagen', ar: 'صورة Image', 'fr-FR': 'Image', ru: 'Изображение' } },
+      { name: 'ImagePreview', slug: 'image-preview', labels: { 'zh-CN': 'ImagePreview 图片预览', 'en-US': 'ImagePreview', 'zh-TW': 'ImagePreview 圖片預覽', 'ja-JP': 'ImagePreview 画像プレビュー', 'ko-KR': 'ImagePreview 이미지 미리보기', es: 'Vista previa de imagen', ar: 'معاينة الصورة ImagePreview', 'fr-FR': 'Aperçu d’image', ru: 'Просмотр изображений' } },
       { name: 'Menu', slug: 'menu', labels: { 'zh-CN': 'Menu 导航菜单', 'en-US': 'Menu', 'zh-TW': 'Menu 導覽選單', 'ja-JP': 'Menu ナビゲーションメニュー', 'ko-KR': 'Menu 내비게이션 메뉴', es: 'Menú de navegación', ar: 'قائمة التنقل Menu', 'fr-FR': 'Menu de navigation', ru: 'Меню навигации' } },
       { name: 'Table', slug: 'table', labels: { 'zh-CN': 'Table 表格', 'en-US': 'Table', 'zh-TW': 'Table 表格', 'ja-JP': 'Table テーブル', 'ko-KR': 'Table 테이블', es: 'Tabla', ar: 'جدول Table', 'fr-FR': 'Tableau', ru: 'Таблица' } },
       { name: 'Layout', slug: 'layout', labels: { 'zh-CN': 'Layout 布局容器', 'en-US': 'Layout', 'zh-TW': 'Layout 版面容器', 'ja-JP': 'Layout レイアウトコンテナ', 'ko-KR': 'Layout 레이아웃 컨테이너', es: 'Contenedor de diseño', ar: 'حاوي التخطيط Layout', 'fr-FR': 'Conteneur de mise en page', ru: 'Контейнер макета' } },
@@ -146,6 +162,8 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
       { name: 'Anchor', slug: 'anchor', labels: { 'zh-CN': 'Anchor 锚点', 'en-US': 'Anchor', 'zh-TW': 'Anchor 錨點', 'ja-JP': 'Anchor アンカー', 'ko-KR': 'Anchor 앵커', es: 'Ancla', ar: 'مرساة Anchor', 'fr-FR': 'Ancre', ru: 'Якорь' } },
       { name: 'VirtualList', slug: 'virtual-list', labels: { 'zh-CN': 'VirtualList 虚拟列表', 'en-US': 'VirtualList', 'zh-TW': 'VirtualList 虛擬列表', 'ja-JP': 'VirtualList 仮想リスト', 'ko-KR': 'VirtualList 가상 목록', es: 'Lista virtual', ar: 'قائمة افتراضية VirtualList', 'fr-FR': 'Liste virtuelle', ru: 'Виртуальный список' } },
       { name: 'Result', slug: 'result', labels: { 'zh-CN': 'Result 结果页', 'en-US': 'Result', 'zh-TW': 'Result 結果頁', 'ja-JP': 'Result 結果', 'ko-KR': 'Result 결과', es: 'Resultado', ar: 'صفحة النتيجة Result', 'fr-FR': 'Résultat', ru: 'Результат' } },
+      { name: 'FloatingPanel', slug: 'floating-panel', labels: { 'zh-CN': 'FloatingPanel 悬浮面板', 'en-US': 'FloatingPanel', 'zh-TW': 'FloatingPanel 懸浮面板', 'ja-JP': 'FloatingPanel フローティングパネル', 'ko-KR': 'FloatingPanel 플로팅 패널', es: 'Panel flotante', ar: 'لوحة عائمة FloatingPanel', 'fr-FR': 'Panneau flottant', ru: 'Плавающая панель' } },
+      { name: 'ActionSheet', slug: 'action-sheet', labels: { 'zh-CN': 'ActionSheet 动作面板', 'en-US': 'ActionSheet', 'zh-TW': 'ActionSheet 動作面板', 'ja-JP': 'ActionSheet アクションシート', 'ko-KR': 'ActionSheet 액션 시트', es: 'Hoja de acciones', ar: 'ورقة الإجراءات ActionSheet', 'fr-FR': "Feuille d'actions", ru: 'ActionSheet панель действий' } },
     ],
   },
   {
@@ -183,6 +201,10 @@ export const COMPONENT_GROUPS: LhComponentGroup[] = [
       { name: 'Pagination', slug: 'pagination', labels: { 'zh-CN': 'Pagination 分页', 'en-US': 'Pagination', 'zh-TW': 'Pagination 分頁', 'ja-JP': 'Pagination ページネーション', 'ko-KR': 'Pagination 페이지 매김', es: 'Paginación', ar: 'ترقيم الصفحات Pagination', 'fr-FR': 'Pagination', ru: 'Постраничная навигация' } },
       { name: 'Tabs', slug: 'tabs', labels: { 'zh-CN': 'Tabs 标签页', 'en-US': 'Tabs', 'zh-TW': 'Tabs 分頁', 'ja-JP': 'Tabs タブ', 'ko-KR': 'Tabs 탭', es: 'Pestañas', ar: 'علامات التبويب Tabs', 'fr-FR': 'Onglets', ru: 'Вкладки' } },
       { name: 'Steps', slug: 'steps', labels: { 'zh-CN': 'Steps 步骤条', 'en-US': 'Steps', 'zh-TW': 'Steps 步驟條', 'ja-JP': 'Steps ステップ', 'ko-KR': 'Steps 단계 표시', es: 'Pasos', ar: 'خطوات Steps', 'fr-FR': 'Étapes', ru: 'Шаги' } },
+      { name: 'PullRefresh', slug: 'pull-refresh', labels: { 'zh-CN': 'PullRefresh 下拉刷新', 'en-US': 'PullRefresh', 'zh-TW': 'PullRefresh 下拉重新整理', 'ja-JP': 'PullRefresh プルリフレッシュ', 'ko-KR': 'PullRefresh 당겨서 새로고침', es: 'Actualizar al deslizar', ar: 'تحديث بالسحب PullRefresh', 'fr-FR': 'Actualisation par tirage', ru: 'Потянуть для обновления' } },
+      { name: 'IndexBar', slug: 'index-bar', labels: { 'zh-CN': 'IndexBar 索引栏', 'en-US': 'IndexBar', 'zh-TW': 'IndexBar 索引欄', 'ja-JP': 'IndexBar インデックスバー', 'ko-KR': 'IndexBar 인덱스 바', es: 'Barra de índice', ar: 'شريط الفهرس IndexBar', 'fr-FR': 'Barre d’index', ru: 'Индексная панель' } },
+      { name: 'Navbar', slug: 'navbar', labels: { 'zh-CN': 'Navbar 顶部导航栏', 'en-US': 'Navbar', 'zh-TW': 'Navbar 頂部導覽列', 'ja-JP': 'Navbar ナビゲーションバー', 'ko-KR': 'Navbar 내비게이션 바', es: 'Barra de navegación superior', ar: 'شريط التنقل العلوي Navbar', 'fr-FR': 'Barre de navigation', ru: 'Верхняя панель навигации' } },
+      { name: 'Tabbar', slug: 'tabbar', labels: { 'zh-CN': 'Tabbar 底部标签栏', 'en-US': 'Tabbar', 'zh-TW': 'Tabbar 底部標籤欄', 'ja-JP': 'Tabbar タブバー', 'ko-KR': 'Tabbar 탭 바', es: 'Barra de pestañas inferior', ar: 'شريط علامات التبويب السفلي Tabbar', 'fr-FR': 'Barre d’onglets inférieure', ru: 'Нижняя панель вкладок' } },
     ],
   },
   {

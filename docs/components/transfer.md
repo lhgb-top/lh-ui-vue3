@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const source = ref(['a'])
 const items = [
@@ -175,7 +175,7 @@ export interface LhTransferItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // 每个 demo 独立一份选中集合：同一页所有 DemoBlock 共用这份 setup，
 // 共用一个 ref 时基础 demo 里挪走的项会让禁用 demo 也跟着空

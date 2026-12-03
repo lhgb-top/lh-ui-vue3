@@ -36,7 +36,7 @@ export default {}
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const fakeRequest = ({ file, onProgress }) =>
   new Promise((resolve) => {
     let percent = 0
@@ -249,7 +249,7 @@ export declare const LH_UPLOAD_MAX_SIZE: number;
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 const fakeRequest = ({ file, onProgress }) =>
   new Promise((resolve) => {
     let percent = 0

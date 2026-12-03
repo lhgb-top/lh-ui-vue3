@@ -9,7 +9,7 @@
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const cols = [
   { prop: 'name', label: 'الاسم', width: 140 },
   { prop: 'role', label: 'المسؤولية' },
@@ -59,7 +59,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const sortCols = [
   { prop: 'name', label: 'الاسم', width: 140, fixed: 'left' },
   { prop: 'age', label: 'العمر', width: 100, sortable: true, align: 'center' },
@@ -220,7 +220,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const nestedCols = [
   { prop: 'name', label: 'الاسم', width: 140, fixed: 'left' },
   {
@@ -281,7 +281,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const filteredValues = ref({})
@@ -361,7 +361,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const resizeLog = ref('(بلا تعديل)')
@@ -426,7 +426,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const sorterCols = [
   { prop: 'name', label: 'الاسم', width: 140 },
   { prop: 'age', label: 'العمر', sortable: true, sorter: (a, b) => a.age - b.age },
@@ -703,7 +703,7 @@ export const LH_TABLE_MIN_COL_WIDTH = 40
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const filteredValues = ref({})
 const resizeLog = ref('(بلا تعديل)')

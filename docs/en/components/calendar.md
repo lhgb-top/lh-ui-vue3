@@ -9,7 +9,7 @@ Month-view calendar built on the DatePicker core, with selection modes, optional
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const date = ref(new Date())
 </script>
@@ -46,7 +46,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // range mode holds [start, end]
 const span = ref([new Date(2026, 8, 5), new Date(2026, 8, 20)])
@@ -88,7 +88,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // multiple mode holds Date[]
 const dates = ref([new Date(2026, 8, 10)])
@@ -133,7 +133,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 // JS months are 0-based: new Date(2026, 8, 1) is September 1st
@@ -186,7 +186,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const inputDate = ref(new Date())
 </script>
@@ -230,7 +230,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const inputDate2 = ref(new Date())
 </script>
@@ -356,7 +356,7 @@ export type LhCalendarRange = [Date, Date];
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const date = ref(new Date())
 // JS months are 0-based: 8 is September

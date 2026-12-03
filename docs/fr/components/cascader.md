@@ -13,7 +13,7 @@ Le sélecteur en cascade s'applique aux données multi-niveaux, par exemple la s
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value1 = ref([])
@@ -108,7 +108,7 @@ Passez en mode multisélection pour pouvoir sélectionner plusieurs résultats.
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value2 = ref([])
@@ -183,7 +183,7 @@ Désactivez un nœud au moyen de la propriété `disabled`.
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value3 = ref([])

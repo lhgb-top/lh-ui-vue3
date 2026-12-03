@@ -5,6 +5,8 @@ import { EnhanceAppContext, Theme, useData } from 'vitepress'
 import DemoBlock from '../components/DemoBlock.vue'
 import ApiStyleToggle from '../components/ApiStyleToggle.vue'
 import PresetThemeSwitcher from '../components/PresetThemeSwitcher.vue'
+import NotFound from '../components/NotFound.vue'
+import { LOCALE_PAGES } from '../theme/locale-pages'
 import ThemeStudio from '../components/ThemeStudio.vue'
 import LhHome from '../components/LhHome.vue'
 import { lhlocale, type LhLocaleType } from '~/locale'
@@ -15,6 +17,7 @@ import {
   LhInputNumber, LhSlider, LhDatePicker, LhTimePicker,
   LhCascader, LhTag, LhBadge, LhAvatar, LhProgress,
   LhStatistic, LhDescriptions,
+  LhChart,
   LhDivider, LhSpace, LhCard, LhEmpty, LhSkeleton, LhSkeletonItem, LhAlert,
   LhBreadcrumb, LhBreadcrumbItem, LhPagination, LhTabs, LhTabPane, LhSteps, LhStep,
   LhPopover, LhPopconfirm, LhDrawer, LhDropdown, LhDropdownItem,
@@ -28,6 +31,16 @@ import {
   LhTree, LhTreeSelect, LhTransfer, LhUpload,
   LhAnchor, LhVirtualList,
   LhText, LhLink, LhResult, LhInputTag, LhAutocomplete, LhMentions, LhColorPicker,
+  LhCountdown, LhCarousel, LhList, LhSearch, LhPullRefresh,
+  LhIndexBar, LhIndexBarGroup, LhIndexBarItem,
+  LhWatermark,
+  LhEllipsis,
+  LhHighlight,
+  LhCircleProgress,
+  LhImagePreview,
+  LhQrcode,
+  LhSignature,
+  LhFloatingPanel,
 } from '~/components'
 import '@lh-ui/share/styles/button'
 import '@lh-ui/share/styles/input'
@@ -50,6 +63,21 @@ import '@lh-ui/share/styles/avatar'
 import '@lh-ui/share/styles/progress'
 import '@lh-ui/share/styles/statistic'
 import '@lh-ui/share/styles/descriptions'
+import '@lh-ui/share/styles/chart'
+import '@lh-ui/share/styles/carousel'
+import '@lh-ui/share/styles/countdown'
+import '@lh-ui/share/styles/list'
+import '@lh-ui/share/styles/search'
+import '@lh-ui/share/styles/pull-refresh'
+import '@lh-ui/share/styles/index-bar'
+import '@lh-ui/share/styles/watermark'
+import '@lh-ui/share/styles/ellipsis'
+import '@lh-ui/share/styles/highlight'
+import '@lh-ui/share/styles/circle-progress'
+import '@lh-ui/share/styles/image-preview'
+import '@lh-ui/share/styles/qrcode'
+import '@lh-ui/share/styles/signature'
+import '@lh-ui/share/styles/floating-panel'
 import '@lh-ui/share/styles/config-provider'
 import '@lh-ui/share/styles/divider'
 import '@lh-ui/share/styles/space'
@@ -112,9 +140,35 @@ const VP_LANG_TO_LOCALE: Record<string, string> = {
   ru: 'ru',
 }
 
+// 语言菜单的目标页存在性：locale-pages.ts 由 config.ts 构建期扫描生成
+//（见 config.ts 注释）。VitePress 语言菜单按「当前页路径 + 目标 locale 前缀」
+// 纯字符串拼链接、零存在性校验，译本缺页时切语言会 404（线上再被 nginx
+// try_files 兜底成中文首页）——故在此拦截并回退到目标语言首页。
+const LOCALE_KEYS = ['en', 'zh-TW', 'ja', 'ko', 'es', 'ar', 'fr', 'ru'] as const
+
+/** 把 URL 路径拆成 { localeKey, 页面相对路径 }；根路径映射为 path '' */
+function splitLocalePath(pathname: string, basePath: string) {
+  let p = pathname
+  if (basePath !== '/' && p.startsWith(basePath)) p = p.slice(basePath.length)
+  else if (p.startsWith('/')) p = p.slice(1)
+  p = p.replace(/\.html$/, '').replace(/\/+$/, '')
+  const segs = p.split('/')
+  if (segs.length && (LOCALE_KEYS as readonly string[]).includes(segs[0])) {
+    return { key: segs[0], path: segs.slice(1).join('/') }
+  }
+  return { key: 'root', path: p }
+}
+
+/** 语言菜单的目标页在该语言是否存在（兜底：清单缺失视为不存在 → 回退首页） */
+export function localePageExists(pathname: string, basePath: string): boolean {
+  const { key, path } = splitLocalePath(pathname, basePath)
+  return (LOCALE_PAGES[key] ?? []).includes(path)
+}
+
 // 语言切换不入历史栈：默认主题语言菜单是原生 <a href>，点击整页载入并 push 一条历史；
 // 同一页面试 N 种语言就堆 N 条，back 只能逐语言退。捕获阶段拦截语言菜单内的同源链接改用
-// location.replace——同样整页载入，但不留历史条目，back 直达切换前的页面（2026-10-15）
+// location.replace——同样整页载入，但不留历史条目，back 直达切换前的页面（2026-10-15）。
+// 若目标语言缺当前页的译本，则 replace 到该语言首页，而不是让链接 404。
 function setupLocaleReplaceNavigation() {
   if (typeof document === 'undefined') return
   document.addEventListener(
@@ -132,6 +186,12 @@ function setupLocaleReplaceNavigation() {
       }
       if (url.origin !== window.location.origin) return
       e.preventDefault()
+      const basePath = import.meta.env.BASE_URL
+      if (!localePageExists(url.pathname, basePath)) {
+        const { key } = splitLocalePath(url.pathname, basePath)
+        window.location.replace(key === 'root' ? basePath : `${basePath}${key}/`)
+        return
+      }
       window.location.replace(url.href)
     },
     true,
@@ -142,6 +202,11 @@ const customTheme: Theme = {
   extends: DefaultTheme,
   Layout: () => {
     const { page, lang } = useData()
+
+    // 自定义 404：VitePress 主题 NotFound 键已废弃且 dev 下不可靠（实测 dev
+    // 环境仍渲染默认 404），官方推荐改为在 Layout 里按 page.isNotFound 渲染
+    // （dev/prod、SSR/客户端一致）
+    if (page.value.isNotFound) return h(NotFound)
 
     // 文案语言跟随 VitePress 的 lang（由各 locale 的 lang 决定，九语言）。
     // 语言包 share 已内置注册，setLocale 直接切换即可；watchEffect 在 SSG 期同步执行一次，
@@ -196,6 +261,7 @@ const customTheme: Theme = {
     app.component('LhProgress', LhProgress)
     app.component('LhStatistic', LhStatistic)
     app.component('LhDescriptions', LhDescriptions)
+    app.component('LhChart', LhChart)
     app.component('LhDivider', LhDivider)
     app.component('LhSpace', LhSpace)
     app.component('LhCard', LhCard)
@@ -254,6 +320,22 @@ const customTheme: Theme = {
     app.component('LhAutocomplete', LhAutocomplete)
     app.component('LhMentions', LhMentions)
     app.component('LhColorPicker', LhColorPicker)
+    app.component('LhCountdown', LhCountdown)
+    app.component('LhCarousel', LhCarousel)
+    app.component('LhList', LhList)
+    app.component('LhSearch', LhSearch)
+    app.component('LhPullRefresh', LhPullRefresh)
+    app.component('LhIndexBar', LhIndexBar)
+    app.component('LhIndexBarGroup', LhIndexBarGroup)
+    app.component('LhIndexBarItem', LhIndexBarItem)
+    app.component('LhWatermark', LhWatermark)
+    app.component('LhEllipsis', LhEllipsis)
+    app.component('LhHighlight', LhHighlight)
+    app.component('LhCircleProgress', LhCircleProgress)
+    app.component('LhImagePreview', LhImagePreview)
+    app.component('LhQrcode', LhQrcode)
+    app.component('LhSignature', LhSignature)
+    app.component('LhFloatingPanel', LhFloatingPanel)
   },
 }
 

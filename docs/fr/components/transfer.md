@@ -9,7 +9,7 @@ Listes double colonne + sélection par cases à cocher. Le partitionnement des d
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const source = ref(['a'])
 const items = [
@@ -175,7 +175,7 @@ export interface LhTransferItem {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // Chaque démo utilise son propre ensemble de sélection : toutes les DemoBlock de la page
 // partagent ce setup ; avec un seul ref commun, un élément déplacé dans la démo de base

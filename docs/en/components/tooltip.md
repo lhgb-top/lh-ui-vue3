@@ -511,7 +511,7 @@ export interface LhTooltipProps {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 // Page-level declaration: the live manual-control DemoBlock depends on this state
 const manualVisible = ref(false)

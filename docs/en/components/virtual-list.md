@@ -59,7 +59,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 const dynamicSize = (index) => (index % 3 === 0 ? 56 : 36)
 </script>
 
@@ -204,7 +204,7 @@ export declare const LH_VIRTUAL_ITEM_SIZE = 40;
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 const listData = Array.from({ length: 1000 }, (_, i) => `Item ${i + 1}`)
 const dynamicSize = (index) => (index % 3 === 0 ? 56 : 36)
 </script>

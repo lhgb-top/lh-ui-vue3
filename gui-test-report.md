@@ -304,3 +304,18 @@ demo 状态串扰、BUG-06 是站点 locale 没切）。这说明组件库本体
 
 **待用户手动确认**：`pnpm docs:build`（SSG 产物，本轮未跑）与 `pnpm build`（本库发版构建），
 以及发版链：share 先发版、本库随后升级 `@lh-ui/share` 依赖版本。
+
+### 统一补齐工程收尾轮（2026-11-22，AI 代跑用户授权）
+
+承接「统一新增并完善」工程的 Phase 4 浏览器回归（同轮全家族报告见根目录
+`browser-regression/2026-11-16/report.md`）：
+
+- **补区**：dev 沙箱单页（`dev/app.vue`）此前只到旧组件，本轮补齐 14 个新组件族冒烟区
+  （Carousel / Countdown / List / Search / PullRefresh / IndexBar / Watermark / Ellipsis /
+  Highlight / CircleProgress / ImagePreview / Qrcode / Signature / FloatingPanel），各 2-4
+  个可交互用法 + 响应式数据 + share 样式导入按字母序补齐；附 changeset（minor）。
+- **浏览器实测**（IAB，5173）：14 个 h2 区全部渲染（carousel 18 / countdown 26 / mark 4 /
+  19 circle 节点 / 64 svg）；**carousel autoplay 联动**（translateX -200% → 0%，3.5s 实测）；
+  **qrcode 输入实时重编码**（SVG path 长度 4840 → 5831）。
+- **门禁**（本轮收口，统一验证）：`pnpm test` exit 0、`pnpm typecheck` exit 0、`pnpm lint` exit 0。
+- 截图落盘于本会话 artifacts，视觉核验留用户（本模型不支持图像输入）。

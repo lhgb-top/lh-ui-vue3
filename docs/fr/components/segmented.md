@@ -9,7 +9,7 @@ Bascule d'options mutuellement exclusives, typique des scénarios de changement 
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const view = ref('Liste')
 </script>
@@ -44,7 +44,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const seg = ref('day')
 </script>
@@ -87,7 +87,7 @@ La prop `disabled` au niveau du composant désactive l'ensemble du sélecteur.
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const segDisabled = ref('A')
 </script>
@@ -204,7 +204,7 @@ export interface LhSegmentedOption {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const view = ref('Liste')
 const seg = ref('day')

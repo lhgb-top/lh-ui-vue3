@@ -85,7 +85,7 @@ export default {}
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const activeNames = ref(['a'])
@@ -192,7 +192,7 @@ export type LhCollapseKey = string | number;
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const activeNames = ref(['a'])

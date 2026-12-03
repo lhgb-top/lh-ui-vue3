@@ -9,7 +9,7 @@ La conversion de données aplaties en arbre ainsi que la propagation de la coche
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeData = [
   { key: 'a', label: 'Frontend', children: [
@@ -112,7 +112,7 @@ les nœuds enfants chargés qui sont encore des branches en attente de chargemen
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const lazyData = ref([
@@ -245,7 +245,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const selKeys = ref(['x'])
 const chkKeys = ref(['x-1'])
@@ -466,7 +466,7 @@ export type LhTreeCheckState = 'checked' | 'indeterminate' | 'unchecked'
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const lazyData = ref([{ key: 'lazy', label: 'Cliquer pour charger', isLeaf: false }])
 function loadNodes(node, resolve, reject) {

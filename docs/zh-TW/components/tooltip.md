@@ -605,7 +605,7 @@ export interface LhTooltipProps {
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import zhCN from '@lh-ui/share/locales/lang/zh-CN'
 import enUS from '@lh-ui/share/locales/lang/en-US'

@@ -2116,6 +2116,269 @@
       </section>
 
       <section class="dev-section">
+        <h2>Carousel 轮播</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; max-width: 420px">
+          <LhCarousel :autoplay="3000" :height="160">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%">
+              水墨
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%">
+              丹青
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%">
+              工笔
+            </div>
+          </LhCarousel>
+          <LhCarousel v-model="carouselPage" :loop="false" show-arrow :height="120">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%">
+              页一（非循环）
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%">
+              页二（非循环）
+            </div>
+          </LhCarousel>
+          <span class="click-count">当前页：{{ carouselPage }}</span>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Countdown 倒计时</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; max-width: 320px">
+          <LhCountdown :time="2 * 3600 * 1000" />
+          <LhCountdown :time="90 * 1000" format="mm:ss" />
+          <LhCountdown :time="26 * 3600 * 1000 + 1500" format="DD天HH:mm:ss.S" millisecond />
+          <div class="demo-box">
+            <LhCountdown v-model="countdownValue" />
+            <LhButton size="small" @click="countdownValue = Math.max(0, countdownValue - 1000)">
+              -1s
+            </LhButton>
+            <LhButton size="small" @click="countdownValue = 30 * 1000">重置</LhButton>
+          </div>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>List 滚动列表（触底加载）</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch">
+          <div style="height: 160px; overflow-y: auto; border: 1px solid #e0e0e0">
+            <LhList v-model:error="listError" :loading="listLoading" :finished="listFinished" @load="onListLoad">
+              <div
+                v-for="item in listItems"
+                :key="item"
+                style="padding: 8px 12px; border-bottom: 1px solid #f0f0f0"
+              >
+                订单 {{ item }}
+              </div>
+            </LhList>
+          </div>
+          <span class="click-count">已加载 {{ listItems.length }} 条（每页 8 条，共 24 条）</span>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Search 搜索</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; max-width: 360px">
+          <LhSearch v-model="searchValue" placeholder="请输入关键词" @search="onSearch" @clear="onSearchClear" />
+          <LhSearch v-model="searchValue2" shape="square" cancel-text="取消" @cancel="onSearchCancel" />
+          <span class="click-count">搜索词：{{ searchValue || '（空）' }}</span>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>PullRefresh 下拉刷新</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; max-width: 360px">
+          <LhPullRefresh v-model="refreshing" @refresh="onRefresh">
+            <div style="padding: 16px">下拉此区域触发刷新（累计 {{ refreshCount }} 次）</div>
+          </LhPullRefresh>
+          <LhPullRefresh v-model="refreshingDisabled" disabled>
+            <div style="padding: 16px">禁用态（不可下拉）</div>
+          </LhPullRefresh>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>IndexBar 索引栏</h2>
+        <div style="height: 220px; overflow: hidden">
+          <LhIndexBar :index-list="indexBarIndexList" sticky @select="onIndexSelect">
+            <LhIndexBarGroup v-for="key in indexBarIndexList" :key="key" :index="key">
+              <LhIndexBarItem v-for="name in indexBarGroups[key]" :key="name">
+                {{ key }} - {{ name }}
+              </LhIndexBarItem>
+            </LhIndexBarGroup>
+          </LhIndexBar>
+        </div>
+        <span class="click-count">选中索引：{{ indexBarSelected || '（未选）' }}</span>
+      </section>
+
+      <section class="dev-section">
+        <h2>Watermark 水印</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch">
+          <div style="position: relative; height: 140px; overflow: hidden; border: 1px solid #e0e0e0">
+            <div style="padding: 16px">水印覆盖的内容区域</div>
+            <LhWatermark
+              content="lh-ui 家族&#10;2026-11-16"
+              :font-size="16"
+              :gap-x="120"
+              :disabled="!watermarkVisible"
+            />
+          </div>
+          <div class="demo-box">
+            <LhButton size="small" @click="watermarkVisible = !watermarkVisible">
+              {{ watermarkVisible ? '关闭水印' : '开启水印' }}
+            </LhButton>
+          </div>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Ellipsis 文本省略</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; max-width: 420px">
+          <LhEllipsis :content="ellipsisText" />
+          <LhEllipsis :content="ellipsisText" :rows="2" />
+          <LhEllipsis :content="ellipsisText" position="middle" />
+          <LhEllipsis v-model:expanded="ellipsisExpanded" :content="ellipsisText" :rows="2" expandable />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Highlight 关键词高亮</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; max-width: 420px">
+          <LhHighlight :content="highlightContent" keywords="跨端" />
+          <LhHighlight :content="highlightContent" :keywords="['双血脉', '八仓齐发']" />
+          <LhHighlight content="LH-UI 跨端组件库 lh-ui" keywords="lh-ui" case-sensitive />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>CircleProgress 环形进度</h2>
+        <div class="demo-box">
+          <LhCircleProgress :model-value="circleValue" />
+          <LhCircleProgress :model-value="60" :color="['#2B4C7C', '#D9393B']" :size="80" />
+          <LhCircleProgress :model-value="75" :clockwise="false" :start-angle="180" />
+          <LhCircleProgress :model-value="66" :format="(v: number) => `已完成 ${v}%`" />
+        </div>
+        <div class="demo-box">
+          <LhButton size="small" @click="circleValue = Math.max(0, circleValue - 10)">-10</LhButton>
+          <LhButton size="small" @click="circleValue = Math.min(100, circleValue + 10)">+10</LhButton>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>ImagePreview 图片预览</h2>
+        <div class="demo-box">
+          <LhButton size="small" @click="previewIndex = 0">打开第一张</LhButton>
+          <LhButton size="small" @click="previewIndex = 2">打开第三张</LhButton>
+          <LhButton size="small" @click="previewIndex2 = 0">打开（非循环 + 5x 缩放）</LhButton>
+        </div>
+        <LhImagePreview v-model="previewIndex" :images="imagePreviewList" />
+        <LhImagePreview v-model="previewIndex2" :images="imagePreviewList" :loop="false" :max-zoom="5" />
+      </section>
+
+      <section class="dev-section">
+        <h2>Qrcode 二维码</h2>
+        <div class="demo-box">
+          <LhQrcode :value="qrcodeText" :level="qrcodeLevel" :size="140" />
+          <div class="demo-box" style="flex-direction: column; align-items: stretch; width: 220px">
+            <LhInput v-model="qrcodeText" placeholder="编码文本（支持中文）" />
+            <LhRadioGroup v-model="qrcodeLevel">
+              <LhRadio value="L" label="L" />
+              <LhRadio value="M" label="M" />
+              <LhRadio value="Q" label="Q" />
+              <LhRadio value="H" label="H" />
+            </LhRadioGroup>
+          </div>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Signature 签名</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch; max-width: 420px">
+          <LhSignature ref="signatureRef" pen-color="#2B4C7C" :line-width="3" guideline :height="180" />
+          <div class="demo-box">
+            <LhButton size="small" @click="signatureRef?.undo()">撤销</LhButton>
+            <LhButton size="small" @click="signatureRef?.clear()">清空</LhButton>
+            <LhButton size="small" @click="exportSignature">导出</LhButton>
+          </div>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>FloatingPanel 浮动面板</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch">
+          <LhFloatingPanel :anchors="[80, '30%', '70%']" @change="(i: number) => (floatingAnchor = i)">
+            <div style="padding: 16px">
+              <p>拖拽头部或内容切换吸附档位（80px / 30% / 70%）</p>
+              <p>当前档位：{{ floatingAnchor }}</p>
+            </div>
+          </LhFloatingPanel>
+        </div>
+      </section>
+
+      <!-- ───── 批次 4：移动导航与编码族 ───── -->
+      <section class="dev-section">
+        <h2>Navbar 顶部导航栏</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch">
+          <LhNavbar
+            title="lh-ui 家族"
+            left-text="返回"
+            right-text="编辑"
+            @left-click="navbarClickTip = 'left'"
+            @right-click="navbarClickTip = 'right'"
+          />
+          <LhNavbar title="纯图标导航" left-icon="arrow-left" right-icon="more" />
+          <LhNavbar title="无边框形态" :bordered="false" />
+          <div class="demo-row">
+            <LhButton size="small" @click="navbarClickTip = ''">清空提示（当前：{{ navbarClickTip || '无' }}）</LhButton>
+          </div>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Tabbar 底部标签栏</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch">
+          <LhTabbar v-model="tabbarActive" :items="tabbarItems" @select="(i: number) => (tabbarActive = i)" />
+          <span class="demo-note">当前激活：{{ tabbarActive }}（角标 120 → 99+，圆点提示）</span>
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>ActionSheet 动作面板</h2>
+        <div class="demo-box">
+          <LhButton type="primary" @click="sheetVisible = true">打开动作面板</LhButton>
+          <span class="demo-note">分组 + 禁用 + 危险项</span>
+        </div>
+        <LhActionSheet
+          v-model="sheetVisible"
+          title="选择操作"
+          :items="sheetItems"
+          cancel-text="取消"
+          @select="(item: { name: string }) => LhMessage.success(`已选择：${item.name}`)"
+          @cancel="sheetVisible = false"
+        />
+      </section>
+
+      <section class="dev-section">
+        <h2>NoticeBar 公告栏</h2>
+        <div class="demo-box" style="flex-direction: column; align-items: stretch">
+          <LhNoticeBar :text="noticeTexts[noticeIndex]" closeable @close="noticeIndex = 0" @replay="noticeIndex = (noticeIndex + 1) % noticeTexts.length" />
+          <LhNoticeBar text="静态公告：本站已发布 1.0.0 版本。" mode="none" />
+          <LhNoticeBar :text="noticeTexts[0]" :speed="100" />
+        </div>
+      </section>
+
+      <section class="dev-section">
+        <h2>Barcode 条形码</h2>
+        <div class="demo-box">
+          <LhBarcode :value="barcodeValue" :height="64" show-text />
+          <LhBarcode :value="barcodeEanValue" type="EAN13" :height="80" show-text />
+        </div>
+        <div class="demo-row" style="margin-top: 8px; gap: 8px; flex-wrap: wrap">
+          <LhInput v-model="barcodeValue" placeholder="编码文本（CODE128）" style="width: 260px" />
+          <LhInput v-model="barcodeEanValue" placeholder="EAN13（12 位自动补校验位）" style="width: 260px" />
+        </div>
+      </section>
+
+      <section class="dev-section">
         <h2>Round 30 审计实验室（布局 / RTL / 暗色 / 表单）</h2>
         <div class="audit-controls">
           <lh-radio-group v-model="auditWidth">
@@ -2260,6 +2523,25 @@ import LhInputTag from '~/components/input-tag'
 import LhAutocomplete from '~/components/autocomplete'
 import LhMentions from '~/components/mentions'
 import LhColorPicker from '~/components/color-picker'
+import LhCarousel from '~/components/carousel'
+import LhCountdown from '~/components/countdown'
+import LhList from '~/components/list'
+import LhSearch from '~/components/search'
+import LhPullRefresh from '~/components/pull-refresh'
+import LhIndexBar, { LhIndexBarGroup, LhIndexBarItem } from '~/components/index-bar'
+import LhWatermark from '~/components/watermark'
+import LhEllipsis from '~/components/ellipsis'
+import LhHighlight from '~/components/highlight'
+import LhCircleProgress from '~/components/circle-progress'
+import LhImagePreview from '~/components/image-preview'
+import LhQrcode from '~/components/qrcode'
+import LhSignature from '~/components/signature'
+import LhFloatingPanel from '~/components/floating-panel'
+import LhNavbar from '~/components/navbar'
+import LhTabbar from '~/components/tabbar'
+import LhActionSheet from '~/components/action-sheet'
+import LhNoticeBar from '~/components/notice-bar'
+import LhBarcode from '~/components/barcode'
 import LhCalendar from '~/components/calendar'
 import LhImage from '~/components/image'
 import LhAffix from '~/components/affix'
@@ -2350,6 +2632,21 @@ import '@lh-ui/share/styles/input-tag'
 import '@lh-ui/share/styles/autocomplete'
 import '@lh-ui/share/styles/mentions'
 import '@lh-ui/share/styles/color-picker'
+// 新组件族样式（按字母序）
+import '@lh-ui/share/styles/carousel'
+import '@lh-ui/share/styles/circle-progress'
+import '@lh-ui/share/styles/countdown'
+import '@lh-ui/share/styles/ellipsis'
+import '@lh-ui/share/styles/floating-panel'
+import '@lh-ui/share/styles/highlight'
+import '@lh-ui/share/styles/image-preview'
+import '@lh-ui/share/styles/index-bar'
+import '@lh-ui/share/styles/list'
+import '@lh-ui/share/styles/pull-refresh'
+import '@lh-ui/share/styles/qrcode'
+import '@lh-ui/share/styles/search'
+import '@lh-ui/share/styles/signature'
+import '@lh-ui/share/styles/watermark'
 import '@lh-ui/share/styles/theme/common/var.scss'
 import '@lh-ui/share/styles/theme/common/var-dark.scss'
 import '@lh-ui/share/styles/theme/common/patterns.scss'
@@ -2764,6 +3061,101 @@ const playgroundColor = ref('#2B4C7C')
 const playgroundColor2 = ref('#3A7D5A')
 const playgroundColor3 = ref('#A63D40')
 const playgroundPredefine = ['#2B4C7C', '#3A7D5A', '#B8860B', '#A63D40', '#666B70']
+
+// 新组件族 playground 状态（14 族冒烟）
+const carouselPage = ref(0)
+const countdownValue = ref(30 * 1000)
+const listItems = ref<number[]>([])
+const listLoading = ref(false)
+const listFinished = ref(false)
+const listError = ref(false)
+const searchValue = ref('')
+const searchValue2 = ref('')
+const refreshing = ref(false)
+const refreshingDisabled = ref(false)
+const refreshCount = ref(0)
+const indexBarIndexList = ['甲', '乙', '丙']
+const indexBarGroups: Record<string, string[]> = {
+  甲: ['甲一', '甲二', '甲三'],
+  乙: ['乙一', '乙二'],
+  丙: ['丙一', '丙二', '丙三', '丙四'],
+}
+const indexBarSelected = ref('')
+const watermarkVisible = ref(true)
+const ellipsisExpanded = ref(false)
+const ellipsisText =
+  'lh-ui 家族以国风水墨为设计语言，跨端组件库覆盖 Web 与原生多条技术路线，双血脉各自闭环、各自发版，靠设计语言基线对齐视觉与行为。'
+const highlightContent = 'lh-ui 是跨端组件库家族，采用双血脉架构，目标是八仓齐发、多端一致。'
+const circleValue = ref(65)
+const previewIndex = ref(-1)
+const previewIndex2 = ref(-1)
+const qrcodeText = ref('https://lhgb.top')
+const qrcodeLevel = ref<'L' | 'M' | 'Q' | 'H'>('M')
+const signatureRef = ref<InstanceType<typeof LhSignature>>()
+const floatingAnchor = ref(0)
+// 批次 4 playground 状态（移动导航与编码族冒烟）
+const navbarClickTip = ref('')
+const tabbarActive = ref(0)
+const tabbarItems = [
+  { text: '首页', icon: 'home' },
+  { text: '发现', icon: 'search', dot: true },
+  { text: '消息', icon: 'message', badge: 120 },
+  { text: '我的', icon: 'user' },
+]
+const sheetVisible = ref(false)
+const sheetItems = [
+  { name: '复制' },
+  { name: '转发' },
+  { name: '收藏', subname: '保存到我的收藏' },
+  { name: '删除', color: 'danger' as const, disabled: true },
+]
+const noticeTexts = [
+  'lh-ui 家族公告：水墨设计语言已发布，双血脉架构八仓齐发。',
+  '短文案：墨韵流芳。',
+]
+const noticeIndex = ref(0)
+const barcodeValue = ref('https://lhgb.top')
+const barcodeEanValue = ref('6901234567892')
+
+function onListLoad() {
+  listLoading.value = true
+  setTimeout(() => {
+    for (let i = 0; i < 8; i += 1) {
+      listItems.value.push(listItems.value.length + 1)
+    }
+    listLoading.value = false
+    if (listItems.value.length >= 24) listFinished.value = true
+  }, 600)
+}
+
+function onSearch(value: string) {
+  LhMessage.success(`搜索：${value || '（空）'}`)
+}
+
+function onSearchClear() {
+  searchValue.value = ''
+}
+
+function onSearchCancel() {
+  searchValue2.value = ''
+}
+
+function onRefresh() {
+  refreshCount.value += 1
+  setTimeout(() => {
+    refreshing.value = false
+    LhMessage.success('刷新完成')
+  }, 1200)
+}
+
+function onIndexSelect(index: string) {
+  indexBarSelected.value = index
+}
+
+function exportSignature() {
+  const dataUrl = signatureRef.value?.toDataURL()
+  LhMessage.success(dataUrl ? `已导出（dataUrl 长度 ${dataUrl.length} 字符）` : '画布为空')
+}
 
 const localeText = computed(() => {
   void lhlocale.version.value

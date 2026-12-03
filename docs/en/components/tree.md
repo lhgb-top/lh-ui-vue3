@@ -9,7 +9,7 @@ Flat-to-tree conversion and check propagation live in pure core functions; the c
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const treeData = [
   { key: 'a', label: 'Frontend', children: [
@@ -113,7 +113,7 @@ also declare `isLeaf: false`, real leaves declare `isLeaf: true`.
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const lazyData = ref([
@@ -246,7 +246,7 @@ export default {
 </DemoBlock>
 
 ```vue composition
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const selKeys = ref(['x'])
 const chkKeys = ref(['x-1'])
@@ -442,7 +442,7 @@ export type LhTreeCheckState = 'checked' | 'indeterminate' | 'unchecked';
 </details>
 
 <!-- lh-types:end -->
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const lazyData = ref([{ key: 'lazy', label: 'Click to load', isLeaf: false }])
 function loadNodes(node, resolve, reject) {
